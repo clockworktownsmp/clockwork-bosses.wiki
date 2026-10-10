@@ -1,6 +1,6 @@
 # Installation and quick start
 
-This walkthrough creates a two-player encounter called `gatekeeper` from a reusable preset. Use a test world or a safe arena while you tune it.
+This walkthrough creates a two-player encounter called `gatekeeper` from a reusable preset. THE PRESETS ARE NOT FINAL, JUST PLACEHOLDERS FOR NOW. Use a test world or a safe arena while you tune it.
 
 ## Requirements
 
