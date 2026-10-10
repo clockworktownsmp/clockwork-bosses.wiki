@@ -1,0 +1,103 @@
+# Combat and targeting
+
+Clockwork Bosses keeps Minecraft's native health pool and Warden combat systems, with encounter-specific settings applied to marked bosses. Ordinary Wardens keep their normal behavior.
+
+## Health and scale
+
+Boss maximum health supports **1–1,000,000 HP**. Native modifiers, damage, healing, saving, and synchronization still apply; the final modified maximum is bounded to that range.
+
+Reload preserves the boss's current health fraction. Loading a saved entity preserves its saved HP, rather than healing a boss that an older build had capped.
+
+Scale accepts **0.25–4.0**. `1.0` is normal Warden size. A phase can override scale or inherit it with `null`.
+
+## Attack timing
+
+Base settings live under `attacks.melee` and `attacks.sonic_boom`. Phases and Attack children can override them. **20 game ticks = 1 second** at normal server speed.
+
+| Setting | Range | Default | Effect |
+| --- | --- | --- | --- |
+| Melee `charge_time_ticks` | 0–12,000 | 0 | Delays the native impact during the wind-up. |
+| Melee `recovery_time_ticks` | 0–12,000 | 4 | Extends the remainder of the swing after impact. |
+| Sonic Boom `charge_time_ticks` | 0–1,000,000 | 40 | Controls beam wind-up; 0 fires immediately. |
+| Sonic Boom `recovery_time_ticks` | 0–12,000 | 26 | Controls post-shot recoil; extends cooldown when longer. |
+
+Melee must finish recovery and its captured successful-hit cooldown before another swing. Blocked swings still recover. Native melee also keeps a minimum **18-tick scheduling cadence**, so setting a shorter cooldown does not guarantee faster swings.
+
+### Close range
+
+When melee is enabled, close targets take priority for melee and cancel Sonic Boom charging. Disable `phases.<phase>.melee.enabled` in the desired phase to let an enabled Sonic Boom charge and fire at close range. Its cooldown, charge time, ranges, and line-of-sight rules still apply.
+
+### Pending attacks
+
+A pending melee hit records its target and deadline. Target changes, phase changes, reload, lost visibility, or leaving melee range cancel it. The mod does not load a chunk to resolve a hit. The last completed swing keeps its captured cooldown/recovery across transitions.
+
+A Sonic Boom captures its complete definition when charging starts: timing, damage, cooldown, range, line of sight, knockback, and close-range melee rule. Phase changes, healing, and reload change the **next** charge. An already charging beam can finish even if reload disables Sonic Boom.
+
+Lost, switched, or invalid targets and the captured obstruction/range rules can cancel the beam. A roar or melee taking over also cancels it. An old beam's completion cannot advance a replacement subphase sequence. Unload/removal clears runtime attack state.
+
+## Follow range
+
+`follow_range: 0` means automatic arena sizing:
+
+- Radius arena: use its boss-centered radius.
+- Box arena: use its full 3D diagonal.
+- Cap the automatic result at **256 blocks**.
+- Unset arena: fall back to **24 blocks**.
+
+Positive values are explicit overrides. Existing templates may still have positive phase overrides; clear those to inherit an automatic base range. Follow range controls detection and navigation. Sonic Boom's shot range is separate.
+
+## Target rotation
+
+These are the documented base defaults. Each field can be overridden by a phase; Attack children can override targeting too.
+
+```json
+{
+  "targeting": {
+    "switch_chance": 0.5,
+    "mode": "random",
+    "min_target_ticks": 60,
+    "min_attacks": 1,
+    "max_attacks": 4,
+    "announcement": {
+      "enabled": true,
+      "text": "RUN, <player>!",
+      "cooldown_ticks": 60,
+      "display_ticks": 20
+    }
+  }
+}
+```
+
+- `switch_chance` is **0–1** in JSON, or **0–100%** in the GUI.
+- `mode` is `nearest`, `random`, or `farthest`.
+- `min_target_ticks` holds a valid target for at least **60 ticks** by default. `0` disables this time gate.
+- `min_attacks` defaults to **1** completed attack before switch-chance rolls.
+- `max_attacks` defaults to **4**, must be at least `min_attacks`, and forces a switch to another eligible player once the time gate allows it.
+
+**A switch chance of 0 does not guarantee permanent targeting.** `max_attacks` can still force rotation. The time gate takes priority, so fast attacks may exceed the maximum until a later eligible completion.
+
+Counts reset on actual target changes and carry across health-phase changes. Completed melee swings, including blocks, and fired beams count. Cancelled charges and disabled/cooldown-rejected attempts do not. Dead, disconnected, removed, or ineligible opponents bypass the hold.
+
+The policy at attack completion controls the decision. Initial target acquisition remains native behavior. A failed roll or no eligible alternative keeps the current target.
+
+## Eligible targets
+
+The previous/current opponent is excluded by UUID when choosing an alternative. Native eligibility excludes creative, spectator, dead, disconnected, allied, and invulnerable players.
+
+The configured encounter region and native follow range bound the ordinary pool. An unset region falls back to follow range. An invalid or dimension-mismatched configured region does not expand the pool.
+
+For ranged rotation, the completed beam's captured horizontal/vertical ranges and optional line-of-sight rule determine reach instead of follow range. Arena boundaries still apply.
+
+## Target warnings
+
+Announcements name the actual new target, including first acquisition, and go to that player plus current boss-bar viewers. Reassigning the same target stays silent.
+
+Defaults hold the title for **20 ticks**, with **2/4-tick fades** and at least **60 ticks** between ordinary titles per recipient across bosses. Suppressed titles are not queued and do not delay attacks. A newly targeted player can receive a personal warning after a recent audience warning about somebody else; recent personal warnings remain throttled across bosses.
+
+These titles share Minecraft's normal title HUD. Disable `announcement.enabled` if another feature needs to own it.
+
+## Animation and sound
+
+The bundled base charge is **40 ticks**. Captured Sonic Boom charge time scales its native wind-up animation: **68 ticks** is half the speed of the native **34-tick** charge, and **17 ticks** is twice as fast. Its native charge sound keeps normal pitch and duration, so it may finish before a long charge or outlast a short one.
+
+Late tracking uses current synchronized progress. Network delays can still make feedback late or skip a short intermediate animation; damage remains server-authoritative.
