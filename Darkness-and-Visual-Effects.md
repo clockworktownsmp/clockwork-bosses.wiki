@@ -1,6 +1,6 @@
 # Darkness and visual effects
 
-Use `dormant_darkness` for the boss waiting underground, and `phases.<phase>.darkness` after emergence. These settings replace vanilla Warden Darkness only for marked Clockwork Bosses.
+Use `dormant_darkness` for the boss waiting underground, and `phases.<phase>.darkness` after emergence. These settings replace vanilla Warden Darkness on marked Clockwork Bosses. Ordinary Wardens keep their usual Darkness.
 
 ## Darkness fields
 
@@ -12,7 +12,7 @@ Use `dormant_darkness` for the boss waiting underground, and `phases.<phase>.dar
 | `edge_duration_ticks` / `center_duration_ticks` | Duration of each application. A duration shorter than the interval creates gaps. |
 | `edge_amplifier` / `center_amplifier` | Effect priority. Keep both at 0, which is level I. Higher values do not make Darkness visually darker or establish priority over Night Vision. |
 
-At normal server speed, **20 ticks = 1 second**. Low tick rates stretch these game-time intervals.
+At normal server speed, **20 ticks = 1 second**. If the server runs at a lower tick rate, these intervals take longer in real time.
 
 ## Default pacing
 
@@ -24,13 +24,13 @@ At normal server speed, **20 ticks = 1 second**. Low tick rates stretch these ga
 | Enraged | Every 5 seconds | 4–6 seconds |
 | Fury | Every 1 second | 6 seconds, refreshed for continuous coverage |
 
-Existing effects refresh only when half their configured duration remains. For continuous coverage, use a duration at least twice the interval plus a scan margin. Stronger existing Darkness is respected.
+Existing effects refresh only when half their configured duration remains. If you want continuous coverage, set the duration to at least twice the interval and allow extra time for the scan. Stronger existing Darkness is respected.
 
 ## Position and lifecycle
 
 The aura is centered on the entity's actual position, including its hidden offset while dormant. At scale 2, that center is 10 blocks underground, so a small radius may not reach the floor above it.
 
-There is **no aura during emergence**. Activation clears dormant refresh deadlines so they do not delay the active aura. Phase changes and disabling the aura reconfigure future refreshes; they do not remove Darkness already applied.
+There is **no aura during emergence**. Activation clears dormant refresh deadlines so they do not delay the active aura. Changing phases or disabling the aura changes future refreshes. Darkness that's already been applied still expires normally.
 
 Dormant checks run every **10 ticks**. Active scans are rate-limited to 10 ticks or the shorter configured refresh interval.
 
@@ -44,7 +44,7 @@ Save changes and run `/boss reload` to apply them.
 
 ## Glow and phase transitions
 
-`warden_effects.color` is a **six-digit hex color** that tints emissive glow masks. A phase can override it. It does not recolor the entire skin.
+`warden_effects.color` is a **six-digit hex color** that tints emissive glow masks. A phase can override it. It won't recolor the whole skin.
 
 A real health-phase transition can show a short white flash and a one-time dust burst matching the phase being entered. The burst is enabled by default, uses **128 particles** at size **0.65**, and stays capped at **128**. It is sent on phase changes, not every tick. Phases can override flash and particle settings.
 

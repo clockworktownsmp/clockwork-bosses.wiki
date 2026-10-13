@@ -1,6 +1,6 @@
 # Arenas and activation
 
-Activation decides **when the fight starts**. The arena decides **who sees the boss bar and receives configured encounter support**. They can share a box or use separate regions.
+Activation decides **when the fight starts**. The arena decides **who sees the boss bar and receives configured encounter support**. You can use one box for both, or set separate regions.
 
 ## Select a box
 
@@ -9,7 +9,7 @@ Activation decides **when the fight starts**. The arena decides **who sees the b
 /boss select arena my_boss
 ```
 
-Run the selector you need, then left-click for corner one and right-click for corner two. The arrow is automatically selected in the hotbar and belongs to your active selector session; ordinary arrows stay ordinary.
+Run the selector you need, then left-click for corner one and right-click for corner two. The arrow is automatically selected in your hotbar. It belongs to your active selector session; ordinary arrows still work normally.
 
 To use the same box for both settings:
 
@@ -34,13 +34,13 @@ Each box axis is limited to **256 blocks**. Invalid or oversized boxes in hand-e
 | Redstone | The selected block changes from an off signal to an on signal. |
 | Command | `/boss activate <name>` manually activates the dormant boss. |
 
-Spawning while players are already inside does not activate the boss. Trigger edits on reload establish a fresh occupancy baseline.
+Spawning while players are already inside does not activate the boss. Reloading changed triggers resets which players count as already inside.
 
 Dormant activation is checked every **10 game ticks**, about half a second at normal speed. Keep redstone pulses on for at least **10 ticks** so the check can observe the rising edge.
 
 ## Radius regions
 
-Use the editor's shape controls or edit these fields. This is a partial template example:
+Choose the shape in the editor, or edit these fields in your template. This example only shows the fields you need:
 
 ```json
 {
@@ -72,10 +72,10 @@ A newly spawned boss waits invisibly below its saved emergence position, with AI
 
 Activation moves it back to the saved position before Minecraft's emergence sequence. Dormant bosses have no boss bar. Their configured underground Darkness can still affect nearby players from the actual hidden position.
 
-Configured player support begins after activation for players in the arena, including during emergence and for late arrivals. Encounter music also starts on activation. Darkness itself has no aura during emergence.
+Once you activate the boss, players in the arena receive the support you enabled, even during emergence or if they arrive late. Encounter music also starts on activation. Darkness itself has no aura during emergence.
 
 ## Arena membership matters
 
 The boss-bar region also bounds configured support and encounter music. It helps bound target selection; [follow range and beam range](Combat-and-Targeting) add their own limits.
 
-Test region edges and height, not just the floor outline. A sphere is spherical. Someone standing well above the fight may be outside even when their map position looks right.
+Test the edges and height of your region, not just its outline on the floor. With a sphere, a player high above the fight can be outside even if their map position looks right.

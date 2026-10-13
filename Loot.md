@@ -1,6 +1,6 @@
 # Loot
 
-Version 0.1 includes a **Loot** page for templates and presets. Choose **Entry editor** for built-in item rewards, or **Datapack table** for a server loot-table ID.
+You can set rewards for templates and presets on the **Loot** page in version 0.1. Choose **Entry editor** for built-in item rewards, or **Datapack table** for a server loot-table ID.
 
 Enable loot, choose the reward source, and decide whether to keep or replace vanilla table drops. Missing loot sections stay disabled.
 
@@ -14,15 +14,15 @@ Enable loot, choose the reward source, and decide whether to keep or replace van
 6. Add, reorder, edit, or remove entries as needed.
 7. **Save**. For an active template, use **Reload saved** to apply saved changes to loaded bosses.
 
-Each entry has its own chance. Treat entries as independent reward rolls rather than assuming the list chooses only one item.
+Each entry rolls its own chance, so more than one entry can succeed. The list doesn't choose just one item.
 
-Basic entries grant **default items**. Advanced enchantment/component editing is a future extension; it is not part of the 0.1 entry editor.
+Basic entries give players **default items**. You can't edit advanced enchantments/components in the 0.1 entry editor yet; that's a future extension.
 
 ## Use a datapack table
 
 Choose **Datapack table** and enter the server loot-table ID in the Loot page. Configure enabled state and the keep/replace-vanilla-drops option, then Save and Reload saved as appropriate.
 
-Switching sources retains existing datapack IDs, entries, and unrelated extension data. You do not need to delete one setup to try the other.
+You can switch sources without deleting your existing datapack IDs, entries, or unrelated extension data. That lets you try the other setup and keep what you already have.
 
 ## Configuration fields and limits
 
@@ -73,12 +73,12 @@ Use `"vanilla_drops": "keep"` if you want to retain the vanilla table drops as w
 
 ## When rewards run
 
-Native rewards run once on committed death. An empty reward list skips native table/context construction. Invalid saves retain the previous file.
+Native rewards run once when the boss's death is committed. An empty reward list skips native table/context construction. Invalid saves retain the previous file.
 
 Preset edits affect future template copies only. Test the active template's rewards with an actual encounter death after saving and reloading it.
 
 ## Editing safely
 
-Use the field limits shown by the editor and its validation feedback. Version 0.1 bounds numeric text, precision, and exponents before formatting or arithmetic. Extreme imported percentages remain visible in compact form; invalid edits publish nothing.
+Use the field limits shown by the editor and its validation feedback. Version 0.1 bounds numeric text, precision, and exponents before formatting or arithmetic. Extreme imported percentages still appear in compact form, but invalid edits aren't saved.
 
 The searchable entry editor is available in 0.1. You do not need a datapack just to add ordinary item quantities and chances.

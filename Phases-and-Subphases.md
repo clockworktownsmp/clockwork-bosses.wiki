@@ -4,9 +4,9 @@
 
 ## Health phases
 
-Open **Manage phases** in the [editor](In-Game-Editor). You can add, remove, and reorder **1–16** health stages. File insertion order is fight order.
+Open **Manage phases** in the [editor](In-Game-Editor). You can add, remove, and reorder **1–16** health stages. The order in the file is the order used in the fight.
 
-Every non-final stage needs a descending leaving-health cutoff from **0–100%**. Equality advances to the next stage. The final stage handles the remaining health and has no cutoff.
+Every stage except the last needs a leaving-health cutoff from **0–100%**, with cutoffs descending in fight order. Reaching a cutoff exactly advances to the next stage. The final stage handles the remaining health and has no cutoff.
 
 | Default phase | Health range |
 | --- | --- |
@@ -15,7 +15,7 @@ Every non-final stage needs a descending leaving-health cutoff from **0–100%**
 | ENRAGED | Above 25%, up to 50% |
 | FURY | 25% or less |
 
-A phase can override movement speed, knockback resistance, follow range, scale, melee, Sonic Boom, targeting, glow color, Darkness, and phase-transition effects. New phases inherit base settings until you override them. A phase scale of `null` inherits the top-level scale.
+You can give each phase its own movement speed, knockback resistance, follow range, scale, melee, Sonic Boom, targeting, glow color, Darkness, and phase-transition effects. New phases use the base settings until you override them. A phase scale of `null` inherits the top-level scale.
 
 Adding a new final phase gives the previous final stage a cutoff halfway below the preceding cutoff. Other cutoffs stay unchanged. Reordering may require adjusting cutoffs before the editor accepts a Save.
 
@@ -23,7 +23,7 @@ Adding a new final phase gives the previous final stage a cutoff halfway below t
 
 Open a phase, then **Subphases**. An Attack child inherits its parent phase, then the base configuration. It can override movement speed, knockback resistance, follow range, melee, Sonic Boom, and targeting.
 
-Children have no health thresholds and cannot contain more children. Health, scale, Darkness, glow, boss-bar identity, and phase-change effects stay under the health phase's control.
+Subphases don't have their own health thresholds, and you can't nest more children inside them. Health, scale, Darkness, glow, boss-bar identity, and phase-change effects stay under the health phase's control.
 
 `attacks_before_next` accepts **1–1,000**, with a default of **3**. It counts completed attacks:
 
@@ -31,7 +31,7 @@ Children have no health thresholds and cannot contain more children. Health, sca
 - Fired Sonic Booms count.
 - Cancelled wind-ups and disabled/cooldown-rejected attempts do not count.
 
-A hit does not have to deal damage to advance the sequence. Voice-line rolls use a different rule: they require a successful hit.
+An attack doesn't have to deal damage to advance the sequence. Voice-line rolls use a different rule: they require a successful hit.
 
 ## Sequence order
 
@@ -46,7 +46,7 @@ Missing or empty `subphases` keeps ordinary phase behavior. Entering a different
 
 Set a child to `type: "recovery"` for a pause. `duration_ticks` accepts **1–12,000**, default **60 ticks**, or **3 seconds** at normal server speed.
 
-Recovery pauses attacks and navigation. Native sensors, cooldown expiry, physics, and health-phase selection continue. A health-phase change or reload cancels the old pause. Hidden combat settings remain saved for switching back to Attack, but do not apply during Recovery.
+Recovery pauses attacks and navigation. Native sensors, cooldown expiry, physics, and health-phase selection continue. A health-phase change or reload cancels the old pause. Your combat settings stay saved if you want to switch back to Attack, but they don't apply during Recovery.
 
 This partial template shows an ordered attack/rest/attack pattern:
 
@@ -65,7 +65,7 @@ This partial template shows an ordered attack/rest/attack pattern:
 }
 ```
 
-Merge example fields into the matching section of your existing template. Do not replace a complete configuration with a partial example.
+Merge these fields into the matching section of your existing template. This is a partial example, so don't use it to replace the whole configuration.
 
 ## Roars between entries
 
@@ -128,3 +128,55 @@ This partial template alternates two heavy swings and four light swings, with th
 ```
 
 For cooldown and in-flight attack behavior, continue to [Combat and targeting](Combat-and-Targeting).
+
+## Experimental registered actions
+
+API development builds also accept registered action IDs as a subphase's Type. These features are outside the released 0.1 behavior documented above. See [Addon API](Addon-API) for scope and compatibility.
+
+| Core action ID | Behavior |
+| --- | --- |
+| `clockwork_bosses:combat` | Both phase-enabled native attacks. |
+| `clockwork_bosses:melee` | Native melee only. |
+| `clockwork_bosses:sonic_boom` | Native beam only; disallowed melee cannot block close-range beams. |
+| `clockwork_bosses:recovery` | Timed movement/attack pause. |
+| `clockwork_bosses:roar` | One native roar with optional sound. |
+| `clockwork_bosses:burrow` | Dig, wait underground, emerge near the target, then advance. |
+
+Legacy `attack` and `recovery` types still accept their original root-level budget/duration fields. For namespaced actions, `action_settings` is optional: leave it out or use `{}` for the declared defaults. If present, it must be an object, not `null`, an array or a scalar. Missing/null declared scalar values use that action's defaults, not another action's settings. Returning complete advances the existing order and roar-interlude system; no new subphases are inserted into existing templates automatically.
+
+## Experimental burrow and emerge
+
+Burrow pauses native attacks/navigation, starts a 40-tick digging pose, hides the boss below its saved surface, waits `underground_ticks`, then resolves the eligible target's latest position. An unavailable target falls back to an eligible arena player under the existing targeting policy; it does not force a switch away from a still-valid current target.
+
+One bounded search checks up to eighty nearby floor candidates. It checks loaded chunks, scaled standing dimensions, arena/world-border limits, native walkable terrain, solid support, collision and liquids. With no eligible player, no safe spot or a vetoed replacement target, the boss emerges at its starting surface. It destroys no blocks and loads no chunks for this search.
+
+`underground_ticks` accepts 1–12,000, default 60; this is the underground hold, not the total digging-plus-emergence time. `depth` accepts 1–32 blocks, default 5, and increases automatically for a scaled boss up to the 32-block cap.
+
+The boss faces its accepted target and performs native emergence. Put a combat entry next to attack afterward; a configured recovery or roar next still runs as configured. Attack cooldowns and other mods' target-assignment vetoes remain relevant.
+
+Radius arenas retain their saved surface anchor while the entity is underground, so burial does not temporarily drop membership, support or music. After relocation, that radius follows the new surface. Cleanup and save/restart recovery retain the latest committed surface and restore the original flags, rather than undoing a completed relocation.
+
+This partial object shows burrow followed by ordinary combat without a roar interlude:
+
+```json
+{
+  "phases": {
+    "annoyed": {
+      "subphase_order": "sequential",
+      "roar_between_subphases": false,
+      "subphases": {
+        "relocate": {
+          "type": "clockwork_bosses:burrow",
+          "action_settings": { "underground_ticks": 60, "depth": 5 }
+        },
+        "attack_target": {
+          "type": "clockwork_bosses:combat",
+          "action_settings": { "attacks_before_next": 3 }
+        }
+      }
+    }
+  }
+}
+```
+
+Burrow relocation has compiled but still needs in-game testing for terrain, scale, interruptions, save/restart and moving radius membership. Existing 0.1 test results do not verify it.

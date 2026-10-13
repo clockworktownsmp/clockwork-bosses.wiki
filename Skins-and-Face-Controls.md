@@ -1,6 +1,6 @@
 # Skins and face controls
 
-Choose the boss's appearance in **Skin preview / eyes**, then use the native model preview to line up its face before testing in the world.
+Choose your boss's appearance in **Skin preview / eyes**. You can use the native model preview to line up its face before testing it in the world.
 
 ## Skin types
 
@@ -41,9 +41,9 @@ Custom files must be:
 - **512 KiB or smaller**
 - A lowercase `.png` basename without spaces, capitals, or a directory path
 
-Custom PNGs are loaded as-is, without scaling or remapping. A player-skin PNG is not automatically a custom Warden atlas.
+Custom PNGs are loaded as-is, without scaling or remapping. A player-skin PNG won't automatically become a custom Warden atlas.
 
-The server sends a custom skin to clients tracking a boss that uses it. Clients do not need separate file copies. After replacing a PNG, run `/boss reload` to refresh the server cache and tracking clients.
+The server sends a custom skin to clients tracking a boss that uses it. Players don't need to copy the file onto their clients. After replacing a PNG, run `/boss reload` to refresh the server cache and tracking clients.
 
 ## Preview controls
 
@@ -54,7 +54,7 @@ Enter your player/default/custom settings, then press **Load / refresh skin prev
 - Reset it to face forward.
 - Choose a preview phase to check its glow tint.
 
-For presets, custom preview files come from that preset's own `skins/` folder. The preview is a detached render object; it never enters the world or runs AI.
+For presets, custom preview files come from that preset's own `skins/` folder. The preview only renders the model. It doesn't enter the world or run AI.
 
 ## Eyes and eyebrows
 
@@ -95,8 +95,35 @@ This partial template uses the default face positions and eye scale:
 }
 ```
 
-The eyes include darker pupil pixels. Eye controls do not move the eyebrows; use the separate brow controls for those.
+The eyes include darker pupil pixels. To move the eyebrows, use the separate brow controls; moving the eyes won't move them.
 
-Alignment preview uses stronger, steady face glow and the selected phase hue at full saturation and brightness. Live encounters use the configured RGB color and native pulse, so expect a different brightness in-world.
+Alignment preview uses stronger, steady face glow and the selected phase hue at full saturation and brightness. The live boss uses your configured RGB color and the native pulse, so expect a different brightness in-world.
 
 If the preview fails, refresh once and check the client log for its actionable warning. See [Troubleshooting](Troubleshooting) for file and version checks.
+
+## Development source: pupil controls
+
+The later source adds `skin.glowing_pupils` to both editors and their model
+previews. These are darker rectangles inside each glowing eye. They keep the
+phase hue; the pupil pixels are 40% as bright as the surrounding eye.
+
+| Field | Meaning |
+| --- | --- |
+| `enabled` | Show pupils; false leaves the eye bright. Default true. |
+| `scale_x`, `scale_y` | Independent size, 0.5–8. Scale 1 = one atlas pixel; sizes round to 1–8 pixels. |
+| `left_x`, `left_y`, `right_x`, `right_y` | Whole offsets inside that eye, -1–7. Zero is its top-left. -1 follows the inner X or bottom Y edge automatically. |
+
+Moving an eye moves its pupil too. Size and offset clip to the eye; the saved
+value stays intact if the eye becomes smaller. Defaults retain the original
+one-pixel inner/bottom pupil. Automatic one-pixel pupils remain hidden on
+one-pixel-wide/high eyes; explicitly positioning/sizing them can fill those eyes.
+
+In **Skin preview / eyes → Pupils**, the native cross pad selects Both, Left or
+Right. Reset restores automatic positions without changing size/visibility.
+The website's **Skin & glowing face → Pupils** exposes the same fields and
+preview rules. An older connected server schema hides unsupported controls
+without dropping imported pupil data. New/default presets include the section;
+existing templates can omit it and keep their appearance.
+
+These controls are packaged in core `0.2.beta.2`, and the website controls/preview are published at [the Cloudflare workshop](https://workshop.clockworkboss.com). Install the updated core on the server and modded clients; a connected editor needs its updated schema. New in-game checks remain pending. Earlier `0.2.beta.1` jars lack these controls. Normal Wardens retain
+their original rendering; clients without the core retain the native fallback.

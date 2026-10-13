@@ -1,6 +1,6 @@
 # Configuration reference
 
-This page collects the documented locations, inheritance rules, and limits for 0.1. The generated `template.json` comments and editor field descriptions provide the field-by-field guide for the installed build.
+Use this page to find setting locations, inheritance rules, and limits for 0.1. For help with each field in your installed build, read the generated `template.json` comments or the editor's field descriptions.
 
 ## File format
 
@@ -12,9 +12,53 @@ config/clockwork-bosses/boss-templates/<template>/template.json
 
 The file supports JSON with `//` comments through Gson. Strict JSON also works. Generated note blocks group explanations above each section. Saves preserve unknown values and regenerate comments, so hand-written comment wording is not retained exactly.
 
-The JSON examples in this wiki are valid **partial objects**. Merge their fields into the named sections of an existing template; they are not complete replacement templates.
+The JSON examples in this wiki are valid **partial objects**. Copy their fields into the named sections of your existing template. Don't replace the whole template with one of these examples.
 
 Use **Save** for editor changes, then **Reload saved** to apply saved templates to loaded bosses. For external file edits, use `/boss reload`. Neither action loads a new jar.
+
+## Development source: shared definitions
+
+The experimental schema foundation reuses the existing core defaults/help,
+client/server editor types and bounds, and API `BossSetting` declarations.
+It exports JSON Schema Draft 2020-12 with `x-clockwork` annotations for inheritance,
+override scopes, ordered collections, percentage display and action settings.
+No separate list of website limits is introduced. `x-clockwork.numeric_input` also exports the real decimal parser limits for declared edits; ordinary JSON Schema checks values rather than lexical input bounds.
+
+Schema defaults describe creation/form values; importing a template must not
+automatically populate missing fields. Null phase overrides use base settings;
+Attack-child overrides use their parent. Null dormant-darkness fields inherit
+the first phase's compiled darkness. Unset phase darkness uses its legacy base
+fallback, not dormant darkness. Registered action settings use their own declared
+defaults rather than inheriting another action object.
+
+Schema revision **2** adds `x-clockwork.omitted` rules separately from creation
+defaults. For example, omitted `loot.source` means `table`, while newly created
+templates explicitly choose `entries`. `server_default` gives no portable literal;
+keep that field absent when saving an imported file. Missing support sections
+remain disabled. Null `subphase_order` means sequential, null
+`roar_between_subphases` enables interludes when roars exist, and null `loot`
+disables template rewards while retaining vanilla drops.
+
+`visible_when` shares the game editor's action/geometry selectors with tooling.
+Legacy attack counts, recovery duration and combat overrides appear only where
+used; registered actions use their declared `action_settings`. Hidden values
+remain stored. The core roar's file field accepts a lowercase OGG basename up
+to 68 characters, or blank/null for the native roar. Actual media/addons/registries/
+world checks are explicitly listed in `server_only_checks`.
+
+Spatial range fields export `x-clockwork.automatic` separately from creation
+defaults and legacy omission. Null inherited overrides remain null; missing
+imported fields stay missing on save. Automatic audio uses arena geometry,
+not activation geometry; music keeps its arena audience. See [Sounds and music](Sounds-and-Music).
+
+The schema handles portable types, ranges and structure. Server validation still
+checks cutoff order, inherited attack budgets, reward quantity relationships,
+geometry, addon availability, registry IDs and media contents. These remaining
+checks are listed in `x-clockwork.runtime_checks`. A first experimental browser
+editor now uses these definitions; it does not replace server validation. This
+schema is included in current core test builds; automatic sound distance needs
+`0.2.beta.3`. Installation and connected schema availability are separate. See
+[Templates and presets](Templates-and-Presets#experimental-browser-editor).
 
 ## Settings map
 
@@ -51,10 +95,13 @@ The general combat chain is **Attack child → health phase → base settings**.
 | Phase-change sound `file: ""` | Mute that transition. |
 | Explicit phase-change filename | Use that choice even if the file is missing; do not fall back automatically. |
 | Null roar sound field | Inherit phase `roar.sound`, then base `attacks.roar.sound`. |
+| Event/voice/custom-roar `range: 0` | Automatic arena/boss-bar radius or inclusive 3D box diagonal, capped at 512; no usable arena falls back to 32. |
+| Omitted/null legacy base audio range | Keep 32 blocks; newly created files explicitly choose 0. |
+| Registered core roar `action_settings.range` omitted/null | Use its declared Auto default 0. |
 | Empty roar filename | Use the normal Warden roar. |
 | Empty music filename | Disable encounter music. |
 
-Missing health/potion support sections in older files stay disabled. Missing loot stays disabled. Do not assume that opening and saving an old file enables newly introduced features.
+Missing health/potion support sections in older files stay disabled. Missing loot stays disabled. Opening and saving an old file doesn't necessarily enable new features.
 
 Fresh default templates have the Beacon effects master switch off, with individual level-I effect entries enabled. The six player-count presets have the master switch on with only Regeneration I enabled. Both enable the 100 HP fight-health floor, first-entry healing, and the default reusable potion.
 
@@ -89,7 +136,8 @@ Fresh default templates have the Beacon effects master switch off, with individu
 | Loot `chance` | File 0–1 / GUI 0–100%; independent rolls |
 | Native mob volume | 0–1; default 0.25 |
 | Voice chance | 0–1; default 0.25 |
-| Voice volume / pitch / range | 0–4 / 0.5–2 / 1–128 blocks; defaults 1 / 1 / 32 |
+| Voice volume / pitch / range | 0–4 / 0.5–2 / 0–512; new defaults 1 / 1 / 0 (automatic) |
+| Custom-sound range | 0 uses arena radius/inclusive box diagonal; positive is manual, maximum 512; legacy omitted base value 32 |
 | Music volume / fade | 0–4 / 0–10 seconds; default fade 2 seconds |
 | Eye Scale X/Y | 0.5–4, rounded to 1–8 atlas pixels; default 1 gives 2×2 |
 | Eye coordinates | Integers 0–15 in the editor; rendered X/Y clamp to 16 minus current width/height |
@@ -98,7 +146,7 @@ Fresh default templates have the Beacon effects master switch off, with individu
 
 Ticks use game time. At normal server speed, 20 ticks is one second. Seconds-based audio limits and file byte limits are listed on [Sounds and music](Sounds-and-Music).
 
-The target time gate can postpone forced rotation beyond `max_attacks`. Minimum native melee scheduling can also prevent a small configured cooldown from producing equally fast attacks. Numeric validity and actual combat timing are different things.
+The target time gate can postpone forced rotation beyond `max_attacks`. Minimum native melee scheduling can also prevent a small configured cooldown from producing equally fast attacks. A value can be within the allowed range without making attacks happen at exactly that interval.
 
 ## Naming and media limits
 
@@ -109,4 +157,14 @@ The target time gate can postpone forced rotation beyond `max_attacks`. Minimum 
 - Music: OGG Vorbis, at most 8 MiB minus 1 KiB and 10 minutes.
 - Voice discovery: up to 64 valid files in the direct `voice-lines/` folder.
 
-Linked template/media parents and linked files are rejected. Use regular files inside the owning template folder.
+Use regular files inside the template's own folder. Linked template/media parents and linked files are rejected.
+
+## Experimental action configuration
+
+API development builds resolve a subphase's `type` through the registered action catalog. An addon introduces the mechanic; the template selects its ID and supplies its declared `action_settings` values. See [API reference](API-Reference) and [Lightning addon walkthrough](Lightning-Addon-Walkthrough).
+
+Settings support numbers, booleans and bounded text/options. For registered actions, `action_settings` is optional: leave it out or use `{}` for the declared defaults. If present, it must be an object, not `null`, an array or a scalar. Within that object, missing or `null` declared scalar fields use their defaults. Native combat inheritance stays separate; a custom action does not inherit another action's settings.
+
+Unknown setting keys survive saves but are not exposed as arbitrary controls or execution settings. Missing action IDs fail validation. Client catalog metadata is virtual and is not written into templates. Switching Type replaces `action_settings` with the new mechanic's defaults.
+
+Existing legacy `attack` and `recovery` types keep their original root-level `attacks_before_next` and `duration_ticks` fields. For namespaced core IDs, those values belong inside `action_settings`. Generated comments and the editor show each registered field's description, default and limits.

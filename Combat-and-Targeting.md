@@ -1,12 +1,12 @@
 # Combat and targeting
 
-Clockwork Bosses keeps Minecraft's native health pool and Warden combat systems, with encounter-specific settings applied to marked bosses. Ordinary Wardens keep their normal behavior.
+Clockwork Bosses uses Minecraft's native health pool and Warden combat systems, and applies your encounter settings to marked bosses. Ordinary Wardens keep their normal behavior.
 
 ## Health and scale
 
 Boss maximum health supports **1–1,000,000 HP**. Native modifiers, damage, healing, saving, and synchronization still apply; the final modified maximum is bounded to that range.
 
-Reload preserves the boss's current health fraction. Loading a saved entity preserves its saved HP, rather than healing a boss that an older build had capped.
+When you reload, the boss keeps the same percentage of its health. Loading a saved entity preserves its saved HP, rather than healing a boss that an older build had capped.
 
 Scale accepts **0.25–4.0**. `1.0` is normal Warden size. A phase can override scale or inherit it with `null`.
 
@@ -29,9 +29,15 @@ When melee is enabled, close targets take priority for melee and cancel Sonic Bo
 
 ### Pending attacks
 
-A pending melee hit records its target and deadline. Target changes, phase changes, reload, lost visibility, or leaving melee range cancel it. The mod does not load a chunk to resolve a hit. The last completed swing keeps its captured cooldown/recovery across transitions.
+In 0.2.0, a pending melee hit records its target and deadline. The Warden keeps navigating, and either actor can move without restarting the timer. Native reach and visibility are checked at impact; an escaped or hidden opponent receives no damage, and returning later cannot revive the missed hit. Target loss/replacement, death, unload, phase changes, reload and action interruption still cancel pending work. The mod does not load a chunk to resolve a hit. The last completed swing keeps its captured cooldown/recovery across transitions.
 
 A Sonic Boom captures its complete definition when charging starts: timing, damage, cooldown, range, line of sight, knockback, and close-range melee rule. Phase changes, healing, and reload change the **next** charge. An already charging beam can finish even if reload disables Sonic Boom.
+**Later experimental API builds:** phase transitions (including healing into
+another phase) and reload interrupt the owning action and cancel its pending
+beam. A replacement charge gets its full wind-up. Uninterrupted actions retain
+captured attack settings, and completed attacks retain their cooldown. The
+isolated native tests now check this contract; no combat implementation changed
+in the schema/removal review. See [current evidence](Compatibility-and-Testing#development-source-removal-and-schema-review).
 
 Lost, switched, or invalid targets and the captured obstruction/range rules can cancel the beam. A roar or melee taking over also cancels it. An old beam's completion cannot advance a replacement subphase sequence. Unload/removal clears runtime attack state.
 
@@ -44,11 +50,11 @@ Lost, switched, or invalid targets and the captured obstruction/range rules can 
 - Cap the automatic result at **256 blocks**.
 - Unset arena: fall back to **24 blocks**.
 
-Positive values are explicit overrides. Existing templates may still have positive phase overrides; clear those to inherit an automatic base range. Follow range controls detection and navigation. Sonic Boom's shot range is separate.
+Set a positive value to choose the follow range yourself. Existing templates may still have positive phase overrides; clear those to use the automatic base range. Follow range controls how far the boss detects and navigates toward targets. Sonic Boom has its own shot range.
 
 ## Target rotation
 
-These are the documented base defaults. Each field can be overridden by a phase; Attack children can override targeting too.
+These are the base defaults. Each field can be overridden by a phase; Attack children can override targeting too.
 
 ```json
 {
@@ -78,7 +84,7 @@ These are the documented base defaults. Each field can be overridden by a phase;
 
 Counts reset on actual target changes and carry across health-phase changes. Completed melee swings, including blocks, and fired beams count. Cancelled charges and disabled/cooldown-rejected attempts do not. Dead, disconnected, removed, or ineligible opponents bypass the hold.
 
-The policy at attack completion controls the decision. Initial target acquisition remains native behavior. A failed roll or no eligible alternative keeps the current target.
+The targeting settings in effect when an attack finishes control the switch. Minecraft still handles the initial target. If the roll fails or there's no eligible alternative, the boss keeps its current target.
 
 ## Eligible targets
 
@@ -90,7 +96,7 @@ For ranged rotation, the completed beam's captured horizontal/vertical ranges an
 
 ## Target warnings
 
-Announcements name the actual new target, including first acquisition, and go to that player plus current boss-bar viewers. Reassigning the same target stays silent.
+Announcements name the actual new target, including first acquisition, and go to that player plus current boss-bar viewers. The boss doesn't announce the same target again when it reassigns them.
 
 Defaults hold the title for **20 ticks**, with **2/4-tick fades** and at least **60 ticks** between ordinary titles per recipient across bosses. Suppressed titles are not queued and do not delay attacks. A newly targeted player can receive a personal warning after a recent audience warning about somebody else; recent personal warnings remain throttled across bosses.
 
@@ -100,4 +106,4 @@ These titles share Minecraft's normal title HUD. Disable `announcement.enabled` 
 
 The bundled base charge is **40 ticks**. Captured Sonic Boom charge time scales its native wind-up animation: **68 ticks** is half the speed of the native **34-tick** charge, and **17 ticks** is twice as fast. Its native charge sound keeps normal pitch and duration, so it may finish before a long charge or outlast a short one.
 
-Late tracking uses current synchronized progress. Network delays can still make feedback late or skip a short intermediate animation; damage remains server-authoritative.
+Clients that start tracking the boss late use its current synchronized progress. Network delays can still make feedback late or skip a short intermediate animation; damage remains server-authoritative.

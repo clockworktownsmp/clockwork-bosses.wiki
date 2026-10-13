@@ -1,6 +1,23 @@
 # Troubleshooting
 
-Start with matching 0.1 jars, the active template you actually spawned, and the server/client logs. A preset, an unsaved editor draft, and a running encounter can legitimately contain different settings.
+First, check that your installed server/client builds match, that you're looking at the active template you spawned, and what the server/client logs say. A preset, an unsaved editor draft, and a running encounter can each have different settings.
+
+## Known issues
+
+- **Melee movement:** fixed in 0.2.0. Movement keeps the original wind-up;
+  reach and visibility at impact decide whether damage can land. Native regressions
+  pass. Retest chasing with a nonzero charge time in your multiplayer encounter.
+- **Reported whole-skin color flash:** 0.2.0 restricts the tendril tint mask to
+  native tendril UVs, removing confirmed opaque body/face coverage. Loaded client
+  mask/model checks pass with tested EMF/ETF versions. A replacement model exposing
+  the old full-atlas mask is a possible cause; the exact modpack frame has not been
+  reproduced. Confirm in game that only the glow regions pulse.
+
+## A player without the client mod disconnects near a boss
+
+The previously released/installed 0.1 jar sends extra Warden metadata that a client without Clockwork Bosses cannot decode safely. The latest source filters those fields per recipient, but it must be built and installed on the server first; `/boss reload` cannot update code. Mixed-client runtime verification is still pending. See [optional-client compatibility](Compatibility-and-Testing#development-source-optional-client-support).
+
+With the new server source, players without the mod intentionally see a vanilla Warden and hear no custom file audio. They cannot open the editor. If a player has Clockwork Bosses installed, its build must still match the server; the fallback is not a repair for mismatched old client jars. Other mandatory mods and addons can still have their own client requirements.
 
 ## Commands are missing or denied
 
@@ -15,7 +32,7 @@ Start with matching 0.1 jars, the active template you actually spawned, and the 
 - Presets do not appear in the active-template list. Copy one with `/boss create preset <preset> <template>`.
 - Use a valid lowercase folder name with no spaces.
 - Run `/boss reload` after external edits or manual copies.
-- Earlier development folder layouts need manual migration.
+- If you're using an earlier development folder layout, move it to the current layout manually.
 
 ## I saved, but the boss did not change
 
@@ -23,7 +40,7 @@ Save writes the file. **Reload saved** applies saved templates to loaded bosses.
 
 Also check that you edited the active template rather than its source preset. Preset edits affect future copies only.
 
-Some in-flight behavior is deliberately retained. An already charging Sonic Boom uses its captured definition, and the last completed melee swing keeps its captured cooldown/recovery. See [Combat and targeting](Combat-and-Targeting).
+Some behavior that's already in progress keeps its earlier settings. An already charging Sonic Boom uses its captured definition, and the last completed melee swing keeps its captured cooldown/recovery. See [Combat and targeting](Combat-and-Targeting).
 
 ## The editor rejects a save
 
@@ -32,7 +49,7 @@ Some in-flight behavior is deliberately retained. An already charging Sonic Boom
 - Sessions expire after 30 minutes and clear on disconnect; reopen the editor if needed.
 - Invalid edits leave the previous file intact. The rolling `template.json.gui-backup` retains one prior version.
 
-Extreme imported numbers may display in compact form. That does not make an out-of-range edit valid.
+Extreme imported numbers may display in compact form. That doesn't make an out-of-range edit valid.
 
 ## The boss stays dormant
 
@@ -58,7 +75,7 @@ Existing effects from potions, beacons, or other mods take precedence over area 
 
 Target hold time takes priority over attack-count rotation. Check `min_target_ticks`, `min_attacks`, `max_attacks`, and eligible alternatives.
 
-`switch_chance: 0` does not disable forced rotation at `max_attacks`. Conversely, no alternative means the current target stays. Blocked completed swings count; cancelled charges and rejected attempts do not.
+`switch_chance: 0` does not disable forced rotation at `max_attacks`. If there's no eligible alternative, the boss keeps its current target. Blocked completed swings count; cancelled charges and rejected attempts do not.
 
 For automatic follow range, set the base to 0 and clear positive phase overrides. Beam range remains independent. Invalid configured regions do not broaden the target pool.
 
@@ -86,7 +103,7 @@ Player skins depend on each client's Minecraft/Mojang lookup. Preview failures w
 - Run `/boss reload` after adding or replacing files; invalid selected voices are skipped until reload.
 - `/stopsound @s music` clears default-channel encounter requests until re-entry or reload.
 
-Use mono for directional event/voice playback. Stereo acceptance does not give it normal 3D positioning. See [Sounds and music](Sounds-and-Music) for the full limits.
+Use mono for directional event/voice playback. Stereo files are accepted, but they won't have normal 3D positioning. See [Sounds and music](Sounds-and-Music) for the full limits.
 
 ## Darkness seems too weak, too far away, or slow to stop
 
@@ -102,8 +119,30 @@ Built-in entries are limited to 32. Check registered non-air item IDs, quantity 
 
 Basic entries grant default items; advanced enchantment/component editing is not in the 0.1 entry editor. Rewards run once on committed death, so test with an actual encounter death.
 
+## Experimental addon actions are missing or stopped
+
+These checks apply to API development builds, not the released 0.1 jar.
+
+- Verify the core was built from the API source; the example's current `>=0.1` dependency cannot distinguish an old 0.1 release from the API build.
+- Install the action addon on the server and restart. Reloading templates cannot load a newly installed jar.
+- Check its metadata entrypoint, registered ID and namespace. Duplicate/invalid registration or a failing entrypoint can prevent initialization.
+- A missing action ID rejects template validation. Restore the addon or edit the template to use an available action; saved settings are not silently replaced with another mechanic.
+- A recoverable runtime exception closes that action and attempts cleanup. It stays stopped until a transition or reload, so read the action error in the server log before retrying.
+- An old execution cannot finish a new subphase after interruption. Phase changes, reloads and unloads intentionally cancel pending addon work.
+- Burrow returns to its original surface if no eligible player or safe loaded destination is available. Check arena limits, standing-body clearance, hazards and target-assignment vetoes before treating fallback as a malfunction.
+
+Use [Addon API](Addon-API) for the lifecycle and [Lightning addon walkthrough](Lightning-Addon-Walkthrough) to understand the example's warning, eligibility and cleanup.
+
 ## It works alone but not in the pack
 
 Record the Clockwork Bosses version, Minecraft/Fabric versions, mod list, exact reproduction steps, and relevant configuration/media warnings. Use the bounded `/boss debug` capture when investigating attack/support compatibility, then turn it off after reproducing the problem.
 
 See [Compatibility and testing](Compatibility-and-Testing) for what was actually checked and what still needs a real multiplayer test.
+
+## An addon reports a server-thread or integer-bound error
+
+`Action context requires the server thread` means addon code used a live context from a worker or timer. Resolve players/entities and change game state on the server thread. Copy immutable settings or capture a UUID-based snapshot there before using data elsewhere.
+
+`Whole-number action settings require 32-bit integer bounds` means the addon declared a range outside `integer(key)`'s supported values. The addon author needs to fix its setting definition. You can't repair that schema by changing a template.
+
+Temporary action-owned entities intentionally cannot use portals or teleport across dimensions. This prevents native entity replacement from escaping cleanup. Ordinary entities retain their normal behavior, and same-world teleport is still available. A failed action remains stopped until a transition or reload; diagnose its logged error instead of expecting an automatic retry every tick.

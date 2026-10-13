@@ -1,8 +1,8 @@
 # Commands
 
-All `/boss` commands require Minecraft's native game-master permission, normally operator level 2. Selector clicks check that permission again. Minecraft's separate vanilla command is `/bossbar`.
+Released 0.1 uses Minecraft's native game-master permission, normally operator level 2. The development source adds individual [permission nodes for LuckPerms and other Fabric Permission API v1 providers](Permissions-and-LuckPerms), retaining that native default. Commands, editor operations and selector clicks check their own nodes. Minecraft's separate vanilla command is `/bossbar`.
 
-In this reference, `<value>` is required and `[value]` is optional. Replace the brackets and placeholder with your value.
+In this reference, `<value>` is required and `[value]` is optional. Replace each placeholder, including its brackets, with your value.
 
 ## Templates
 
@@ -11,6 +11,7 @@ In this reference, `<value>` is required and `[value]` is optional. Replace the 
 | `/boss create new <template>` | Creates a default template with empty media folders. |
 | `/boss create preset <preset> <template>` | Copies a preset and its media into a new template. Preset names autocomplete. |
 | `/boss template list` | Lists active templates. |
+| `/boss template schema` | Development source only: exports shared definitions and installed addon settings to `config/clockwork-bosses/template-schema.json`; not in the previously supplied test jar. |
 | `/boss template edit` | Opens the Templates/Presets picker. |
 | `/boss template edit <template>` | Opens an active template. |
 | `/boss template edit preset <preset>` | Opens a reusable preset. |
@@ -28,7 +29,7 @@ In this reference, `<value>` is required and `[value]` is optional. Replace the 
 | `/boss remove <name>` | Removes one loaded boss. |
 | `/boss remove all` | Removes all loaded Clockwork Bosses. |
 
-The template name identifies the configuration. The boss name identifies the spawned encounter. For example:
+Use the template name for its settings, and the boss name for the encounter you spawned. For example:
 
 ```text
 /boss spawn arena_boss gatekeeper
@@ -48,7 +49,7 @@ Left-click sets corner one; right-click sets corner two. In activation selection
 
 ## Compatibility capture
 
-Capture is operator-only and off by default:
+Capture starts turned off. Released 0.1 requires operator access; the development source uses `clockwork_bosses.command.debug`, with native game-master fallback:
 
 ```text
 /boss debug on
@@ -58,7 +59,7 @@ Capture is operator-only and off by default:
 /boss debug clear
 ```
 
-These commands control bounded attack/support compatibility events. They are not a general AI tracing or periodic snapshot system. See [Compatibility and testing](Compatibility-and-Testing).
+These commands capture a limited set of attack/support compatibility events. They don't trace all AI activity or take periodic snapshots. See [Compatibility and testing](Compatibility-and-Testing).
 
 ## Native sound command
 
@@ -69,3 +70,17 @@ For encounter music using the default `music` channel:
 ```
 
 This clears encounter music requests until arena re-entry or `/boss reload`. Other configured music channels use Minecraft's category-specific sound behavior. See [Sounds and music](Sounds-and-Music).
+
+## Merged workshop commands
+
+| Command | Purpose |
+| --- | --- |
+| `/boss workshop open` | Private one-use login link; player only. |
+| `/boss workshop logout` | Revoke your sessions/links, including during outages. |
+| `/boss workshop reload` | Apply connection settings asynchronously. |
+
+Native owner permission (normally operator level four) and online-mode are
+required. `/bossworkshop open/logout/reload` are temporary aliases with the same
+checks. `/boss reload` applies gameplay/templates, separately from the connection.
+Core file commands now report actual completion in later chat, not their immediate
+admission result. See [Workshop](Workshop) for upgrade/storage/authentication.

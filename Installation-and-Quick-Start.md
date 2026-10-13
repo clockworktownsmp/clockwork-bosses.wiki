@@ -1,18 +1,31 @@
 # Installation and quick start
 
-This walkthrough creates a two-player encounter called `gatekeeper` from a reusable preset. THE PRESETS ARE NOT FINAL, JUST PLACEHOLDERS FOR NOW. Use a test world or a safe arena while you tune it.
+In this walkthrough, you'll create a two-player encounter called `gatekeeper` from a reusable preset. **The presets are placeholders for now, not final versions.** Use a test world or a safe arena while you tune it.
+
+## Optional client support in 0.2.0
+
+Install `clockwork_bosses-0.2.0.jar` on the server. Players without this mod use
+the native Warden fallback; the older 0.1 release did not support that fallback.
+
+Players installing the client mod need the matching 0.2.0 jar for the editor,
+skins, glow, custom sounds, music and enhanced animation timing. Players without
+it retain server combat, phases, native bars/particles, scale, rewards and player
+support with vanilla appearance. Other mods/addons can still require clients.
+
+[Compatibility and testing](Compatibility-and-Testing) records automated coverage
+and the rendered multiplayer/latency checks that remain manual.
 
 ## Requirements
 
-| Component | Version targeted by 0.1 |
+| Component | Version targeted by 0.2.0 |
 | --- | --- |
 | Minecraft | 26.3 |
 | Fabric Loader | 0.19.5 |
 | Fabric API | 0.161.0+26.3 |
-| Clockwork Bosses | 0.1, on both server and client |
+| Clockwork Bosses | 0.2.0 on server; matching optional client |
 | Java runtime | 25 or newer |
 
-Install the universal `clockwork_bosses-0.1.jar` in the client and server mod installations, alongside the matching Fabric setup. Restart the server and every client after replacing the jar. `/boss reload` cannot load new code or update client metadata.
+Install the universal `clockwork_bosses-0.2.0.jar` on the server and on clients using the enhanced features, alongside the matching Fabric setup. Remove an old companion jar when upgrading; preserve its config/data. Restart the server and every client after replacing the jar. `/boss reload` cannot load new code or update client metadata.
 
 All `/boss` commands require Minecraft's native game-master permission, normally operator level 2.
 
@@ -30,7 +43,7 @@ This copies the preset's configuration and media into a new active template. For
 /boss create new arena_boss
 ```
 
-Pick one creation route for that name. Templates use lowercase letters, digits, dots, underscores, or hyphens, with no spaces.
+Choose one of these commands for that template name. Templates use lowercase letters, digits, dots, underscores, or hyphens, with no spaces.
 
 ## 2. Set the emergence position
 
@@ -40,7 +53,7 @@ Stand where the boss should emerge, then run:
 /boss setspawn arena_boss
 ```
 
-This saves your block position and dimension. Player-count presets include test-arena coordinates, so replace their location and region settings for your world.
+This saves your block position and dimension. The player-count presets come with test-arena coordinates, so set the location and regions for your own world.
 
 ## 3. Select the activation and arena box
 
@@ -50,7 +63,7 @@ For a first encounter, use the same box for entry activation and arena membershi
 /boss select activation arena_boss true
 ```
 
-The selector arrow is selected in your hotbar automatically.
+The selector arrow is automatically selected in your hotbar.
 
 - Left-click to set the first corner.
 - Right-click to set the second corner.
@@ -74,9 +87,9 @@ Check the arena, support settings, health phases, and attacks. The two-player pr
 /boss spawn arena_boss gatekeeper
 ```
 
-The boss starts dormant below its saved emergence position. It has no boss bar yet. Spawning is silent; the spawn event sound belongs to activation.
+The boss starts dormant below its saved emergence position, with no boss bar yet. Spawning is silent; the spawn event sound plays when you activate it.
 
-Walk from outside the activation box into it. Being inside when the boss spawns does not count as an entry. You can also test activation directly:
+Walk from outside the activation box into it. If you're already inside when the boss spawns, that doesn't count as an entry. You can also test activation directly:
 
 ```text
 /boss activate gatekeeper
@@ -96,7 +109,7 @@ Walk in and out of the arena, try a phase transition, and check the support sett
 /boss remove gatekeeper
 ```
 
-Use a fresh encounter for your next full test. [Compatibility and testing](Compatibility-and-Testing) has a practical pre-launch checklist.
+Spawn a fresh encounter when you're ready for another full test. [Compatibility and testing](Compatibility-and-Testing) has a practical pre-launch checklist.
 
 ## Upgrading an existing setup
 
@@ -105,3 +118,16 @@ Use a fresh encounter for your next full test. [Compatibility and testing](Compa
 - Existing templates and presets are preserved. Missing new settings do not necessarily become enabled.
 - Older development folder layouts need to be moved manually into the [template-local layout](Templates-and-Presets). There is no automatic folder migration.
 - Use `/boss reload` after configuration or media edits. Code updates still need a restart.
+
+## Merged workshop upgrade
+
+For 0.2.0-beta.4, stop the server, back up both jars outside mods, remove the old
+core and companion, then install one merged core jar with Fabric API. Loader
+rejects an old companion left alongside it before either initializes. Restart
+yourself; settings migration occurs on a worker. Existing canonical settings win;
+legacy settings are copied byte for byte otherwise. Key/drafts/media/backups stay
+where they were. A fresh install keeps workshop access disabled. See [Workshop](Workshop).
+
+Clients with the mod use the same jar; players without it retain native gameplay
+fallback. Rendered mixed-client behavior still needs a playtest. The website is
+separate and no embedded HTTP server or extra inbound port is introduced.
