@@ -59,7 +59,7 @@ Offline compilation, 189 focused distance assertions and the existing
 accepted 14/rejected 11 existing fixtures and accepted 28/rejected 18 added
 audio-distance cases. This core update is packaged separately;
 no new in-game audio/latency test or server/client installation was performed.
-Website/companion adoption and combined testing are coordinated separately.
+Those are historical checks from the initial spatial-audio update, now included in stable 0.2.0. The Workshop is separate from the mod and uses the connected schema/capabilities; real audio and latency checks remain separate.
 
 ## Attack voice lines
 
@@ -151,3 +151,9 @@ Event/voice files also have a **4,096-page OGG limit**, **128 KiB** limits on ea
 Media uses **16 KiB chunks** with a **64 KiB in-flight window**. First-use downloads can arrive late on slow connections. Music streams through the native decoder rather than allocating a full decoded track, and keeps a four-file compressed cache.
 
 For a ready-made starting point, copy `boss-sounds-example`. No music track is bundled. See [Templates and presets](Templates-and-Presets).
+
+## Connected Workshop audio
+
+With a supported server login, the Workshop can list/play server sounds and upload OGG files into a draft. A local browser preview is not an upload. Save the draft, publish successfully, then run `/boss reload` for bosses already spawned.
+
+Draft event/voice uploads allow at most **1 MiB minus 1 KiB / 30 seconds**; music allows **8 MiB minus 1 KiB / 10 minutes**. Filenames must be path-free lowercase OGG basenames, and the server validates the decoded content. Use mono for positional clips. See [Workshop](Workshop#drafts-and-media) for backups and publication, or [Workshop troubleshooting](Workshop-Troubleshooting) if a capability is missing.

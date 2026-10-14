@@ -1,6 +1,6 @@
 # Commands
 
-Released 0.1 uses Minecraft's native game-master permission, normally operator level 2. The development source adds individual [permission nodes for LuckPerms and other Fabric Permission API v1 providers](Permissions-and-LuckPerms), retaining that native default. Commands, editor operations and selector clicks check their own nodes. Minecraft's separate vanilla command is `/bossbar`.
+Stable 0.2.0 and beta.6 use individual [permission nodes for LuckPerms and other Fabric Permission API v1 providers](Permissions-and-LuckPerms), with native game-master permission (normally operator level 2) as the fallback when the provider does not answer. Commands, editor operations and selector clicks check their own nodes. Minecraft's separate vanilla command is `/bossbar`.
 
 In this reference, `<value>` is required and `[value]` is optional. Replace each placeholder, including its brackets, with your value.
 
@@ -11,7 +11,7 @@ In this reference, `<value>` is required and `[value]` is optional. Replace each
 | `/boss create new <template>` | Creates a default template with empty media folders. |
 | `/boss create preset <preset> <template>` | Copies a preset and its media into a new template. Preset names autocomplete. |
 | `/boss template list` | Lists active templates. |
-| `/boss template schema` | Development source only: exports shared definitions and installed addon settings to `config/clockwork-bosses/template-schema.json`; not in the previously supplied test jar. |
+| `/boss template schema` | Exports shared definitions and installed addon settings to `config/clockwork-bosses/template-schema.json`. Available in stable 0.2.0 and beta.6. |
 | `/boss template edit` | Opens the Templates/Presets picker. |
 | `/boss template edit <template>` | Opens an active template. |
 | `/boss template edit preset <preset>` | Opens a reusable preset. |
@@ -49,7 +49,7 @@ Left-click sets corner one; right-click sets corner two. In activation selection
 
 ## Compatibility capture
 
-Capture starts turned off. Released 0.1 requires operator access; the development source uses `clockwork_bosses.command.debug`, with native game-master fallback:
+Capture starts turned off. Stable 0.2.0 and beta.6 use `clockwork_bosses.command.debug`, with native game-master fallback:
 
 ```text
 /boss debug on
@@ -84,3 +84,5 @@ required. `/bossworkshop open/logout/reload` are temporary aliases with the same
 checks. `/boss reload` applies gameplay/templates, separately from the connection.
 Core file commands now report actual completion in later chat, not their immediate
 admission result. See [Workshop](Workshop) for upgrade/storage/authentication.
+
+Testing commands beginning with `/cwtest` belong to the separate development [Test Mod](Boss-Observatory-and-Test-Mod#commands). Installing the stable core alone does not add them.

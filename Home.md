@@ -1,6 +1,6 @@
 # Clockwork Bosses
 
-Clockwork Bosses lets you build complex boss fights around vanilla mobs (wardens for now). You can set arena triggers, health phases, attack sequences, custom skins and audio, player buffs/potions, and loot. This wiki covers **release 0.2.0** and earlier 0.1/beta evidence for **Minecraft 26.3 on Fabric**.
+Clockwork Bosses lets you build complex boss fights around vanilla mobs (wardens for now). You can set arena triggers, health phases, attack sequences, custom skins and audio, player buffs/potions, and loot. Start with **stable release 0.2.0** for **Minecraft 26.3 on Fabric**. Separately labelled sections cover the local **0.3.0-beta.6** checkpoint and unfinished development work.
 
 Start with a preset, make an arena, place the encounter in your arena, then tune it in the in-game editor. You can get a fight running without opening any configs, and you can edit bosses on the fly!
 
@@ -29,32 +29,27 @@ jar requires a server/client restart; this preparation did not deploy it.
 
 ## Experimental addon development
 
-The development source after 0.1 adds **experimental API revision 1**. Addons can register actions and their editor settings, then use the existing encounter systems. Core attacks, recovery, roar and burrow use that same contract.
+The action API is included in stable 0.2.0 and the beta.6 checkpoint, but its contract remains **experimental revision 1**. Addons can register actions and editor settings and use the existing encounter systems. An experimental API inside a stable mod release does not promise binary compatibility between core versions.
 
-- [Addon API](Addon-API): what an API is, what addons own, interruption cleanup and compatibility promises.
-- [Lightning addon walkthrough](Lightning-Addon-Walkthrough): follow the actual example from registration through execution and cleanup.
-- [API reference](API-Reference): exact contracts, setting limits, capabilities and encounter events.
+- [Addon API](Addon-API): what addons own, interruption cleanup and compatibility limits.
+- [Lightning addon walkthrough](Lightning-Addon-Walkthrough): the example from registration through execution and cleanup.
+- [API reference](API-Reference): methods, settings, capabilities and encounter events.
 
-These features require an API development core on the server; clients installing it must use a matching build. The latest source also adds a native Warden fallback for players without the core client. Neither change is in the released 0.1 jar or covered by its checks. The earlier test installation used `0.2.beta.1`, including the API, optional-client fallback, template schema, potion fixes, permissions and compact editor. New runtime checks remain pending; no stable API compatibility is promised yet.
+Build an addon against the exact core version it will run with. Some addons also require a client installation; native-only server addons do not automatically require one.
 
 ## Start here
 
-The development source also adds [LuckPerms and other Fabric v1 permissions](Permissions-and-LuckPerms).
-You can delegate template editing, preset editing and encounter control separately.
-Without a provider answer, administrative access still defaults to operator level 2.
-This change compiles and is included in `0.2.beta.1`; permission-provider playtests are pending.
-
-The development source also adds a [compact workshop-colored editor](In-Game-Editor#development-source-compact-workshop-layout):
-smaller spacing and adaptive field columns retain Minecraft's normal text size.
-It compiles and is included in the installed `0.2.beta.1` build; in-game layout checks are pending.
-
-Core `0.2.beta.2` adds [adjustable pupils](Skins-and-Face-Controls#development-source-pupil-controls) to the native editor and renderer. The matching controls/preview are published at [the Cloudflare workshop](https://workshop.clockworkboss.com). The website is separate from the mod jar; connected editing needs the updated server schema. New in-game checks remain pending.
-
 1. [Install the mod and run your first encounter](Installation-and-Quick-Start).
 2. [Choose a template or player-count preset](Templates-and-Presets).
-3. [Use the editor](In-Game-Editor) to adjust the fight.
+3. [Use the in-game editor](In-Game-Editor), or [connect the hosted Workshop](Workshop).
 4. [Set activation and arena boundaries](Arenas-and-Activation).
-5. [Work through the in-game playtest checklist](Playtest-Checklist) before opening it to players.
+5. [Work through the playtest checklist](Playtest-Checklist) before opening the encounter to players.
+
+Stable 0.2.0 includes optional client support, permission nodes, the compact editor, pupils, shared schema and spatial audio. [Permissions and LuckPerms](Permissions-and-LuckPerms) explains delegated access. Provider-specific playtests still need their own results.
+
+**Local beta.6** adds encounter PvP protection, safer potion placement with Better Combat and cosmetic eyebrow expressions. It is packaged and automatically tested, but has not been deployed. The hosted beta compatibility gap remains recorded separately. [Versions and release status](Versions-and-Release-Status) is the starting point for those distinctions.
+
+[Boss Observatory and Test Mod](Boss-Observatory-and-Test-Mod) covers the separate development testing tool. Its local stability runner and report viewer are available in source; the complete native GUI/shared-service workflow is unfinished.
 
 ## Build your encounter
 
@@ -68,7 +63,7 @@ Core `0.2.beta.2` adds [adjustable pupils](Skins-and-Face-Controls#development-s
 
 ## Keep these three things in mind
 
-- **Match installed client/server builds.** Released 0.1 needs the mod on every client. The later source adds [optional-client support](Compatibility-and-Testing#development-source-optional-client-support); clients without it see native visuals. Restart installations after a code update.
+- **Match installed client/server builds.** Stable 0.2.0 supports clients without Clockwork Bosses through the native fallback. Clients using the editor, custom visuals or audio need the matching core build. Other mods can still require clients. Restart after a jar update.
 - **Save and Reload saved do different jobs.** Save writes the file. Reload saved applies saved templates to loaded bosses. Save first.
 - **Templates and presets are separate.** Editing a preset changes future copies, not encounters already using an active template.
 
@@ -76,6 +71,6 @@ For exact syntax, see [Commands](Commands). For file edits, see [Configuration r
 
 ## Release scope
 
-The 0.1 release recorded 4,384 config/media assertions, 1,038 native GUI assertions, and 28/28 native server tests both with and without the supplied server pack. A packaged production jar also passed startup and a spawn/activate/save/remove check in a disposable local pack server.
+The earlier **0.1** release recorded 4,384 config/media assertions, 1,038 native GUI assertions, and 28/28 native server tests both with and without the supplied server pack. A packaged production jar also passed startup and a spawn/activate/save/remove check in a disposable local pack server.
 
 Those checks do not cover every modpack, real multiplayer latency, or full-pack client play. See the [testing page](Compatibility-and-Testing) for what those checks cover and what still needs testing.

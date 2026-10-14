@@ -10,7 +10,7 @@ You can edit the server's templates and presets in-game using native Minecraft c
 
 The first command opens a picker with **Templates** and **Presets** tabs. The other commands open a specific file directly.
 
-The development source supports [delegated editing permissions](Permissions-and-LuckPerms).
+Stable 0.2.0 and beta.6 support [delegated editing permissions](Permissions-and-LuckPerms).
 `clockwork_bosses.command.template.edit` allows active templates;
 `clockwork_bosses.command.preset.edit` allows reusable presets. Either opens the
 picker, which lists only the kinds you can edit. **Reload saved** separately needs
@@ -30,9 +30,7 @@ expanded field/page help. A short footer and field tooltips remain available
 with help collapsed. Short darkness explanations still appear by their fields.
 Phase/reward dragging and scroll bounds use the same compact row measurements.
 
-Common/client compilation passed. This layout is packaged in `0.2.beta.1` and
-installed in the test environment. Installed file hashes match; a new in-game
-GUI session has not been checked. Check several GUI scales before release.
+The compact layout is included in stable 0.2.0. The later beta.6 checkpoint passed automated loot and face-editor checks at three representative sizes, including a rendered detached Warden preview. These checks do not replace a real multiplayer editor session or your own GUI-scale check.
 
 ## Save and reload
 
@@ -82,7 +80,7 @@ You can try a new order in your local draft before you Save. After reordering he
 
 ## Safe saves
 
-- Operational requests require authorization and a server-issued session token. Released 0.1 uses game-master permission; the development source checks the relevant edit/reload node, with game-master fallback. Closing your own session remains possible after revocation.
+- Operational requests require authorization and a server-issued session token. Stable 0.2.0 and beta.6 check the relevant edit/reload node, with game-master fallback. Closing your own session remains possible after revocation.
 - Sessions expire after 30 minutes and clear on disconnect.
 - Revision checks reject stale edits if another admin or a hosting panel changed the file.
 - One rolling `template.json.gui-backup` retains the previous file.
@@ -102,8 +100,7 @@ For a registered action, **Action default** writes null and uses that setting's
 declared default. It does not copy a parent's `action_settings`. Base/parent
 inheritance for ordinary phase/combat overrides retains its existing meaning.
 
-Offline checks passed; these changes came after the packaged optional-client test
-jar and have not had a new in-game GUI check. See
+Shared definitions are included in stable 0.2.0 and beta.6. The old optional-client test jar is historical and must not be used to infer current support. See
 [Templates and presets](Templates-and-Presets#development-source-format-and-schema).
 
 ## Development source: shared control visibility
@@ -114,12 +111,11 @@ children expose duration. Registered actions use their own Action settings.
 Melee-only actions hide Sonic overrides, and Sonic-only actions hide melee.
 Recovery/roar/burrow hide unused combat overrides. Hidden values remain stored
 so switching back does not lose them. The core roar's filename control and saves
-now apply the same lowercase OGG rules as other sounds. These controls compile
-and pass offline checks; a new real GUI session has not been tested for this pass.
+apply the same lowercase OGG rules as other sounds. These definitions are included in stable 0.2.0 and beta.6; real addon-specific editor interactions still need their own playtest.
 
 ## Experimental addon controls
 
-With an API development build, installed action addons appear in the subphase Type dropdown alongside core actions. Their declared fields appear under **Action settings**. The server supplies labels, help, defaults, choices and ranges; clients generate ordinary number fields, boolean choices and text/dropdown controls from those descriptions.
+With stable 0.2.0 or a matching beta core, installed action addons appear in the subphase Type dropdown alongside core actions. Their declared fields appear under **Action settings**. The server supplies labels, help, defaults, choices and ranges; clients generate ordinary number fields, boolean choices and text/dropdown controls from those descriptions.
 
 These descriptions contain data; they do not download Java code to the client. A server-only addon using native visuals can provide these controls without an addon client installation. Addons with new assets/renderers/entities or custom networking may still need a client installation.
 
@@ -136,4 +132,12 @@ automatic placement; -1 follows the inner/bottom edge of the owning eye. Scale
 The website exposes the same settings and previews; imported omissions remain
 unchanged. See [Skins and face controls](Skins-and-Face-Controls#development-source-pupil-controls).
 
-These changes are packaged in `0.2.beta.2`, and the website controls/preview are live at [the Cloudflare workshop](https://workshop.clockworkboss.com). A connected editor needs the new core schema; install the updated jar on the server and modded clients. In-game checks remain pending.
+Pupil controls are included in stable 0.2.0 and beta.6. The separate Workshop uses the connected server schema to expose supported fields. The beta.6 checkpoint includes native face/editor checks; real multiplayer visual checks remain pending.
+
+## Local beta.6: eyebrow expressions
+
+Under **Glowing eyebrows**, choose Angry, Neutral, Curious or Sad and adjust each rotation from −45° to 45°. Enable **Encounter expressions** to assign poses for melee, sonic boom, roar, getting hit and changing target.
+
+The **Preview expression/pose** selector shows a still pose. It does not run encounter events, and the pose/sample selectors are not saved template fields. Save the actual rule settings, then Reload saved and test the boss.
+
+A hurt pose takes priority over an attack and restores it only while that attack is still active. [Skins and face controls](Skins-and-Face-Controls#development-source-eyebrow-expressions-and-combat-events) explains inheritance, priority, random pools and expiry. These controls are locally packaged/tested in beta.6, not deployed to hosted beta.

@@ -82,7 +82,7 @@ The later template tooling foundation adds `format_version: 1` to new/saved
 files and bundled presets. A missing version means an older revision-1 template;
 reading it leaves the file alone. Unsupported explicit versions and duplicate
 JSON member names are rejected. Existing installed presets are preserved.
-This work is source-only and came after the `0.1-client-optional.1` test jar.
+This format/schema foundation is included in stable 0.2.0 and beta.6. The older `0.1-client-optional.1` jar predates it.
 
 An operator running a newly built jar can export the shared setting definitions:
 
@@ -123,36 +123,20 @@ and `TEMPLATE_SCHEMA.md` in the source repository for the format/validation boun
 
 ## Experimental browser editor
 
-The first Template Workshop has a copper/brass interface, an expandable contents
-index on the left and setting fields on the right. It uses schema revision 2 and
-template format 1. Its initial hosted preview is private, not a public template
-library or sharing service.
+The Workshop has two workflows. **Standalone editing** reads local JSON/JSON-with-comments and downloads plain JSON without a server login. **Connected editing** uses a private Minecraft-issued login to work with server-owned drafts, templates and supported media.
 
-1. Choose **New template** for defaults or one of the bundled presets, or
-   **Import** an existing JSON/JSON-with-comments file.
-2. Expand a section in the index, then open its settings on the right. Fields
-   show their options, allowed ranges and concise help.
-3. Use **Manage phases** to add, remove or reorder stages. Each phase includes
-   combat overrides, registered-action subphases and roar interludes.
-4. Use **Download JSON** to save. Copy the file into the corresponding server
-   template folder as `template.json`, then run `/boss reload`.
+1. Choose a new template or bundled preset, or Import an existing file.
+2. Edit settings and manage phases/subphases in the browser.
+3. For standalone work, **Download JSON**, copy it into the intended template folder as `template.json`, then run `/boss reload`.
+4. For connected work, wait for **Save draft**, then **Publish draft**, then run `/boss reload` to apply it to already spawned bosses. Publishing reads the saved draft, not unsaved browser fields.
 
-Edits live in the current browser tab until downloaded; closing the tab loses
-unsaved edits. Files are read locally, with no template cloud storage. Downloads
-are plain JSON, so handwritten comments and whitespace are not retained. Unknown
-addon fields, hidden controls, ordered lists and unedited number tokens remain
-in the document. Omitted imported settings are not filled with creation defaults.
+Standalone edits stay in the tab until downloaded. Downloads remove handwritten comments/whitespace while preserving unknown addon values, ordered entries, explicit nulls, unedited number tokens and imported omissions. Local preview files are not uploaded server media.
 
-**Load addon schema** opens the server's `/boss template schema` export and adds
-that server's registered action settings to the forms. The command requires a
-jar built from the later schema source; it is not in `0.1-client-optional.1`.
-The browser does not run addon code or verify installed server resources.
+**Load addon schema** accepts the server's `/boss template schema` export. Connected editing uses that server's live schema. Neither route runs addon Java in the browser; server validation remains authoritative.
 
-This first web version edits skin and glowing-face coordinates, but has no 3D
-skin preview or visual Minecraft item picker. Audio and skins remain files in
-the server template folder; the website neither uploads them nor edits a running
-server. Server validation remains the final check for media, addons, registry
-IDs, world geometry and encounter rules.
+The current Workshop supports appearance previews, skin fetching, authenticated sound lists/playback and draft OGG uploads where the connected server provides the capability. Draft uploads do not alter active encounter files until publication. Built-in preset sources remain read-only; create a draft/copy for changes.
+
+See [Workshop](Workshop) for login, media limits and publication, [Workshop troubleshooting](Workshop-Troubleshooting) for conflicts/recovery, and [Versions and release status](Versions-and-Release-Status) for channel support. The locally tested beta.6 face controls are separate from the last verified hosted beta.
 
 ## Spawn settings
 
@@ -167,3 +151,7 @@ Spawn position belongs to the template, not a global spawn file. `/boss setspawn
 Remove encounter instances first, including instances in unloaded chunks. The command refuses deletion while loaded bosses use that template. It removes the active template from the list and retains the whole folder under `config/clockwork-bosses/deleted-templates/`.
 
 You can't delete presets with this command. See [Commands](Commands) for boss removal and the rest of the command list.
+
+## Boss templates and test presets
+
+A boss preset is a reusable starting point for an encounter. An Observatory **test preset** describes how to test one: players, loadouts, bot decisions, repetitions, limits and expected outcomes. Keep those definitions separate. The shared test-preset editors are unfinished development work; see [Boss Observatory and Test Mod](Boss-Observatory-and-Test-Mod).

@@ -6,7 +6,13 @@ multiplayer, permissions, optional clients, the example addon and cleanup.
 Record Pass, Fail and Not run separately; recorded test evidence below is
 distinct from that plan.
 
-The recorded 0.1 release targets Minecraft 26.3, Fabric Loader 0.19.5, and Fabric API 0.161.0+26.3. That released jar needs the same Clockwork Bosses version on the server and every connecting client. The later source change below adds optional client support.
+## Read the evidence by version
+
+**Stable 0.2.0** and **local beta.6** are separate artifacts. The beta.6 checkpoint below is packaged and automatically tested, not deployed or manually verified in real multiplayer. [Versions and release status](Versions-and-Release-Status) summarizes the mod, Workshop and unfinished Observatory work.
+
+Older development sections below retain their original results and limits. Statements such as “current beta” within those dated records mean the host at the time of that check, not today's compatibility declaration. The old 0.1 release required matching clients; stable 0.2.0 includes optional-client fallback.
+
+The migration preserved source and artifacts and passed compilation/UI checks; it did not repeat runtime tests. Do not count those checks as a new server, client or multiplayer playtest.
 
 ## Release 0.2.0 — 2026-10-12
 
@@ -249,3 +255,192 @@ Rendered real-client/no-mod login, poor connections, full live-modpack fights an
 long-running TPS/heap checks remain manual. Native codec checks are not a rendered
 client session. The hosted website was not republished by this merge. Follow
 [Workshop](Workshop) and [Playtest checklist](Playtest-Checklist) before release.
+
+## Development preview: encounter PvP protection (0.3.0-beta.1)
+
+The isolated 26.3 suite now has **47 required GameTests**, all passing with and
+without Lithium 0.26.2+mc26.3. The seven new PvP cases exercise direct native melee,
+sweeps, flaming/tipped arrows, splash healing/poison/instant harm, lingering
+clouds, sourced effects, operator commands, TNT damage/knockback, owner logout
+and save/read/reassignment, immediate radius entry/exit/reload/removal, fixed
+boxes, overlapping encounter end and nested effect-context exception cleanup, and player-caused versus natural lightning.
+Existing combat, rewards, support and workshop native cases also pass.
+
+Full offline build passes **5,257 core audit assertions**, bounded file-worker
+checks and all thirteen workshop suites. Independent schema validation passes
+16 accepted and 12 rejected fixtures; portable contract export has 644 assertions.
+The browser's separate schema/default/null/legacy/preset/round-trip checks pass
+31 assertions. Native client boot/mask/model checks pass with Sodium/Lithium,
+EMF 3.3.11 and ETF 7.2.5. This verifies loaded code, not rendered multiplayer PvP.
+
+Real clients without the mod, high latency/loss, your live pack and Better
+Combat/Combat Roll still require multiplayer playtesting. No TPS benchmark or
+long-running heap profile was performed. No live jars were replaced and no
+server was restarted; the website candidate is not published.
+
+
+## Development preview: basic Better Combat compatibility (0.3.0-beta.2)
+
+Exact test environment: Minecraft 26.3, Java 25.0.4, Fabric Loader 0.19.5,
+Fabric API 0.161.0+26.3, Gradle 9.7.0 and Loom 1.18.2. Optional mods: Better
+Combat 3.2.2+26.3-fabric (metadata 3.2.2), Cloth Config 26.3.158 and Player
+Animation Library 1.2.8+mc.26.3. The official artifact's checksum and actual
+hand mask, weapon lookup, server handler and configuration handshake were inspected.
+
+All **54 required dedicated-server GameTests** pass with Better Combat,
+including the existing 47. Seven added cases cover hidden equipment and full
+inventory safety, native main-hand drinking/interruption/reuse, shared cooldown,
+weapon swaps, dual-wield attacks, death/exit cleanup, actual committed server
+hits, tested speeds, crits, scaled reach, phase crossing and protected multi-target
+melee/Fire Aspect/knockback. All **47 required native tests** also pass without
+Better Combat. Full build passes **5,257** audit assertions, the file-worker
+checks, all **13** workshop suites and **644** portable contract assertions.
+
+All **54 required tests** also pass with Better Combat and Lithium 0.26.2
+together. An initial intermittent fixed-box overlap failure passed on diagnostic
+rerun without a gameplay change. That fixture now moves the boss vertically
+within the same loaded chunk and asserts it stays loaded/alive; PvP production
+code is unchanged. The exact packaged jar boots dedicated servers with/without
+Better Combat, creates/activates/removes a fight and shuts down cleanly. Workshop
+disabled/unreachable, fixture migration and old-companion rejection pass.
+The separate native client recheck without Better Combat passes 2,700 model
+comparisons and 65,536 emissive pixels with Sodium/Lithium/EMF/ETF.
+
+An intermittent preexisting catalog-test timeout was reproduced: accelerated
+native GameTests consumed 300 ticks in 34 ms. The test now briefly yields while
+its real worker is pending; production batch/deadline logic is unchanged.
+Test-only `doTick()` calls advance embedded players without actual client
+connections. Those calls and all test classes stay outside the distributable.
+
+These are embedded native fixtures, not actual multiplayer. Client input and
+animations, latency/loss, mixed-client login, your full live pack and graves
+with Better Combat remain untested. Combat Roll was not included. Clockwork
+itself remains optional on clients; Better Combat's own exact configuration
+task rejects clients lacking its channel. No TPS or heap benchmark was run.
+
+The only new gameplay integration checks hand usability at potion grant/refresh.
+It is optional and adds no combat callback or tick listener. Nothing is deployed
+or published; the 0.2.0 release snapshot is preserved. Use [the focused checklist](Playtest-Checklist#development-preview-better-combat-030-beta2).
+
+
+## Publish autocomplete — prepared 0.3.0-beta.5, 2026-10-13
+
+Common/client compilation and jar/source packaging succeed. No regression
+tests or native game tests were added/run for this change. Source review shows
+the callback runs only after a successful publication, on the existing file
+worker. It updates one validated template name under the shared file-writer
+monitor and publishes a sorted immutable snapshot for autocomplete. Save draft
+does not call it. Current encounters retain their config snapshots; future
+spawns continue to read disk normally. Failed notification reports publication
+success with `template_index_refreshed=false`, leaving manual reload available.
+
+The website/documentation notice is: **Run `/boss reload` to apply these changes
+to bosses that are already spawned.** Legacy `reload_required=true` remains
+valid for that purpose. Mod/website installation and beta.5 compatibility
+declaration have not been performed; published beta.4/0.2.0 remain unchanged.
+
+## Beta website publication — 0.3.0-rc.1, 2026-10-13
+
+Beta declares exact support for mod 0.3.0-beta.4 and legacy 0.2.0, independently
+of its website version. All 29 public beta file hashes match the tested capture;
+root/scoped metadata GET/HEAD succeed. Foreign origins, invalid relay proofs and
+private assets remain denied. Production's version and all 27 pre/post file
+hashes are unchanged. No dev deployment, mod jar, server setting or credential
+change was made.
+
+The exact beta.4 jar's normal Java HTTP client reads public beta metadata and
+reports compatible/writable. Against that actual declaration, 23 loopback API
+assertions pass for owner/CSRF/origin/session isolation, exact JSON edits,
+validated OGG upload, publication, withdrawn compatibility and revoked owner
+permissions. The unchanged released0.2.0 API and current browser SDK's legacy,
+autosave, catalog and upload paths pass; the captured website has 27 SDK/relay
+contract tests. Public browser rendering was checked by the website owner.
+Real Minecraft-account/cloud relay editing and publishing remain playtest work;
+the earlier workerd/SQLite restriction was not bypassed. The native Minecraft
+results below are historical, not a new game run for this website release.
+
+## Beta host selection — 0.3.0-beta.4 preview, 2026-10-13
+
+The packaged channel is explicitly beta, selecting `https://beta.clockworkboss.com`
+for new build-channel configurations. Existing explicit URLs remain pinned;
+`testing_channel=beta` deliberately overrides them with a separate identity.
+The build and all 14 Workshop suites pass, including 62 channel assertions and
+5,257 core audit assertions. Jar metadata and shared browser/relay selection
+were checked. Gameplay code is unchanged; the native results below are from
+beta.3, not a new beta.4 Minecraft run. No deployment, hosted login, server
+setting changes, credential migration or website compatibility declaration
+was performed. Current beta supports only mod 0.2.0, so this preview remains
+read-only there until tested support is explicitly declared.
+
+## Workshop channels — 0.3.0-beta.3 preview, 2026-10-13
+
+- Full common/client build, 5,257 audits, file-worker checks and all **14**
+  workshop suites pass. The new channel suite has **59** assertions for explicit
+  build selection, legacy/pinned/custom URLs, independent identities, origin
+  binding, no version-suffix inference, metadata/size/redirect checks, exact
+  supported versions/capabilities and authenticated read-only/mutation gates.
+- All **47 required native server GameTests** pass; gameplay/PvP code is unchanged.
+- The **actual unchanged released 0.2.0 jar** runs the owner/CSRF/draft/download/
+  publish regression in a separate Java classpath without new metadata. This is
+  released API code with disposable HTTP/storage fixtures, not Minecraft account
+  login or a hosted-cloud end-to-end test.
+- Canonical browser checks pass for web0.2.1/mod0.2.0, empty dev allowlists,
+  wrong origins/channels, missing/invalid/oversized metadata, read-only recovery,
+  logout, autosave and a compatibility change immediately before raw XHR upload.
+  Existing actual SDK autosave, item-catalog and sound-upload regressions pass.
+
+The current beta declaration includes only 0.2.0; dev declares none. A new 0.3.0-beta.3 connection
+there is correctly read-only until explicit compatible site publication. Browser
+source/dev assets are prepared only. Captured release manifests and 0.2.0/0.2.1
+website bytes are unchanged. No live/test settings, keys, deployments, commits or
+pushes are changed. Live cloud/real-account login, pixel GUI checks, latency and
+TLS/cloud relay end-to-end were not performed; the documented Windows
+workerd/SQLite restriction was not bypassed.
+
+## Local tested checkpoint: 0.3.0-beta.6
+
+Prepared October 13, 2026, for existing friendly-fire, Better Combat/potion and
+face controls. No additional roadmap mechanic was added. One universal jar:
+`clockwork_bosses-0.3.0-beta.6.jar`, explicit beta build channel, API revision 1.
+
+SHA-256: `d917fbe4af296e5b54d839b6c04f0db9336f98549b1eff508f5f56b6f58473de`.
+
+- Full offline build/check passed: **74,241** audit assertions plus registered
+  Workshop/file-worker suites.
+- Native servers passed **56** required GameTests without Better Combat, **63**
+  with Better Combat, and **63** with Better Combat plus Lithium.
+- Native client passed **2,700** model comparisons, **65,536** emissive pixels
+  and **393,217** face-mask assertions; editor passed **1,104** loot-GUI and
+  **130** face-GUI assertions at three representative sizes, with a rendered preview.
+- Exact jar/API passed **23** isolated session/publishing/security assertions.
+  Packaged dedicated servers booted with/without Better Combat, exercised
+  commands, handled disabled/unreachable Workshop and shut down cleanly.
+  Loader rejected the old companion before duplicate initialization.
+- Local website passed **68** regression checks and actual standalone browser
+  Import/Download/edit/reimport with precise unknown data retained.
+
+Versions: Minecraft 26.3; Temurin Java 25.0.4; Loader 0.19.5; Fabric API
+0.161.0+26.3; Better Combat 3.2.2+26.3-fabric; Cloth Config 26.3.158; Player
+Animation Library 1.2.8+mc.26.3; Lithium 0.26.2+mc26.3; Sodium 0.9.2+mc26.3.
+Final native client/GUI used EMF 3.3.11 and ETF 7.2.5.
+
+**Hosted beta is not yet compatible.** Its public declaration remains website
+0.3.0-rc.3/build c68627b1, supporting only mod beta.4, beta.3 and 0.2.0.
+The actual jar's HTTPS client verified beta.6 is read-only for editing/publishing.
+Published beta controls/schema lack the new face fields. Local beta.6 website
+Save/Publish tests use a deliberately synthetic declaration/auth fixture; they
+do not establish live support. A separately approved beta website update is
+required. Stable/dev sites and live server settings were not changed.
+
+These server tests use embedded players. No real multiplayer, high-latency/loss
+run, complete live modpack, actual gravestone interaction or heap/TPS benchmark
+was performed. Real optional-Clockwork login remains pending here; a server
+with Better Combat still follows Better Combat's own client requirements.
+No deployment, installation, commit or push occurred. Historical released
+0.2.0 and its main/tag snapshot remain separate.
+
+## Separate Observatory development evidence
+
+Test Mod **0.4.0-dev** uses a fingerprinted beta.5 development core snapshot, not stable 0.2.0 or an automatically interchangeable beta.6 jar. Its historical six-cycle stability fixture passed native death, four phases and cleanup across empty offhand, occupied shield and full inventory cases. Each fight took 195 native ticks. This low-damage fixture is not balance validation, reward coverage or proof of a leak-free server.
+
+The later native GUI/shared-service extension compiled, but the full profile-launch → GUI → saved-results flow and browser connection to that shared service remain unfinished/unverified. Migration checks did not rerun the stability suite. [Boss Observatory and Test Mod](Boss-Observatory-and-Test-Mod) lists supported workflows, evidence and remaining coverage.

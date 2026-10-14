@@ -27,7 +27,7 @@ and the rendered multiplayer/latency checks that remain manual.
 
 Install the universal `clockwork_bosses-0.2.0.jar` on the server and on clients using the enhanced features, alongside the matching Fabric setup. Remove an old companion jar when upgrading; preserve its config/data. Restart the server and every client after replacing the jar. `/boss reload` cannot load new code or update client metadata.
 
-All `/boss` commands require Minecraft's native game-master permission, normally operator level 2.
+Core administration defaults to Minecraft game-master permission, normally operator level 2, unless a [permission provider](Permissions-and-LuckPerms) grants or denies the relevant node. Workshop login/reload requires native owner permission, normally operator level 4; ordinary boss permission grants do not grant Workshop ownership.
 
 ## 1. Create a template
 
@@ -114,14 +114,14 @@ Spawn a fresh encounter when you're ready for another full test. [Compatibility 
 ## Upgrading an existing setup
 
 - Back up your templates, media, and world before changing installed versions.
-- Update the server and all clients together, then restart them.
+- Update the server and clients that install Clockwork Bosses to matching builds, then restart them. Clients using the native fallback do not need the core jar.
 - Existing templates and presets are preserved. Missing new settings do not necessarily become enabled.
 - Older development folder layouts need to be moved manually into the [template-local layout](Templates-and-Presets). There is no automatic folder migration.
 - Use `/boss reload` after configuration or media edits. Code updates still need a restart.
 
 ## Merged workshop upgrade
 
-For 0.2.0-beta.4, stop the server, back up both jars outside mods, remove the old
+For stable 0.2.0 and later merged builds, stop the server, back up both jars outside mods, remove the old
 core and companion, then install one merged core jar with Fabric API. Loader
 rejects an old companion left alongside it before either initializes. Restart
 yourself; settings migration occurs on a worker. Existing canonical settings win;
@@ -131,3 +131,7 @@ where they were. A fresh install keeps workshop access disabled. See [Workshop](
 Clients with the mod use the same jar; players without it retain native gameplay
 fallback. Rendered mixed-client behavior still needs a playtest. The website is
 separate and no embedded HTTP server or extra inbound port is introduced.
+
+## Trying the beta
+
+The locally packaged checkpoint is **0.3.0-beta.6**. Use a separate test server/world and matching modded clients. It is not a stable upgrade recommendation. Hosted beta support was blocked at the recorded checkpoint; a local jar or website build does not update the hosted declaration. See [Versions and release status](Versions-and-Release-Status) for stable, beta and unfinished work.

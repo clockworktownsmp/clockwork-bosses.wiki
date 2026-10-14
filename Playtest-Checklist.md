@@ -11,7 +11,7 @@ does not count as passed. Repeat relevant sections after fixing a failure.
 - Use a separate test world/server and copies of templates you can change freely.
   Several checks deliberately kill players, remove bosses or restart the server.
 - Install matching core builds on the server and modded clients. The current
-  core is `0.2.0-beta.3`. Keep one core jar in each mods folder.
+  locally tested development checkpoint is `0.3.0-beta.6`; the release remains `0.2.0`. Keep one core jar in each mods folder.
 - Use Survival for players taking part in the fight. An operator can switch to
   Creative for setup, but Creative/Spectator players are not normal attack targets.
 - Bring a second player or account for targeting, late joins and shared-state
@@ -229,8 +229,8 @@ hits, which is a different condition from an attack completing.
 ## Reusable fight potion and graves
 
 - [ ] **Personal offhand.** Enter carrying a shield or valuable named offhand
-  item. **Pass:** the fight potion is supplied, and the displaced item is
-  recoverable exactly once when support ends.
+  item. **Pass:** the equipment stays in its slot and the potion uses a free
+  inventory slot. Drink from the main hand; cleanup leaves equipment untouched.
 - [ ] **One completed drink.** Take damage and reduce hunger, then finish one
   drink. **Pass:** the configured healing/food/saturation is granted once. The
   default healing is 20 HP and the default cooldown is 15 seconds.
@@ -247,11 +247,11 @@ hits, which is a different condition from an attack completing.
   in the offhand, then repeat with it in inventory. **Pass:** after the final
   eligible encounter ends, temporary bottles are removed and the original
   offhand item remains exactly once. Reopen inventory to check the real contents.
-- [ ] **Full inventory.** Repeat exit/removal with all slots occupied.
-  **Pass:** your original personal item is preserved through the supported
-  inventory/drop/recovery path rather than silently disappearing or duplicating.
+- [ ] **Full inventory.** Enter with all inventory/offhand slots occupied.
+  **Pass:** no gift is made, a useful message appears, and nothing is moved,
+  overwritten or dropped. Free a slot and reenter to retry.
 - [ ] **Death and grave recovery.** With the actual grave mod, die with a
-  personal offhand displaced, end the encounter, then recover the grave.
+  personal offhand equipped, end the encounter, then recover the grave.
   **Pass:** the grave has your personal items, not a usable temporary fight
   potion; recovery does not duplicate the original offhand.
 - [ ] **KeepInventory and a totem.** If used by your server, repeat with
@@ -397,9 +397,7 @@ See [permission nodes and commands](Permissions-and-LuckPerms) for the grants.
 
 ## Lightning example addon
 
-Install the separately built `clockwork_lightning_example-0.1.1.jar` on the test
-server with the core version it requires. The packaged example currently pins
-`0.2.0-beta.3`; rebuild it after changing the core build. A matching core client
+Build the separate lightning example against the exact test core and install that matching addon jar. Current source identifies addon `0.1.8` and expands its core dependency from the configured build version (currently beta.6). This source inspection is not a new addon build/runtime result; inspect the actual jar metadata before installation. A matching core client
 can use the editor without a client copy of this addon.
 
 - [ ] **Discover and configure.** Add a subphase of **Example lightning**, set
@@ -422,8 +420,7 @@ can use the editor without a client copy of this addon.
 
 ## Connected workshop
 
-If the server runs the web companion, use `/bossworkshop open` with the authorized
-owner account and the shared website. This is separate from the core GUI.
+If the merged core has Workshop access enabled, use `/boss workshop open` with the authorized owner account. No separate companion jar is required. The old `/bossworkshop open` is a temporary alias. Select a website that explicitly supports the installed core; hosted beta excluded beta.6 at the recorded checkpoint. Browser editing is separate from the core GUI.
 
 - [ ] **Round trip.** Edit eye/pupil positions, a phase override and sound range
   0 in the website. Save draft, Publish, then open the same template in-game.
@@ -500,3 +497,63 @@ Actual result:
 Repeatable? How many times?
 Screenshot/video, debug dump and log:
 ```
+
+## Development preview: encounter PvP protection (0.3.0-beta.1)
+
+Use two survival players with server PvP enabled. Enable
+`boss_bar.pvp_protection.enabled` and configure a known arena.
+
+- [ ] Dormant: normal PvP. Activated/emerging: block both directions of harm,
+  including a player outside attacking someone inside and the reverse.
+- [ ] Test melee, sweeps, crits, flaming/tipped arrows, tridents/Channeling, splash/lingering
+  poison and instant harm, and attributed TNT/explosions. No player hurt/push;
+  the same attacks still affect ordinary mobs.
+- [ ] Healing/helpful buffs, boss attacks, self harm and ordinary hazards still
+  work. Existing poison is not erased; authorized `/effect give` still works.
+- [ ] Leave/re-enter; move radius arenas; retain fixed boxes. Include arrows
+  already in flight, shooters logging out, reload off/on, kill/remove and overlaps.
+- [ ] Repeat with an unmodded client, high latency/poor connections, then the
+  combat pack. Record versions and observed results; native tests are separate.
+
+
+## Development preview: Better Combat (0.3.0-beta.2)
+
+Use the pinned versions in [Compatibility and testing](Compatibility-and-Testing#development-preview-basic-better-combat-compatibility-030-beta2),
+two Survival players and a copied test encounter. Record Pass, Fail or Not run.
+
+- [ ] Empty offhand, occupied shield, dual weapons, and a two-handed weapon
+  hiding equipment: potion placement is safe and personal items stay put.
+- [ ] Select the inventory bottle in the main hand; drink, interrupt, swap
+  weapons, and try copies in both hands: one successful dose and one cooldown.
+- [ ] Full inventory fails safely. Exit/removal during drinking and actual
+  death/grave recovery leave no usable temporary bottle or duplicated gear.
+- [ ] Fast/slow weapons, dual wielding, crits, scaled reach and phase crossing:
+  one health loss per accepted hit, normal animations, no distant damage.
+- [ ] Protected melee/sweeps, Fire Aspect and projectiles in both directions:
+  no player damage/push/harmful effects; boss/environmental damage still works.
+- [ ] Test a client with Better Combat but without Clockwork. Separately run
+  without Better Combat and without the Clockwork client. Repeat at real ping.
+
+## Local beta.6: expression rules
+
+Use matching beta.6 server/client jars in an isolated world. These are pending real-player checks, separate from the native automated fixtures.
+
+- [ ] **Static shapes and rotation.** Try all four shapes and independent −45°/45° angles, then Save/reopen/Reload saved. **Pass:** fields persist and pixels stay inside the face; ordinary Wardens remain unchanged.
+- [ ] **Hit priority.** Give hurt and melee different shapes, then hit during wind-up. **Pass:** hurt temporarily overrides the attack and returns to it only if it is still active.
+- [ ] **Target, roar and sonic rules.** Use distinct poses with two players. **Pass:** hurt wins over attack/roar, which wins over target change, then resting face. Check cooldowns and expiry; the ten-tick watcher can add up to nine ticks.
+- [ ] **Random and inherited values.** Use a restricted random pool and null rotation overrides. **Pass:** draws stay in the pool; inherited angles use the base pose; resting changes follow completed swings/beams.
+- [ ] **Interruption and cleanup.** Change phase, reload, remove and stop during a reaction. **Pass:** stale reactions do not survive the owning state or alter ordinary combat.
+- [ ] **Preview versus fight.** Change local pose/sample selectors without editing a rule. **Pass:** selectors are not saved fields; the actual boss uses encounter events. Repeat with real ping and your rendering pack.
+
+## Connected Workshop failure and recovery
+
+- [ ] **Unsaved fields.** Change fields after saving or during confirmation. **Pass:** publishing requires a successful save of the intended draft rather than silently publishing older values.
+- [ ] **Concurrent change.** Change spawn/arena in-game after loading a web draft. **Pass:** stale mutation is rejected; download browser edits, reopen Active and reapply only intended changes.
+- [ ] **Upload and outage.** Upload valid/invalid OGGs and interrupt a mutation. **Pass:** live files stay intact until successful publication; reconnect does not replay the operation.
+- [ ] **Unsupported server.** Use a deliberately unsupported test version. **Pass:** writes/autosave are blocked while permitted recovery downloads/previews remain available; local Import/Download still works.
+
+See [Workshop troubleshooting](Workshop-Troubleshooting). Real authenticated cloud Save/Publish for beta.6 waits for an approved compatible website release.
+
+## Observatory coverage
+
+Keep [Observatory development tests](Boss-Observatory-and-Test-Mod) separate from this manual checklist. Carpet results do not mark real login, rendering, resource packs, latency or Better Combat combos as passed. The complete native GUI/shared-service workflow remains unfinished.

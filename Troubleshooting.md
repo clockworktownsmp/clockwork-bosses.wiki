@@ -15,7 +15,7 @@ First, check that your installed server/client builds match, that you're looking
 
 ## A player without the client mod disconnects near a boss
 
-The previously released/installed 0.1 jar sends extra Warden metadata that a client without Clockwork Bosses cannot decode safely. The latest source filters those fields per recipient, but it must be built and installed on the server first; `/boss reload` cannot update code. Mixed-client runtime verification is still pending. See [optional-client compatibility](Compatibility-and-Testing#development-source-optional-client-support).
+The older 0.1 jar sends extra Warden metadata that a client without Clockwork Bosses cannot decode safely. Stable 0.2.0 and beta.6 include recipient-specific filtering/native fallback. Confirm the installed server jar, and use matching builds on clients that install the core; `/boss reload` cannot update code. Real mixed-client login/latency checks remain separate from native fixtures. See [optional-client compatibility](Compatibility-and-Testing#development-source-optional-client-support).
 
 With the new server source, players without the mod intentionally see a vanilla Warden and hear no custom file audio. They cannot open the editor. If a player has Clockwork Bosses installed, its build must still match the server; the fallback is not a repair for mismatched old client jars. Other mandatory mods and addons can still have their own client requirements.
 
@@ -121,9 +121,9 @@ Basic entries grant default items; advanced enchantment/component editing is not
 
 ## Experimental addon actions are missing or stopped
 
-These checks apply to API development builds, not the released 0.1 jar.
+These checks apply to the experimental API in stable 0.2.0 and beta.6; the old 0.1 jar has no API.
 
-- Verify the core was built from the API source; the example's current `>=0.1` dependency cannot distinguish an old 0.1 release from the API build.
+- Check the addon's exact core dependency in its jar metadata. Current example source pins the version used for compilation; rebuild it when changing the core. An API revision number alone does not promise binary compatibility.
 - Install the action addon on the server and restart. Reloading templates cannot load a newly installed jar.
 - Check its metadata entrypoint, registered ID and namespace. Duplicate/invalid registration or a failing entrypoint can prevent initialization.
 - A missing action ID rejects template validation. Restore the addon or edit the template to use an available action; saved settings are not silently replaced with another mechanic.
@@ -146,3 +146,11 @@ See [Compatibility and testing](Compatibility-and-Testing) for what was actually
 `Whole-number action settings require 32-bit integer bounds` means the addon declared a range outside `integer(key)`'s supported values. The addon author needs to fix its setting definition. You can't repair that schema by changing a template.
 
 Temporary action-owned entities intentionally cannot use portals or teleport across dimensions. This prevents native entity replacement from escaping cleanup. Ordinary entities retain their normal behavior, and same-world teleport is still available. A failed action remains stopped until a transition or reload; diagnose its logged error instead of expecting an automatic retry every tick.
+
+## Workshop writes or login fail
+
+Use [Workshop troubleshooting](Workshop-Troubleshooting) for unsupported versions, owner permission, channel selection, stale drafts, uncertain saves/uploads and reconnects. A Workshop outage does not stop boss fights.
+
+## Testing-tool results or GUI are missing
+
+The [Test Mod and Boss Observatory](Boss-Observatory-and-Test-Mod) are separate development work. Core installation alone does not add `/cwtest`, a testing profile or a finished GUI. Keep incomplete/unsupported tests labelled separately from passed scenarios.

@@ -131,7 +131,7 @@ For cooldown and in-flight attack behavior, continue to [Combat and targeting](C
 
 ## Experimental registered actions
 
-API development builds also accept registered action IDs as a subphase's Type. These features are outside the released 0.1 behavior documented above. See [Addon API](Addon-API) for scope and compatibility.
+Stable 0.2.0 and beta.6 accept registered action IDs as a subphase's Type. The API remains experimental revision 1; older 0.1 jars lack it. See [Addon API](Addon-API) for scope and compatibility.
 
 | Core action ID | Behavior |
 | --- | --- |
@@ -179,4 +179,4 @@ This partial object shows burrow followed by ordinary combat without a roar inte
 }
 ```
 
-Burrow relocation has compiled but still needs in-game testing for terrain, scale, interruptions, save/restart and moving radius membership. Existing 0.1 test results do not verify it.
+Burrow is included through the experimental action catalog in stable 0.2.0 and beta.6. Keep terrain, scale, interruption, save/restart and moving-radius playtests tied to the exact installed build; old 0.1 results do not verify this action. See [Compatibility and testing](Compatibility-and-Testing) and [the playtest checklist](Playtest-Checklist).

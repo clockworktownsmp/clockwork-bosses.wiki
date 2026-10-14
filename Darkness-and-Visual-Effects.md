@@ -42,6 +42,11 @@ Dormant checks run every **10 ticks**. Active scans are rate-limited to 10 ticks
 
 Save changes and run `/boss reload` to apply them.
 
+For Workshop edits, **Save draft** and **Publish draft** must both succeed first.
+An **Active template changed** error requires reviewing the latest active template
+and reapplying the intended edits. Reload cannot apply a rejected save/publication.
+See [Workshop recovery](Workshop#drafts-and-media).
+
 ## Glow and phase transitions
 
 `warden_effects.color` is a **six-digit hex color** that tints emissive glow masks. A phase can override it. It won't recolor the whole skin.
@@ -49,3 +54,16 @@ Save changes and run `/boss reload` to apply them.
 A real health-phase transition can show a short white flash and a one-time dust burst matching the phase being entered. The burst is enabled by default, uses **128 particles** at size **0.65**, and stays capped at **128**. It is sent on phase changes, not every tick. Phases can override flash and particle settings.
 
 Use [Skins and face controls](Skins-and-Face-Controls) to align the eyes and eyebrows. The alignment preview uses stronger steady glow; the live boss keeps its configured color and pulse.
+
+## Development source: eyebrow expressions and combat events
+
+Later source supports named eyebrow shapes, independent rotations and optional
+event rules for attacks, player hits and target changes. A hit briefly overrides
+the attack expression, then returns to the still-active attack/recovery. Random
+resting expressions update after completed swings/beams, without a new random
+timer. These rules alter the glow face only; phase colors, darkness, skin pixels
+and native combat remain separate. See [Skins and face controls](Skins-and-Face-Controls)
+for fields, priority, cooldowns and examples. These controls are packaged in
+local checkpoint **0.3.0-beta.6**, with native fixture/editor/atlas checks passed.
+They are not deployed, and real multiplayer/rendering under load remain pending.
+Hosted beta blocked this undeclared version at the recorded checkpoint; a later website release must be checked separately. See [Compatibility and testing](Compatibility-and-Testing).

@@ -4,33 +4,15 @@ Read [Addon API](Addon-API) for an overview and [Lightning addon walkthrough](Li
 
 ## Status and scope
 
-This is **experimental API revision 1**, developed after the recorded 0.1 release.
-Use a core jar built from this source on the server. Clients installing the core
-must use a matching build; the latest source also provides a
-[native Warden fallback](Compatibility-and-Testing#development-source-optional-client-support)
-for players without it. The previously deployed 0.1 jar contains neither the API
-nor that fallback. No stable binary compatibility promise
-is made yet. `BossAddon.API_REVISION` and the core jar's
-`clockwork_bosses:api_revision` custom metadata identify the contract revision.
+This is **experimental API revision 1**, included in stable 0.2.0 and the local beta.6 checkpoint. The older 0.1 release contains neither this API nor optional-client fallback. Clients installing the core must match the server build; clients without it use native Warden presentation. Addons can still require their own client assets/networking.
 
-The public Java package is `clockwork.bosses.api`. This first contract provides:
+`BossAddon.API_REVISION` and `clockwork_bosses:api_revision` metadata identify the contract, not a stable binary compatibility guarantee. Build addons against the exact core version they will run with. [Versions and release status](Versions-and-Release-Status) separates released, local beta and unfinished work.
 
-- Registered actions with a per-execution lifecycle and owned cleanup scope.
-- Data-only setting descriptions, used by the compiler, editor and file comments.
-- Encounter notifications with immutable UUID-based snapshots.
-- A mob controller and capability boundary. The current backend controls Wardens.
+The public Java package is `clockwork.bosses.api`. The contract provides registered actions with owned cleanup, data-only setting descriptions, encounter notifications with immutable UUID snapshots, and a controller/capability boundary. The current backend controls Wardens.
 
-Core combat, melee, sonic boom, recovery, roar and burrow are registrations in
-the same action catalog. Their action classes use the public context/controller;
-Warden-specific animation details stay in the controller backend.
-Legacy `attack` and `recovery` subphases still work.
-No new health phases, subphases or actions are inserted into an existing template.
+Core combat, melee, sonic boom, recovery, roar and burrow use the action catalog and public context/controller. Warden-specific animation stays in the controller backend. Addons can reuse phases, membership, native targeting, support and rewards without rebuilding an encounter. Legacy `attack` and `recovery` subphases still work. Existing templates do not gain extra phases or actions automatically.
 
-Custom targeting strategies, conditions/triggers, arbitrary mob registration,
-custom client controls and a separate published API dependency are future work.
-Prove another mob adapter before promising arbitrary mob support. Addons can
-already reuse the existing phases, arena membership, native targeting, support
-and rewards without reimplementing an encounter.
+Custom targeting strategies, conditions/triggers, arbitrary mob registration, custom client controls and a separately published API dependency remain future work. Native beta.6 checks do not establish a second mob adapter or arbitrary addon compatibility.
 
 ## Register an addon
 
@@ -154,10 +136,10 @@ The portable format codec preserves unknown settings even when an addon is absen
 The encounter still cannot run that missing action. The GUI's **Action default**
 choice writes null, matching the API rule that missing/null scalar settings use
 their declared default; a present `action_settings` must remain an object.
-Format/schema revision 1 and API revision 1 are separate experimental contracts.
+Template format revision **1**, schema revision **2** and experimental API revision **1** are separate contracts.
 See [Templates and presets](Templates-and-Presets#development-source-format-and-schema)
 and `TEMPLATE_SCHEMA.md` in the source repository. This work follows packaging of
-`0.1-client-optional.1` and has not been packaged or deployed.
+`0.1-client-optional.1`. The schema is now included in stable 0.2.0 and local beta.6; packaging does not publish the separate website.
 
 ## Action lifecycle
 
@@ -300,14 +282,8 @@ dropdown fields, uses native warning particles and a visual-only lightning bolt,
 and routes damage through the encounter context. It has no mixins or client
 entrypoint and is not bundled or automatically installed with the core.
 
-Example addon 0.1.1 reads the core build's configured version/archive name
-and uses that exact jar. Its runtime dependency pins the same version;
-currently this is `0.2.0-beta.3`. Rebuild the addon after changing core
+Current example source identifies addon **0.1.8** and reads the core build's configured version/archive name. Its runtime dependency pins that exact version, currently **0.3.0-beta.6**. This is not a new addon packaging/runtime result. Rebuild the addon after changing core
 versions. See [the lightning checks](Playtest-Checklist#lightning-example-addon)
 for registration, editor integration, execution and cleanup.
 
-Current verification: core common/client Java, existing development sources and
-the independent addon compile against the configured Java 25 / 26.3 environment.
-Package the current source before installing a development jar; a previously packaged jar may predate later source changes. Runtime regressions, editor
-interaction with a server-only addon, interruption/save recovery and a second
-mob adapter remain unverified. Recorded 0.1 release results do not cover this API.
+Earlier verification recorded core/client and independent addon compilation in the Java 25 / Minecraft 26.3 environment. The later beta.6 core checkpoint has native lifecycle checks, but does not establish a newly built addon 0.1.8, server-only addon editor interaction, real multiplayer or a second mob adapter. Inspect the actual installed pair and run the addon checklist. Earlier 0.1 release results do not cover this API.

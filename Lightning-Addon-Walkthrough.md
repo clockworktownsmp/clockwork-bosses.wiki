@@ -2,7 +2,7 @@
 
 Follow the existing standalone lightning example from registration through cleanup to see how the pieces fit together. Start with [Addon API](Addon-API) if interfaces, factories or callbacks are unfamiliar.
 
-**Experimental revision 1:** use a core built from the API development source, not the previously released 0.1 jar. Core/client and example compilation have succeeded. In-game behavior, server-only editor interaction and interruption cleanup still need testing. The example is a separate addon and is not bundled or automatically installed with the core.
+**Experimental revision 1:** stable 0.2.0 and beta.6 include the API; the older 0.1 jar does not. Build this separate addon against the exact core version you will install. Current example source is 0.1.8 with a core-version pin; that source inspection is not a new packaging/runtime result. The example is not bundled or automatically installed with the core. Addon-specific playtests remain necessary.
 
 ## What the attack does
 
@@ -217,7 +217,7 @@ These commands compile/package without running tests. The example reads the core
 
 Install the latest development core and example addon on the server. Install the matching core client where you want the editor and enhanced boss presentation; this example needs no addon client installation. With the latest optional-client server source, players without the core client can also see its native particle warning and lightning. Mixed-client gameplay remains untested. Restart, edit a template from a modded client, add a subphase and select **Example lightning**, then Save and Reload saved.
 
-Addon **0.1.3** pins its runtime dependency to the same core version used to compile it; the current build requires **`0.2.0`**. This rejects the old 0.1 release and avoids a forward-compatibility promise for an experimental API. Rebuild the core, then the addon, after changing the core version. The corrected addon compiled and was packaged on 2026-10-12; runtime behavior still needs [the lightning playtest](Playtest-Checklist#lightning-example-addon).
+Current source identifies addon **0.1.8** and pins its runtime dependency to the core version used to compile it, currently **`0.3.0-beta.6`**. Build the matching core first, then the addon, and inspect the actual jar metadata. Earlier addon 0.1.3 packaging against core 0.2.0 on 2026-10-12 is historical evidence, not verification of this later source. Run [the lightning playtest](Playtest-Checklist#lightning-example-addon) for the pair you install.
 
 ## Configure it in a phase
 

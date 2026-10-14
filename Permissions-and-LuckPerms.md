@@ -2,11 +2,9 @@
 
 ## Status
 
-This feature is packaged in the `0.2.beta.1` test build after release 0.1.
-Common/server and client sources compile against Minecraft 26.3 and Fabric API
-0.161.0+26.3. Matching beta jars are installed in the test environment;
-permission-provider playtests remain pending. Earlier 0.1 jars retain their
-operator-only checks.
+Permission nodes are included in **stable 0.2.0** and the local **beta.6** checkpoint. They use Fabric Permission API v1. Earlier 0.1 jars retain operator-only checks.
+
+Provider-specific LuckPerms playtests remain separate from core automated checks. Do not infer support for a provider using a different API version. See [Versions and release status](Versions-and-Release-Status).
 
 ## How access works
 
