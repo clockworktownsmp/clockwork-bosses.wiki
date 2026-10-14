@@ -1,6 +1,6 @@
 # API reference
 
-Read [Addon API](Addon-API) for an overview and [Lightning addon walkthrough](Lightning-Addon-Walkthrough) for a complete example. This reference describes the current development contract.
+Start with [Addon API](Addon-API) for the basics, or follow the [Lightning addon walkthrough](Lightning-Addon-Walkthrough) to see a complete example. This page is the reference for the current development API.
 
 ## Status and scope
 

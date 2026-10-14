@@ -1,10 +1,8 @@
 # Clockwork Bosses playtest checklist
 
-Use this for a full evening of testing or after changing the mod, a template,
-or the modpack. Work through the sections in order and keep the template settings
-with your results. Each checkbox describes a test and its expected result.
-Mark results **Pass**, **Fail**, or **Not run**; a feature you did not exercise
-does not count as passed. Repeat relevant sections after fixing a failure.
+Use this when you're sitting down for a testing session, or after changing the mod, a template, or your modpack. Go through the sections in order and keep a copy of the template settings with your results. Each checkbox tells you what to do and what should happen.
+
+Mark each result **Pass**, **Fail**, or **Not run**. If you didn't test it, don't mark it passed! After fixing a problem, run the relevant checks again.
 
 ## Prepare the session
 

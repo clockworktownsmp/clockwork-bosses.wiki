@@ -1,12 +1,12 @@
 # Phases and subphases
 
-**Health phases** decide how the boss behaves as its health changes. **Subphases** run attack or Recovery entries inside the current health phase. Optional **roar interludes** play between those entries.
+**Health phases** change the fight as the boss loses or gains HP. **Subphases** let you build a sequence of attacks and Recovery periods inside each health phase. You can also add **roar interludes** between them.
 
 ## Health phases
 
 Open **Manage phases** in the [editor](In-Game-Editor). You can add, remove, and reorder **1–16** health stages. The order in the file is the order used in the fight.
 
-Every stage except the last needs a leaving-health cutoff from **0–100%**, with cutoffs descending in fight order. Reaching a cutoff exactly advances to the next stage. The final stage handles the remaining health and has no cutoff.
+For each stage except the last, choose the HP percentage where the boss moves to the next one. Use **0–100%**, going from highest to lowest in fight order. If you set 75%, the boss changes phases as soon as it reaches exactly 75%. The last stage covers whatever HP is left and doesn't need a cutoff.
 
 | Default phase | Health range |
 | --- | --- |
@@ -21,7 +21,7 @@ Adding a new final phase gives the previous final stage a cutoff halfway below t
 
 ## Attack subphases
 
-Open a phase, then **Subphases**. An Attack child inherits its parent phase, then the base configuration. It can override movement speed, knockback resistance, follow range, melee, Sonic Boom, and targeting.
+Open a phase, then **Subphases**. An Attack subphase starts with that phase's settings, falling back to the base settings where needed. You can override movement speed, knockback resistance, follow range, melee, Sonic Boom, and targeting.
 
 Subphases don't have their own health thresholds, and you can't nest more children inside them. Health, scale, Darkness, glow, boss-bar identity, and phase-change effects stay under the health phase's control.
 
@@ -31,7 +31,7 @@ Subphases don't have their own health thresholds, and you can't nest more childr
 - Fired Sonic Booms count.
 - Cancelled wind-ups and disabled/cooldown-rejected attempts do not count.
 
-An attack doesn't have to deal damage to advance the sequence. Voice-line rolls use a different rule: they require a successful hit.
+The attack doesn't have to hurt anyone to count toward the sequence. Voice lines work differently: those only roll after a successful hit.
 
 ## Sequence order
 

@@ -1,21 +1,37 @@
 # Versions and release status
 
-Use this page to choose the right instructions. A mod jar, a website release and a testing-tool build are separate things. Matching version numbers are not required; explicit compatibility is.
+Not sure which instructions apply to your build? Start here. The mod, Workshop website, and testing tools have their own releases. Their version numbers don't have to match, but the website does need to explicitly support the mod you're running.
 
 ## Recorded status
 
-This summary uses the October 13, 2026 checkpoint and the subsequent migration handoffs. Hosted versions were not refreshed during this documentation update. Check the selected host's `build-info.json` and the running server status before relying on a combination.
+The October 14, 2026 publisher receipt records beta website **0.3.0-rc.5**, restoring the Warden preview textures while retaining rc.4's exact mod support. The rc.4 metadata was independently checked earlier; rc.5 checks below are publisher-reported. Production remains reported at **0.2.2** in the release receipt; it was not independently fetched again for this wiki update. Before connecting a particular build, check that site's `build-info.json` and your running server's status.
 
 | Component | Recorded version | What that means |
 | --- | --- | --- |
 | Stable Clockwork Bosses | **0.2.0** | Preserved stable baseline for Minecraft 26.3/Fabric. Includes merged Workshop integration, optional-client fallback, permissions, schema and experimental API revision 1. |
 | Local core checkpoint | **0.3.0-beta.6** | Packaged and automatically tested. Adds encounter PvP protection, Better Combat/potion handling and cosmetic face rules. Not deployed; real multiplayer checks remain pending. |
 | Production Workshop website | **0.2.2** | Last verified hosted production release, with saved-draft publication safeguards. A later local build does not update it. |
-| Beta Workshop website | **0.3.0-rc.3** | Last verified hosted beta, declaring mod **beta.4**, **beta.3** and **0.2.0** only. It blocked beta.6 writes and lacked its new face controls. |
-| Local Workshop source | Beta.6 schema/controls | Passed local regression/browser checks. Isolated Save/Publish fixtures do not prove live-account/cloud publishing. |
-| Test Mod / Boss Observatory | **0.4.0-dev** | Separate local development tool using a fingerprinted beta.5 development core snapshot. Not a stable core feature or a published application. |
+| Beta Workshop website | **0.3.0-rc.5** | Publisher-reported deployed beta with restored Warden preview textures. Exact support remains **beta.6**, **beta.5**, **beta.4**, **beta.3** and **0.2.0**; the beta.6 Java HTTPS check reports writes allowed. |
+| Workshop source and deployed beta | Beta.6 schema/controls | The release receipt verifies matching hosted assets/schema and disposable real-HTTPS relay/SDK tests. This does not prove a fresh licensed Minecraft login or multiplayer combat. |
+| Test Mod / Boss Observatory | **0.4.1-dev** | Basic selected-template browser combat workflow verified in a local disposable profile, with exact beta.5 core dependency. Native F8 GUI/runtime and broader acceptance remain unverified; no live install or publication. |
 
-Do not infer that beta.6 is supported by a host because beta.4 works. The mod's gate checks an exact compatible-version declaration and required capabilities. [Workshop](Workshop#website-compatibility) explains the selection and write rules.
+A website that supports beta.4 doesn't automatically support beta.6. The mod checks for its exact version and the capabilities it needs before allowing changes. See [Workshop](Workshop#website-compatibility) for how that check works.
+
+## Beta texture restoration: 0.3.0-rc.5
+
+The beta-only release build is `0ce07f501d56db72d563563117731c0152ccb7071daa9c6d7d9d2a99c6f581b6`. The publisher reports all 29 hosted asset hashes verified, all four Warden PNGs returning HTTP 200 with CRC/decompression checks passed, and a fresh browser showing the textured vanilla preview.
+
+Public rc.4 code/assets are unchanged; the release adds the four original PNGs through private inputs and an ignored capture. They were not tracked or pushed to GitHub. Future beta uploads need that private texture overlay after public-source preparation; keep the images and texture-containing capture out of wiki/GitHub.
+
+Declared mod support and required capabilities are unchanged. The publisher reports exact-jar HTTP and SDK/Java/workerd checks with 0.2.0 and beta.6, including the actual beta.6 Java HTTPS reader returning `writable=true`. These are website/API checks, not new gameplay compatibility or player-login evidence. Production remains reported at 0.2.2 with all 27 asset hashes unchanged; no Minecraft jar was installed or server restarted.
+
+## Beta website update: 0.3.0-rc.4
+
+The historical rc.4 beta build is `a2a517b5843f903a3f2d79c046939f5eded9e866d282277817e3855c00d4735a`, with no required capabilities in its public declaration. The release receipt reports all 25 hosted asset hashes matching the capture, a schema matching the exact beta.6 jar export, and that jar's Java HTTPS client returning `writable=true`.
+
+The receipt also records 41 editor and 40 relay checks, plus disposable real-HTTPS login-link exchange, save/upload/publish, permissions, isolation and recovery checks. These are API/relay/SDK results, not a new licensed Minecraft login, combat playtest or real speaker-output test. No Minecraft jar was installed or server restarted.
+
+The October 13 **rc.3** checkpoint remains historical: it excluded beta.6 and lacked those face controls. The website update resolves that declared support gap; it does not deploy the beta.6 mod or finish Observatory.
 
 ## What stable 0.2.0 includes
 
@@ -36,9 +52,9 @@ The checkpoint passed 56 native server tests without Better Combat and 63 with i
 
 ## Unfinished work
 
-The Observatory native GUI, dedicated testing-profile launcher and browser connection to the shared testing service are not a completed, runtime-verified flow. The existing local stability runner and imported report viewer have earlier evidence; that evidence does not validate the newer GUI extension.
+Observatory **0.4.1-dev** now has a verified local profile/browser workflow: choose a real template and sword/axe test preset, Save, Start and read saved results. Restart recovery and cancellation cleanup are covered. This doesn't validate the native F8 GUI's runtime/login/rendering, Better Combat combos or a live deployment. Its exact core dependency remains beta.5, not beta.6 or stable. See [the Observatory checkpoint](Boss-Observatory-and-Test-Mod#verified-local-checkpoint-041-dev) for artifact identifiers, measured runs and limits.
 
-Combat reactions, stagger/vulnerability, expanded combat APIs and arbitrary mob support remain roadmap work. Cosmetic hit expressions are not combat reactions.
+Combat reactions, stagger/vulnerability, expanded combat APIs, and support for arbitrary mobs are still planned. A boss changing its expression when you hit it is just a visual effect for now.
 
 ## Reading old evidence
 

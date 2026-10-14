@@ -1,6 +1,6 @@
 # Lightning addon walkthrough
 
-Follow the existing standalone lightning example from registration through cleanup to see how the pieces fit together. Start with [Addon API](Addon-API) if interfaces, factories or callbacks are unfamiliar.
+Let's walk through the standalone lightning addon, from registering the action to cleaning up after it. If interfaces, factories, or callbacks are new to you, start with [Addon API](Addon-API).
 
 **Experimental revision 1:** stable 0.2.0 and beta.6 include the API; the older 0.1 jar does not. Build this separate addon against the exact core version you will install. Current example source is 0.1.8 with a core-version pin; that source inspection is not a new packaging/runtime result. The example is not bundled or automatically installed with the core. Addon-specific playtests remain necessary.
 

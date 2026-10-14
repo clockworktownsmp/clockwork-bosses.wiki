@@ -1,6 +1,6 @@
 # Skins and face controls
 
-Choose your boss's appearance in **Skin preview / eyes**. You can use the native model preview to line up its face before testing it in the world.
+Open **Skin preview / eyes** to change how your boss looks. The in-game model preview lets you line up its face before you test it in the world.
 
 ## Skin types
 

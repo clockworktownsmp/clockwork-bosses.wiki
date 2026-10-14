@@ -1,6 +1,6 @@
 # Darkness and visual effects
 
-Use `dormant_darkness` for the boss waiting underground, and `phases.<phase>.darkness` after emergence. These settings replace vanilla Warden Darkness on marked Clockwork Bosses. Ordinary Wardens keep their usual Darkness.
+You can set Darkness separately for the boss waiting underground and for the fight itself. Use `dormant_darkness` while it's hidden and `phases.<phase>.darkness` after it emerges. These settings replace vanilla Darkness for your Clockwork Bosses. Normal Wardens keep their usual Darkness.
 
 ## Darkness fields
 
@@ -28,7 +28,7 @@ Existing effects refresh only when half their configured duration remains. If yo
 
 ## Position and lifecycle
 
-The aura is centered on the entity's actual position, including its hidden offset while dormant. At scale 2, that center is 10 blocks underground, so a small radius may not reach the floor above it.
+The aura follows where the boss actually is, including while it's hidden underground. At scale 2, it's 10 blocks down. If you set a small radius, the Darkness might not even reach the floor above it.
 
 There is **no aura during emergence**. Activation clears dormant refresh deadlines so they do not delay the active aura. Changing phases or disabling the aura changes future refreshes. Darkness that's already been applied still expires normally.
 

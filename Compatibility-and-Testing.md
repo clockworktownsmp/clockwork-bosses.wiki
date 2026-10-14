@@ -1,10 +1,6 @@
 # Compatibility and testing
 
-For a full in-game session, use [the playtest checklist](Playtest-Checklist).
-It provides commands, repeatable steps and expected results for core features,
-multiplayer, permissions, optional clients, the example addon and cleanup.
-Record Pass, Fail and Not run separately; recorded test evidence below is
-distinct from that plan.
+If you're testing in game, use [the playtest checklist](Playtest-Checklist). It has commands, steps you can repeat, and what should happen for core features, multiplayer, permissions, optional clients, the example addon, and cleanup. Mark each test Pass, Fail, or Not run. This page records tests that have already been done; the checklist tells you what to test.
 
 ## Read the evidence by version
 

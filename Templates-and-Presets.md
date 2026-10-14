@@ -1,6 +1,6 @@
 # Templates and presets
 
-A **template** holds the settings for an active, named encounter. A **preset** gives you a reusable starting point to copy into a template. You can spawn multiple bosses from one template, and each keeps its own encounter state.
+A **template** holds the settings for one of your named encounters. A **preset** is a starting point you can copy to make new templates. You can spawn multiple bosses from the same template without setting everything up again, and each runs its own fight.
 
 ## Folder layout
 
@@ -26,7 +26,7 @@ Only named folders containing `template.json` under `boss-templates/` are active
 
 Names use lowercase ASCII letters, digits, dots, underscores, or hyphens. No spaces or capitals.
 
-Each template has its own media. Two templates can both use a file named `roar.ogg` with different contents, and their cache entries stay separate. Instances of the same template share its media files, with independent voice playback gates for each boss.
+Each template has its own media. Two templates can both have a `roar.ogg` and use completely different sounds; their cached files stay separate too. Bosses spawned from the same template share those files, but each boss tracks its own voice playback timing.
 
 ## Create or copy
 

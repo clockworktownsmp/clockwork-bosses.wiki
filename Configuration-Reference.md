@@ -1,6 +1,6 @@
 # Configuration reference
 
-Use this page to find setting locations, inheritance rules and limits for stable 0.2.0. Later beta fields are labelled separately. For help with each field in your installed build, read the generated `template.json` comments or the editor's field descriptions.
+Looking for a setting, its limits, or what it inherits? This page covers stable 0.2.0, with later beta fields labelled separately. Your generated `template.json` comments and the editor's field descriptions explain the fields available in the build you're actually running.
 
 ## File format
 

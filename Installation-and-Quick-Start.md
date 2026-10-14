@@ -1,6 +1,6 @@
 # Installation and quick start
 
-In this walkthrough, you'll create a two-player encounter called `gatekeeper` from a reusable preset. **The presets are placeholders for now, not final versions.** Use a test world or a safe arena while you tune it.
+Let's make a boss! We'll start with a reusable preset and turn it into a two-player encounter called `gatekeeper`. **The presets are still placeholders**, so expect to do some tuning. Use a test world or a safe arena while you work on it.
 
 ## Optional client support in 0.2.0
 

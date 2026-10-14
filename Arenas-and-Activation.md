@@ -1,6 +1,6 @@
 # Arenas and activation
 
-Activation decides **when the fight starts**. The arena decides **who sees the boss bar and receives configured encounter support**. You can use one box for both, or set separate regions.
+Activation is **what starts the fight**. The arena controls **who sees the boss bar and gets the player support you've enabled**. You can use the same box for both, or give them separate areas.
 
 ## Select a box
 
@@ -76,6 +76,6 @@ Once you activate the boss, players in the arena receive the support you enabled
 
 ## Arena membership matters
 
-The boss-bar region also bounds configured support and encounter music. It helps bound target selection; [follow range and beam range](Combat-and-Targeting) add their own limits.
+Your boss-bar area also sets the boundaries for player support and encounter music. It helps determine who the boss can target, with [follow range and beam range](Combat-and-Targeting) adding their own limits.
 
 Test the edges and height of your region, not just its outline on the floor. With a sphere, a player high above the fight can be outside even if their map position looks right.

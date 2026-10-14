@@ -1,6 +1,6 @@
 # Combat and targeting
 
-Clockwork Bosses uses Minecraft's native health pool and Warden combat systems, and applies your encounter settings to marked bosses. Ordinary Wardens keep their normal behavior.
+Clockwork Bosses uses Minecraft's own health and Warden combat systems, then applies your settings to the bosses you create. Normal Wardens keep doing normal Warden things.
 
 ## Health and scale
 
@@ -21,7 +21,7 @@ Base settings live under `attacks.melee` and `attacks.sonic_boom`. Phases and At
 | Sonic Boom `charge_time_ticks` | 0–1,000,000 | 40 | Controls beam wind-up; 0 fires immediately. |
 | Sonic Boom `recovery_time_ticks` | 0–12,000 | 26 | Controls post-shot recoil; extends cooldown when longer. |
 
-Melee must finish recovery and its captured successful-hit cooldown before another swing. Blocked swings still recover. Native melee also keeps a minimum **18-tick scheduling cadence**, so setting a shorter cooldown does not guarantee faster swings.
+Before swinging again, the boss has to finish its recovery and the successful-hit cooldown recorded for that attack. Blocked swings still have recovery. Minecraft also schedules native melee at least **18 ticks** apart, so lowering the cooldown below that won't necessarily make it swing faster.
 
 ### Close range
 
@@ -80,7 +80,7 @@ These are the base defaults. Each field can be overridden by a phase; Attack chi
 
 Counts reset on actual target changes and carry across health-phase changes. Completed melee swings, including blocks, and fired beams count. Cancelled charges and disabled/cooldown-rejected attempts do not. Dead, disconnected, removed, or ineligible opponents bypass the hold.
 
-The targeting settings in effect when an attack finishes control the switch. Minecraft still handles the initial target. If the roll fails or there's no eligible alternative, the boss keeps its current target.
+The boss uses whichever targeting settings are active when the attack finishes. Minecraft still chooses the first target. If the switch roll fails, or there's nobody else eligible, the boss keeps chasing the same player.
 
 ## Eligible targets
 

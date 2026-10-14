@@ -14,7 +14,7 @@ Enable loot, choose the reward source, and decide whether to keep or replace van
 6. Add, reorder, edit, or remove entries as needed.
 7. **Save**. For an active template, use **Reload saved** to apply saved changes to loaded bosses.
 
-Each entry rolls its own chance, so more than one entry can succeed. The list doesn't choose just one item.
+Each reward entry gets its own drop roll. You could get several rewards from one kill, so don't treat the list as a choice of one item.
 
 Basic entries give players **default items**. You can't edit advanced enchantments/components in the 0.1 entry editor yet; that's a future extension.
 
@@ -75,7 +75,7 @@ Use `"vanilla_drops": "keep"` if you want to retain the vanilla table drops as w
 
 Native rewards run once when the boss's death is committed. An empty reward list skips native table/context construction. Invalid saves retain the previous file.
 
-Preset edits affect future template copies only. Test the active template's rewards with an actual encounter death after saving and reloading it.
+Changing a preset only affects templates you copy from it afterward. To test loot, save and reload your active template, then actually kill its boss.
 
 ## Editing safely
 

@@ -1,6 +1,6 @@
 # Addon API
 
-The addon API lets you add an action and its settings through a separate Fabric mod. Clockwork Bosses still handles phases, subphase order, arena membership, targeting, player support and rewards.
+Want to give your boss an attack we haven't included? The addon API lets you add an action and its settings through your own Fabric mod. Clockwork Bosses still handles phases, subphase order, who's in the arena, targeting, player support, and rewards.
 
 **Status: experimental revision 1, included in stable 0.2.0 and local beta.6.** The older 0.1 jar contains neither this API nor optional-client fallback. Clients installing the core must match the server build. An API included in a stable core release still has no stable binary compatibility promise. Beta.6 has native automated checks; addon-specific real multiplayer and interruption tests remain separate. See [Versions and release status](Versions-and-Release-Status).
 

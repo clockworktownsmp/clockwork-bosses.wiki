@@ -1,10 +1,6 @@
 # Optional hosted workshop
 
-Clockwork Bosses **0.2.0** includes the workshop and the companion's 0.3.7
-sound-upload work. Install **one Clockwork Bosses jar**, with Fabric API. Clients
-can install that same jar for the native editor/visuals. Workshop initialization
-runs only on dedicated servers; players without the mod retain vanilla gameplay
-fallback. No website is bundled and no inbound HTTP listener is opened.
+Clockwork Bosses **0.2.0** includes the Workshop connection and the sound uploads from companion version 0.3.7. Install **one Clockwork Bosses jar** with Fabric API. Players can use the same jar for the in-game editor and visuals, or play without it using the vanilla fallback. The Workshop connection only starts on dedicated servers. You don't need to host a website or open an inbound HTTP port.
 
 The editor stays at https://workshop.clockworkboss.com. The mod connects through
 an outbound TLS WebSocket. Failed connections pause browser access while fights
@@ -90,7 +86,7 @@ never reloads a running boss. If refreshing suggestions fails, publication is
 still saved successfully; run `/boss reload` to refresh the list manually.
 Older mod versions, including beta.4, require that manual reload for autocomplete.
 
-Automatic template-list refresh was introduced in beta.5 and is included in the locally packaged/tested beta.6 checkpoint. It is not deployed. Stable 0.2.0 and older beta builds require manual `/boss reload` to refresh autocomplete. At the last hosted check, beta website 0.3.0-rc.3 declared beta.4, beta.3 and 0.2.0, excluding beta.6. Website/mod release and installation are separate steps.
+Automatic template-list refresh was introduced in beta.5 and is included in the locally packaged/tested beta.6 checkpoint. The Minecraft artifact is not deployed. Stable 0.2.0 and older beta builds require manual `/boss reload` to refresh autocomplete. Beta website rc.3 excluded beta.6 at the October 13 checkpoint; deployed **rc.4** now explicitly supports it. Website release and Minecraft jar installation are separate steps.
 
 Save creates a complete immutable JSON/media draft from its selected preset,
 active template or prior draft. Publish rechecks draft/active revisions,
@@ -216,7 +212,7 @@ for recovery. The prepared browser SDK also revalidates before writes, pauses
 autosave and checks separately before raw XHR uploads. Local Import/Download
 JSON and local recovery remain available.
 
-**Last verified beta deployment (October 13, 2026):** website **0.3.0-rc.3** (build `c68627b1`)
+**Historical beta deployment (October 13, 2026):** website **0.3.0-rc.3** (build `c68627b1`)
 explicitly supports mod versions **0.3.0-beta.4**, **0.3.0-beta.3**, **0.2.0**. Required capabilities are empty;
 optional features retain their capability gates. Website/mod version equality
 is not required. Owner authentication, CSRF, exact origins, session isolation,
@@ -241,10 +237,28 @@ publication. During this beta-only update, live Workshop 0.2.2 and dev kept
 their existing releases and public file hashes. Earlier frozen releases are retained.
 Actual-account/cloud relay end-to-end playtesting remains to be done.
 
+## Deployed beta texture restoration: 0.3.0-rc.5
+
+The October 14 publisher receipt records beta website **0.3.0-rc.5**, build `0ce07f501d56db72d563563117731c0152ccb7071daa9c6d7d9d2a99c6f581b6`. It restores four original Warden PNGs without changing public rc.4 code/assets. Exact support remains beta.6, beta.5, beta.4, beta.3 and 0.2.0, with required capabilities unchanged.
+
+The publisher verified all 29 hosted assets, HTTP 200 and PNG CRC/decompression checks for the four images, and a fresh browser textured vanilla preview. Existing exact-jar HTTP and SDK/Java/workerd workflows passed with 0.2.0 and beta.6; the beta.6 Java HTTPS metadata reader reports `writable=true`. This is publisher-reported website/API evidence, not a new player-login or combat test.
+
+The PNGs live in private local inputs and the ignored release capture, not tracked public source. After preparing public source for a future beta upload, the publisher must reapply that private overlay. Do not add the images or texture-containing capture to the wiki or GitHub. Production stays reported at 0.2.2 with its 27 asset hashes unchanged, and no core/server restart occurred.
+
+## Deployed beta website: 0.3.0-rc.4
+
+At the earlier October 14 checkpoint, beta metadata was checked for **0.3.0-rc.4**. This historical release explicitly supports core **0.3.0-beta.6**, **0.3.0-beta.5**, **0.3.0-beta.4**, **0.3.0-beta.3** and **0.2.0**, with no required capabilities. Its build is `a2a517b5843f903a3f2d79c046939f5eded9e866d282277817e3855c00d4735a`.
+
+The release receipt verifies all 25 hosted asset hashes, a schema matching the exact beta.6 jar export and that jar's Java HTTPS compatibility check returning `writable=true`. The face controls are now deployed to beta. Exact origins, ownership, schema, capability, CSRF and revision checks still apply.
+
+The receipt records 41 editor and 40 relay checks and disposable real-HTTPS API/relay/SDK runs, including one-use link exchange, validated uploads, saved-draft publication, cross-server isolation, permission denial and disconnect recovery. No existing Minecraft server was touched and no jar was installed or restarted. A fresh licensed Minecraft login, real multiplayer/runtime checks and real speaker output remain separate.
+
+Production remains reported unchanged at website **0.2.2** in that receipt; this wiki update did not independently refetch it. Website deployment does not deploy the beta.6 Minecraft artifact or make Observatory acceptance-ready.
+
 ## Local beta.6 and recovery
 
-The canonical local Workshop source includes the new face controls and passed 68 regression checks plus a real browser Import/Download round trip against the beta.6 schema. Its authenticated Save/Publish checks use isolated fixtures. That does not establish live account publishing or hosted beta.6 support.
+The canonical local Workshop source includes the new face controls and passed 68 regression checks plus a real browser Import/Download round trip against the beta.6 schema. Its authenticated Save/Publish checks use isolated fixtures. Those earlier fixtures did not establish hosted support. The separately verified rc.4 website release above now declares beta.6 support and adds disposable HTTPS relay evidence; real-player checks remain separate.
 
-At the recorded hosted checkpoint, production website **0.2.2** and beta website **0.3.0-rc.3** had the saved-draft publication safeguards. Hosted beta still excluded mod beta.6 and lacked the new face controls. A separately tested website release and compatibility declaration are required; installing a core jar alone cannot update the site.
+At the October 13 hosted checkpoint, production website **0.2.2** and beta website **0.3.0-rc.3** had the saved-draft publication safeguards, but beta excluded mod beta.6 and lacked its new face controls. That gap was resolved by the separately deployed **rc.4** website release. Installing a core jar alone still cannot update the site.
 
 Use [Versions and release status](Versions-and-Release-Status) for the recorded combinations and [Workshop troubleshooting](Workshop-Troubleshooting) for unsupported versions, stale drafts, failed mutations and reconnection.

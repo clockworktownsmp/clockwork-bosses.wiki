@@ -2,7 +2,7 @@
 
 Stable 0.2.0 and beta.6 use individual [permission nodes for LuckPerms and other Fabric Permission API v1 providers](Permissions-and-LuckPerms), with native game-master permission (normally operator level 2) as the fallback when the provider does not answer. Commands, editor operations and selector clicks check their own nodes. Minecraft's separate vanilla command is `/bossbar`.
 
-In this reference, `<value>` is required and `[value]` is optional. Replace each placeholder, including its brackets, with your value.
+For the commands below, `<value>` means required and `[value]` means optional. Replace the placeholder with your own value and leave out the brackets.
 
 ## Templates
 

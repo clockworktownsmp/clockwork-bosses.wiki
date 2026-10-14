@@ -1,6 +1,6 @@
 # Sounds and music
 
-Give each template its own audio: short event clips for moments in the fight, voice lines for successful hits, and one encounter track for the arena.
+Give your boss some personality! Each template can have event sounds for moments in the fight, voice lines when it lands a hit, and one music track for the arena.
 
 ```text
 config/clockwork-bosses/boss-templates/my_boss/

@@ -1,28 +1,30 @@
 # Workshop troubleshooting
 
-Use this when login, saving, publishing or media work fails. Keep a Download JSON copy of browser edits before refreshing or switching documents. The core owns server files and validation; the browser owns its unsaved fields and previews. A relay outage pauses browser access while encounters continue.
+Having trouble logging in, saving, publishing, or uploading files? Start here. Before refreshing or opening another template, use **Download JSON** to keep a copy of your edits. The server handles saved files and validation, but unsaved changes and previews are still in your browser. If the relay goes down, your fights keep running.
 
 ## Login does not open
 
-Run `/boss workshop open` in Minecraft with native owner permission, normally operator level 4, on an online-mode server with Workshop access enabled. Ordinary boss permission nodes do not grant Workshop ownership. Console cannot issue a player login.
+Run `/boss workshop open` in Minecraft. You'll need native owner permission, normally operator level 4, and an online-mode server with Workshop access enabled. Permission to edit bosses doesn't automatically give you Workshop access. You also can't generate a player login from the console.
 
-The private link is one-use and expires after two minutes. Restarting Minecraft invalidates links/sessions, so request a fresh link. Use `/boss workshop logout` to revoke your own links and sessions, including during an outage. Keep links private.
+Your login link works once and expires after two minutes. After restarting Minecraft, get a fresh link; the old links and sessions won't work. You can use `/boss workshop logout` to revoke your links and sessions, even during an outage. Don't share your login link.
 
 The server needs outbound TLS on port 443; no additional inbound web port or separate companion jar is required. [Workshop setup](Workshop#upgrade-and-settings) explains the canonical settings.
 
 ## The website reports an unsupported version
 
-Read the installed mod version, selected channel/origin and compatibility reason in server status. Check the selected host's `build-info.json`; website and mod versions are independent, and the installed version must be explicitly supported.
+Check the mod version, selected channel/origin, and compatibility message in server status. Then check that site's `build-info.json`. The website has its own version number, so look for explicit support for your installed mod version.
 
-At the last verified checkpoint, hosted beta 0.3.0-rc.3 excluded core beta.6. Installing the jar or changing its version label cannot update the website or bypass its gate. Use standalone Import/Download for local recovery while waiting for a tested compatible release.
+The October 14 publisher receipt records hosted beta **0.3.0-rc.5**, retaining rc.4 support for **beta.6**, **beta.5**, **beta.4**, **beta.3** and **0.2.0**. The earlier rc.3 checkpoint excluded beta.6; that is historical now. If writes are still blocked, check the selected origin, exact installed version and reported reason rather than bypassing the gate. Installing a jar alone cannot update a website. Standalone Import/Download remains available for local recovery.
 
 Unsupported writes/autosave stay paused. Login/logout and permitted authenticated downloads/previews remain available for recovery. Beta/dev missing or invalid metadata does not fall back to a production host. See [Versions and release status](Versions-and-Release-Status).
+
+Website support doesn't install or restart a Minecraft jar. The beta.6 artifact remains a locally tested, undeployed checkpoint. The new release's disposable HTTPS checks also don't replace a fresh licensed Minecraft login or real multiplayer test.
 
 ## Save succeeded, but the boss has not changed
 
 **Save draft** stores the server draft. **Publish draft** validates and commits that saved draft and its media. **`/boss reload`** applies saved settings/media to already spawned bosses. Wait for each successful result before the next step.
 
-Publication does not read unsaved browser fields or reload running encounters. Beta.6 refreshes autocomplete after publishing; stable 0.2.0 and older beta builds need manual reload for the name list too. `/boss workshop reload` applies connection settings, not boss settings.
+Publishing uses the saved draft, so save your browser changes first. It also doesn't reload a running fight. Beta.6 refreshes autocomplete after publishing; stable 0.2.0 and older betas need a manual reload for the name list too. Be careful with the command: `/boss workshop reload` reloads the connection settings, not your bosses.
 
 ## Active template changed or a stale edit is rejected
 
@@ -33,11 +35,11 @@ Another admin, the native editor, a hosting panel or spawn/arena commands may ha
 3. Reapply only the intended fields, preserving newer spawn and arena coordinates.
 4. Save draft successfully, publish successfully, then reload bosses if needed.
 
-Importing an entire older download can restore obsolete coordinates. Revision checks protect newer work; do not force an old draft over it.
+An old download can bring old spawn and arena coordinates back with it. The revision check is there to protect newer changes. Review them, and don't force an old draft over newer work.
 
 ## A save or publication has an uncertain result
 
-A failed or uncertain save clears approval to publish an older draft. Editing fields while confirmation is open requires saving again. Reopen/review the saved draft and Active document before retrying; do not assume the latest browser fields were stored.
+If a save fails or its result is unclear, approval to publish the older draft is cleared. If you change something while the confirmation is open, you'll need to save again too. Reopen the saved draft and Active version before retrying so you know what actually made it to the server.
 
 Transient reconnects do not replay interrupted save, upload or publish requests. A reconnect can retain a session, but restart, disabling access or changing origin revokes it. Request a new login when needed.
 
@@ -45,9 +47,17 @@ Transient reconnects do not replay interrupted save, upload or publish requests.
 
 Upload support comes from the server opened by your login link and its schema/capabilities, as well as the matching website UI. A new core jar does not update the hosted UI. Confirm which server the link accesses.
 
-Local preview files are not uploaded server files. Authenticated OGG uploads target draft media only; active files change after successful publication. Event/voice limits are **1 MiB minus 1 KiB / 30 seconds**; music limits are **8 MiB minus 1 KiB / 10 minutes**. Use path-free lowercase OGG names and actual OGG Vorbis content; changing the extension is not a conversion. Mono is needed for normal positional playback.
+Choosing a file for a local preview doesn't upload it. When you're connected to the server, OGG uploads go into the draft's media folder. The active files only change after you successfully publish.
+
+Event sounds and voice lines are limited to **1 MiB minus 1 KiB / 30 seconds**. Music is limited to **8 MiB minus 1 KiB / 10 minutes**. Use lowercase OGG filenames without a path, and make sure the audio is actually OGG Vorbis. Renaming an MP3 to `.ogg` won't convert it! Use mono for normal positional playback.
 
 If a reconnect interrupts an upload, review the saved draft before retrying. [Sounds and music](Sounds-and-Music) covers folders/playback; [Workshop](Workshop#drafts-and-media) covers validation and backups.
+
+## The vanilla preview has no texture
+
+Beta **0.3.0-rc.5** restores the four Warden PNGs. If an older beta tab still shows the neutral fallback, Download JSON first to keep unsaved edits, then refresh. The publisher checked a fresh page displaying **Vanilla Warden texture.** and the textured model. If it still fails, check which host/build is open and whether its texture requests succeed.
+
+This browser preview fix doesn't change the core's in-game skin/rendering behavior or prove Minecraft gameplay compatibility. For a future beta upload, public-source preparation alone excludes those textures: the publisher needs the private overlay. Keep the PNGs and private capture out of wiki/GitHub.
 
 ## The wrong channel opens
 
@@ -57,4 +67,4 @@ Testing origins use separate identities. Use a separate test server/world/config
 
 ## What to include in a report
 
-Record core version, website version/build, selected channel, approximate time, operation, exact error, and whether the saved draft/Active version changed. Include relevant logs with private login links, keys, cookies and tokens removed. A successful local fixture is separate from an authenticated cloud reproduction.
+Include your mod version, website version/build, selected channel, roughly when it happened, what you were doing, and the exact error. Tell us whether the saved draft or Active version changed. Logs help, but remove private login links, keys, cookies, and tokens before sharing them. If you tested locally, say so; a local test doesn't confirm the same thing works through a signed-in cloud session.

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-First, check that your installed server/client builds match, that you're looking at the active template you spawned, and what the server/client logs say. A preset, an unsaved editor draft, and a running encounter can each have different settings.
+Start with the basics: do your installed server and client builds match? Are you editing the active template you actually spawned? Is there an error in the server or client log? A preset, an unsaved draft, and a running fight can all have different settings.
 
 ## Known issues
 

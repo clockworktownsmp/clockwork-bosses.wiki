@@ -1,19 +1,14 @@
 # Clockwork Bosses
 
-Clockwork Bosses lets you build complex boss fights around vanilla mobs (wardens for now). You can set arena triggers, health phases, attack sequences, custom skins and audio, player buffs/potions, and loot. Start with **stable release 0.2.0** for **Minecraft 26.3 on Fabric**. Separately labelled sections cover the local **0.3.0-beta.6** checkpoint and unfinished development work.
+Clockwork Bosses lets you build complex boss fights around vanilla mobs (wardens for now). You can set arena triggers, health phases, attack sequences, custom skins and audio, player buffs/potions, and loot. Start with **stable release 0.2.0** for **Minecraft 26.3 on Fabric**. You'll also find sections for the local **0.3.0-beta.6** build and work that's still in progress. Those are labelled separately so you know what applies to your version.
 
 Start with a preset, make an arena, place the encounter in your arena, then tune it in the in-game editor. You can get a fight running without opening any configs, and you can edit bosses on the fly!
 
 ## Current release
 
-The current release is **0.2.0**. One Clockwork Bosses jar now contains
-gameplay and the optional hosted workshop, including sound uploads. Remove the
-old companion jar when upgrading; keep its config/data. The website stays on
-Cloudflare. Workshop failures pause browser access while fights continue.
+The current release is **0.2.0**. The mod and Workshop connection now come in one jar, including sound uploads. If you're upgrading, remove the old companion jar but keep its config and data. The website still runs on Cloudflare, so you don't need to host it yourself. If the Workshop connection goes down, your fights keep running.
 
-[Workshop setup and migration](Workshop) explains `/boss workshop open`, its
-temporary aliases, owner permissions and byte-preserving settings migration.
-Native command/file work is asynchronous; chat reports completion after loading.
+[Workshop setup and migration](Workshop) covers `/boss workshop open`, its temporary aliases, who can use it, and how your existing settings are copied without changing their contents. Commands that load files do that work in the background. Wait for the completion message in chat before moving on.
 
 The release passed 5,216 core audit assertions, all workshop suites and 40
 native GameTests both without and with Lithium. Packaged-server checks cover
@@ -29,7 +24,7 @@ jar requires a server/client restart; this preparation did not deploy it.
 
 ## Experimental addon development
 
-The action API is included in stable 0.2.0 and the beta.6 checkpoint, but its contract remains **experimental revision 1**. Addons can register actions and editor settings and use the existing encounter systems. An experimental API inside a stable mod release does not promise binary compatibility between core versions.
+The action API is included in stable 0.2.0 and beta.6, but it's still **experimental revision 1**. You can add your own actions and editor settings and use the encounter systems already in the mod. The mod being stable doesn't mean an addon built for one version will work with another.
 
 - [Addon API](Addon-API): what addons own, interruption cleanup and compatibility limits.
 - [Lightning addon walkthrough](Lightning-Addon-Walkthrough): the example from registration through execution and cleanup.

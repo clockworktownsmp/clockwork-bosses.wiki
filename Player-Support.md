@@ -2,7 +2,9 @@
 
 Open **Arena effects** in the editor to choose **Beacon effects**, **Fight health**, and **Reusable potion**. You can turn each one on or off separately.
 
-Enabled support starts after activation for players inside the boss-bar arena, including during emergence and for late arrivals. Fresh default templates and the six player-count presets enable the 100 HP fight-health floor, first-entry healing, and the reusable potion. Their Beacon effects defaults differ, as shown below. Older files missing the relevant sections remain disabled until you enable them.
+Once the boss activates, players inside its boss-bar arena get the support you've enabled. That includes players there during emergence and anyone who joins the fight late.
+
+New default templates and the six player-count presets start with a 100 HP fight-health floor, healing on first entry, and the reusable potion enabled. Their Beacon effects defaults are different; see below. If an older file is missing these sections, you still need to enable them yourself.
 
 ## Beacon effects
 
@@ -32,9 +34,9 @@ This partial template enables Regeneration I only:
 
 Eligible players receive native infinite-duration effects with icons and no particle cloud. Leaving clears only this mod's grants, normally within the existing **10-tick** arena check. Grants also end on player death/disconnect/respawn and boss death/removal/unload/shutdown.
 
-Overlapping active arenas use the strongest configured level. Leaving one arena preserves contributions from another.
+If arenas overlap, players get the strongest configured level. Leaving one arena won't remove support they're still getting from another.
 
-Existing potions, beacons, and other mods' effects of the same type take precedence, even if weaker. The area grant resumes when the external effect ends, or after effects are cleared while the player remains eligible. Cleanup preserves those external effects and respects other mods' Fabric permission callbacks.
+Effects from potions, beacons, and other mods take priority over the arena's effect of the same type, even if they're weaker. When that effect ends, the arena effect can resume. It can also resume after effects are cleared, as long as the player is still eligible. Cleanup leaves those outside effects alone and respects other mods' Fabric permission callbacks.
 
 ## Fight health
 
@@ -94,13 +96,13 @@ The potion heals up to the player's maximum HP, restores hunger up to 20, and re
 
 The cooldown starts on **successful completion**, uses game time, is shared by copies and overlapping encounters, and survives re-entry, reconnect, and respawn. The server checks the exact current arena both when drinking starts and when it finishes. Leaving before completion does not bypass that check.
 
-When encounters overlap, the mod chooses one complete potion policy: highest healing, then a stable boss-UUID tie break. Doses don't stack, and it doesn't combine the best setting from each policy.
+If encounters overlap, the mod uses the potion settings from the boss with the highest healing amount. Ties are resolved consistently by boss UUID. You don't get stacked doses or a super-potion made from the best settings of every boss.
 
 ## Offhand and inventory behavior
 
 **Stable 0.2.0:** the earlier potion policy can temporarily displace the offhand item and owns its restoration. The beta policy below leaves personal equipment in place; do not apply that beta guarantee to the stable jar.
 
-**Local beta.6 (introduced in beta.2):** an empty, usable offhand gets the bottle. Occupied or unusable offhand: the potion uses a free inventory slot and can be drunk normally from the main hand. A full inventory grants no bottle and explains freeing a slot and reentering. Personal equipment is never moved, overwritten or dropped to make room.
+**Local beta.6 (introduced in beta.2):** if your offhand is empty and usable, the bottle goes there. If it isn't, the potion goes into a free inventory slot so you can drink it from your main hand. If your inventory is full, you won't get a bottle; you'll get a message explaining that you need to free a slot and reenter. The mod won't move, overwrite, or drop your equipment to make room.
 
 Better Combat's two-handed weapons can report an empty offhand while a shield is still stored there. Placement and cleanup read actual backing inventory, and one optional weapon lookup also avoids empty-but-unusable hands. No personal-item restoration snapshot is needed because equipment stays in place. This replaces the released 0.2.0 displacement behavior; it is not deployed yet.
 
