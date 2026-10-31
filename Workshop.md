@@ -1,10 +1,78 @@
 # Optional hosted workshop
 
-Clockwork Bosses **0.2.0** includes the Workshop connection and the sound uploads from companion version 0.3.7. Install **one Clockwork Bosses jar** with Fabric API. Players can use the same jar for the in-game editor and visuals, or play without it using the vanilla fallback. The Workshop connection only starts on dedicated servers. You don't need to host a website or open an inbound HTTP port.
+## Build.14 development Workshop
+
+The current development editor at [dev.clockworkboss.com](https://dev.clockworkboss.com/)
+explicitly admits **0.3.1-beta.2+build.12**, **build.13** and **build.14**. Stable
+0.2.2 uses [the production host](https://workshop.clockworkboss.com/); the separate
+0.3.0 beta uses [the beta host](https://beta.clockworkboss.com/). Keep the selected
+server, schema and site matched; version suffixes alone don't override an
+owner's saved origin pin.
+
+To deliberately follow the development build, enable `use_build_channel`, clear
+an explicit `relay_url` and leave `testing_channel` blank, then reload Workshop
+settings and get a fresh `/boss workshop open` login. Preserve the existing
+identity/config; don't copy production secrets to another origin. An explicitly
+chosen `relay_url` or testing channel still wins.
+
+The current browser route has **Moves**, a phase's **Move sequence** and the
+unified Saved/Built-in/Addons picker. Effect moves use the matched attack wizard
+and shared definitions. Shared edits, boss customization, Apply, Save draft,
+Publish draft and boss reload are distinct scopes. See [Moves and sequences](Moves-and-Sequences)
+and [the tracking-fireball tutorial](Making-a-Tracking-Fireball). Use the native
+tutorial's settings where the browser exposes the same definition; button
+wording/layout can differ. Preview targets/camera/timeline aren't live collisions.
+
+The publisher's build.14 record confirms dev-only publication, browser/native
+mouth-position parity and hosted capture checks. It doesn't prove a fresh
+authenticated owner edit, rendered Minecraft fight, multiplayer or performance.
+The preview boss is normal-size. Production and beta providers/metadata remain
+separate; website publication doesn't install core/addon jars or reload fights.
+Earlier publication records below describe their original checkpoints.
+
+## Unreleased beta.12: server catalogs and larger encounters
+
+The matching core and Workshop source candidate adds **Server presets**, using
+the actual installed `boss-presets/<name>/template.json` folders. **Active
+templates** shows current active files. **Server drafts** keeps the separate
+recovery drafts; removing a template does not remove a draft. Refresh replaces
+these lists and Load reads the selected current file. The connected server's
+schema supplies installed addon controls automatically. Offline/legacy
+connections use explicitly labelled **Bundled examples**.
+
+Template files and Workshop import/export/saves allow 4 MiB UTF-8, including
+generated comments. Larger saves use the existing bounded upload stream; older
+cores retain their smaller ceiling. The native editor separately allows 896 KiB
+of expanded form data and needs the matching full or companion client for large
+responses. Its small scalar Save patches, permissions and validation remain.
+
+The matching full/client beta.12 jars compiled and packaged after focused
+core/API regressions and a native Linux integrated editor test. Both a preset
+and active template with 16 phases and 16 subphases each retained all 256
+subphase edits after Save in two batches, close and reopen. Node editor/relay
+checks passed. Windows, remote multiplayer, listening and hosted real-owner
+acceptance remain pending. Website changes remain local and undeployed. The
+released 0.2.2 instructions below retain their existing behavior.
+
+The native form validator now permits 65,536 nodes instead of 4,096, so
+supported 16-by-16 encounters can Save. Byte, nesting, phase-count and
+per-Save patch guards remain; this is not an unlimited document budget. See [template limits](Templates-and-Presets#unreleased-beta12-server-catalogs-and-larger-encounters).
+
+Use the Workshop to edit templates in your browser. Clockwork Bosses **0.2.2** includes the connection and the sound uploads from companion version 0.3.7, so you only install **one Clockwork Bosses jar** with Fabric API. Players can use that same jar for the in-game editor and visuals, or join without it using the vanilla fallback. The Workshop connection starts on dedicated servers only. You don't need to host a website or open an inbound HTTP port.
 
 The editor stays at https://workshop.clockworkboss.com. The mod connects through
 an outbound TLS WebSocket. Failed connections pause browser access while fights
 continue. Publishing the mod does not publish the separate Cloudflare website.
+
+## Stable Workshop 0.2.4 and shared music
+
+The 0.2.4 publication receipt records production support for core **0.2.0, 0.2.1 and 0.2.2**, with no mandatory capabilities. Shared-library controls additionally need a signed-in 0.2.2 server advertising music-library support. A newer website alone cannot add this to an older core.
+
+Open **Music Library** to browse or preview the shared server tracks. **Use in open template** sets `music.source` to `library` and chooses the filename. Save the draft, publish that saved draft, then `/boss reload` for existing encounters. The native editor can select the same tracks without opening the hosted Workshop.
+
+When you confirm a library upload, replacement or deletion, it changes the shared files on the server. It doesn't wait for a template draft to be published. The server rechecks owner permission, references and revisions, requires a backup before replacement, and refuses to delete an in-use track. Download JSON keeps the references without downloading the songs. See [Sounds and music](Sounds-and-Music#shared-music-library-022) for folders, limits and native setup.
+
+Production 0.2.4 and beta rc.7 are separate website checkpoints. The publication receipt records production rendering and metadata/asset checks; it does not establish a fresh hosted real-owner login/Save/Publish session or Minecraft gameplay acceptance.
 
 ## Upgrade and settings
 
@@ -12,8 +80,7 @@ continue. Publishing the mod does not publish the separate Cloudflare website.
 2. Remove the old core and companion jars, then install the merged core jar.
 3. Restart the server yourself. Open a new workshop login after restart.
 
-Fabric rejects an old `clockwork_bosses_web` companion before either initializer
-runs. The adapter has a matching explicit upgrade guard. Keep its config/data.
+Remove the old `clockwork_bosses_web` companion before starting the server, but keep its config/data. Fabric rejects that jar alongside the merged mod before either one initializes, and the adapter has its own matching upgrade check.
 
 On its configuration worker, startup copies an existing
 `config/clockwork-bosses-web.properties` into
@@ -45,19 +112,13 @@ relay_url=https://workshop.clockworkboss.com
 | `/boss workshop logout` | Revoke your links/sessions, including during an outage. |
 | `/boss workshop reload` | Apply workshop settings asynchronously. |
 
-Run Open in game. Minecraft's native **owner** permission, normally operator
-level four, and online-mode are required. Boss permission nodes do not grant
-workshop ownership. Console can reload, but cannot issue a player login. Hosts
-need outbound TLS on port 443; no extra inbound web port is needed.
+Run Open in game with Minecraft's native **owner** permission, normally operator level four, on an online-mode server. Boss permission nodes don't give you Workshop ownership. The console can reload settings, but it can't issue a player login. Your host needs outbound TLS on port 443; you don't need an extra inbound web port.
 
 The old `/bossworkshop open`, `logout` and `reload` commands are temporary aliases
 with identical handlers/permissions. `/boss reload` applies **gameplay settings
 and media**, separately from the connection settings above.
 
-Unchanged settings keep valid sessions. Disabling access or changing origin
-revokes them. Invalid reloads retain the previous settings. Transient reconnects
-retain sessions but never replay an interrupted save/upload/publish; review the
-draft before retrying a failed mutation. Logout revokes even while disconnected.
+Reloading unchanged settings keeps valid sessions. Disabling access or changing the origin revokes them, while an invalid reload leaves the previous settings in place. A temporary reconnect can keep your session, but it won't replay an interrupted save/upload/publish. Check the draft before retrying. Logout still revokes access while disconnected.
 
 ## Drafts and media
 
@@ -67,14 +128,9 @@ draft before retrying a failed mutation. Logout revokes even while disconnected.
 validated template/media and automatically updates the game's template
 autocomplete list. Future spawns read the published settings from disk.
 
-Publish uses the **saved server draft**, not unsaved browser fields. Wait for a
-successful **Save draft**, then a successful **Publish draft**, before reloading.
-An **Active template changed** error means the requested operation was rejected.
-In-game spawn/area commands can change the active document after loading a draft.
-Download JSON to keep a backup of browser edits, load and review the **Active**
-version under Saved templates, reapply the desired fields, then save/publish again.
-This preserves newer spawn/arena coordinates; importing an entire older download
-can undo those changes. Do not bypass revision protection to force a stale save.
+Publish uses the **saved server draft**. Save your browser edits and wait for **Save draft** to succeed, then wait for **Publish draft** to succeed before reloading. If you get **Active template changed**, the operation was rejected because the active document changed after you loaded the draft. Even an in-game spawn or area command can do that.
+
+Use Download JSON to keep your browser edits, then open **Active** under Saved templates and review the newer version. Reapply the fields you meant to change, save and publish again. That keeps newer spawn/arena coordinates intact. Importing an entire older download can put the old coordinates back, so don't bypass revision protection to force a stale save.
 
 **Run `/boss reload` to apply these changes to bosses that are already spawned.**
 Publishing preserves running encounters' current settings. `/boss workshop
@@ -86,7 +142,7 @@ never reloads a running boss. If refreshing suggestions fails, publication is
 still saved successfully; run `/boss reload` to refresh the list manually.
 Older mod versions, including beta.4, require that manual reload for autocomplete.
 
-Automatic template-list refresh was introduced in beta.5 and is included in the locally packaged/tested beta.6 checkpoint. The Minecraft artifact is not deployed. Stable 0.2.0 and older beta builds require manual `/boss reload` to refresh autocomplete. Beta website rc.3 excluded beta.6 at the October 13 checkpoint; deployed **rc.4** now explicitly supports it. Website release and Minecraft jar installation are separate steps.
+Automatic template-list refresh was introduced in beta.5 and is included in the locally packaged/tested beta.6 checkpoint. The Minecraft artifact is not deployed. Stable 0.2.0–0.2.2 and older beta builds require manual `/boss reload` to refresh autocomplete. Beta website rc.3 excluded beta.6 at the October 13 checkpoint; deployed **rc.4** now explicitly supports it. Website release and Minecraft jar installation are separate steps.
 
 Save creates a complete immutable JSON/media draft from its selected preset,
 active template or prior draft. Publish rechecks draft/active revisions,
@@ -94,7 +150,7 @@ validates with the **live core/addon schema**, backs up replaced files, then
 commits. Unknown addon properties and precise number tokens survive. Native
 editor saves and web publication share a worker-only lock to reject stale edits.
 
-Uploads target drafts only. Event/voice files accept path-free, lowercase OGG
+Template-local sound uploads target drafts; shared-library uploads write globally through Music Library. Event/voice files accept path-free, lowercase OGG
 Vorbis names, at most **1 MiB minus 1 KiB / 30 seconds**. Music accepts at most
 **8 MiB minus 1 KiB / 10 minutes**. Use mono event/voice clips for positional
 playback; music can be mono or stereo. Full bounded decode, CRC, duration and
@@ -116,11 +172,7 @@ servers remain connected and receive the normal upgrade message.
 
 ## Privacy, ownership and limits
 
-Keep `clockwork-bosses-web/relay-server.key` private and backed up. Losing it
-changes the server address; copying it to another running server lets that
-server replace the connection. Login secrets stay in private chat fragments and
-bounded memory, never logs. API operations and commits recheck current native
-ownership. Cookies are scoped, secure and HttpOnly; mutations require CSRF.
+Keep `clockwork-bosses-web/relay-server.key` private and backed up. Losing it changes the server address; copying it to another running server lets that server replace the connection. Login secrets stay in private chat fragments and limited memory, never logs. API operations and commits recheck native ownership. Cookies are scoped, secure and HttpOnly, and changes require CSRF protection.
 
 File guards reject linked ancestors, including Windows junctions. OS permissions
 must still exclude untrusted local writers: addons/processes with server
@@ -239,7 +291,7 @@ Actual-account/cloud relay end-to-end playtesting remains to be done.
 
 ## Deployed beta texture restoration: 0.3.0-rc.5
 
-The October 14 publisher receipt records beta website **0.3.0-rc.5**, build `0ce07f501d56db72d563563117731c0152ccb7071daa9c6d7d9d2a99c6f581b6`. It restores four original Warden PNGs without changing public rc.4 code/assets. Exact support remains beta.6, beta.5, beta.4, beta.3 and 0.2.0, with required capabilities unchanged.
+The October 14 publisher receipt records beta website **0.3.0-rc.5**. It restores four original Warden PNGs without changing public rc.4 code/assets. Exact support remains beta.6, beta.5, beta.4, beta.3 and 0.2.0, with required capabilities unchanged.
 
 The publisher verified all 29 hosted assets, HTTP 200 and PNG CRC/decompression checks for the four images, and a fresh browser textured vanilla preview. Existing exact-jar HTTP and SDK/Java/workerd workflows passed with 0.2.0 and beta.6; the beta.6 Java HTTPS metadata reader reports `writable=true`. This is publisher-reported website/API evidence, not a new player-login or combat test.
 
@@ -247,7 +299,7 @@ The PNGs live in private local inputs and the ignored release capture, not track
 
 ## Deployed beta website: 0.3.0-rc.4
 
-At the earlier October 14 checkpoint, beta metadata was checked for **0.3.0-rc.4**. This historical release explicitly supports core **0.3.0-beta.6**, **0.3.0-beta.5**, **0.3.0-beta.4**, **0.3.0-beta.3** and **0.2.0**, with no required capabilities. Its build is `a2a517b5843f903a3f2d79c046939f5eded9e866d282277817e3855c00d4735a`.
+At the earlier October 14 checkpoint, beta metadata was checked for **0.3.0-rc.4**. This historical release explicitly supports core **0.3.0-beta.6**, **0.3.0-beta.5**, **0.3.0-beta.4**, **0.3.0-beta.3** and **0.2.0**, with no required capabilities. Its exact build is recorded locally.
 
 The release receipt verifies all 25 hosted asset hashes, a schema matching the exact beta.6 jar export and that jar's Java HTTPS compatibility check returning `writable=true`. The face controls are now deployed to beta. Exact origins, ownership, schema, capability, CSRF and revision checks still apply.
 
@@ -262,3 +314,53 @@ The canonical local Workshop source includes the new face controls and passed 68
 At the October 13 hosted checkpoint, production website **0.2.2** and beta website **0.3.0-rc.3** had the saved-draft publication safeguards, but beta excluded mod beta.6 and lacked its new face controls. That gap was resolved by the separately deployed **rc.4** website release. Installing a core jar alone still cannot update the site.
 
 Use [Versions and release status](Versions-and-Release-Status) for the recorded combinations and [Workshop troubleshooting](Workshop-Troubleshooting) for unsupported versions, stale drafts, failed mutations and reconnection.
+
+## Beta.9 candidate and local preview checks
+
+The matching local editor includes `max_target_ticks` at base/phase/subphase scope, the beta.9 schema, previews that follow the expression being edited and the skin controls below the model. Local rendered-browser expression/rotation, body animation, layout and Import/Download checks passed. Save/Publish has API evidence; clicking those buttons in an authenticated browser remains untested.
+
+Beta website **0.3.0-rc.7** is now deployed with explicit beta.9 support. The release verification below is separate from local preview checks and does not certify real-owner live Save/Publish or gameplay. Production Workshop remains unchanged by this task. Check [Versions and release status](Versions-and-Release-Status) before connecting.
+
+## Verified beta deployment: 0.3.0-rc.7
+
+On October 16, beta website **0.3.0-rc.7** was deployed from local Workshop commit `b46a128e824c8539dc26279f82b19519810e6245`. Its exact capture and deployment identities are recorded locally.
+
+The exact compatible mods are **0.3.0-beta.9**, **0.3.0-beta.6**, **0.3.0-beta.5**, **0.3.0-beta.4**, **0.3.0-beta.3** and **0.2.0**; required capabilities are empty. The root public metadata was independently read for this wiki update. The publisher reports matching session-prefixed metadata, all 30 static asset hashes and the actual committed core compatibility assessment passing. The sealed deployment receipt has its exact identity recorded in local release evidence; its file hash was independently checked for this wiki update.
+
+Production stays at website **0.2.3**, supporting core 0.2.0 and 0.2.1. Its public metadata was also independently read and is unchanged. Public stable core remains **0.2.0** until a separate release decision.
+
+The sealed receipt records **78 editor tests**, **45 relay tests**, **11 actual beta.9 jar API/app checks** and **10 legacy 0.2.0 SDK flow groups**. A hosted public browser smoke also passed: rc.7 header, textured full Warden, live Melee selection with events disabled and the skin row, with no console warnings/errors. The test tab was closed. These are publisher-reported checks, not a rerun by the wiki task.
+
+Real-owner authenticated live browser Save/Publish remains **NOT TESTED**. Standalone exact-jar/API checks and captured Worker/SDK tests are separate from that flow, and the results don't certify Windows graphics, real multiplayer, full modpacks or gameplay. No Minecraft jar installation or restart follows automatically from a website deployment.
+
+
+## Beta.12 candidate: shared short-sound handoff
+
+The paired core/client candidate advertises `shared_sound_library`. Matching beta
+Workshop work adds Sound Library management, available source/file selectors,
+per-boss selected voice clips and upload-to-library or upload-to-template-draft.
+Library writes are explicit global owner operations; Save draft and Publish
+draft still publish references/media separately. Replacements show complete
+reference impact and retain backups; in-use deletion is refused. Older beta.12
+jars without the capability retain their existing controls.
+
+The previous voice-line/explicit-Roar website update and the new shared-sound
+feature have separate candidates and acceptance. Core compilation alone does
+not establish browser upload/Save/Publish or a hosted owner session. Consult the
+current website candidate receipt before assuming its shared-sound UI is deployed.
+
+
+### Shared-sound Workshop qualification
+
+Beta website **0.3.0-rc.10** is deployed for the paired beta.12 shared-sound
+candidate (paired full and companion artifacts recorded locally).
+Its recorded capture was verified on the beta host; stable and dev retain their previous versions.
+Sound Library, per-boss voice selections and template/library upload destinations
+are included. Restart with the paired jars, then open a fresh beta Workshop session.
+
+The reviewed qualification includes 97 editor and 35 relay checks, real packaged
+Java API/storage fixtures, SDK uploads, and rendered Save/Publish/Download.
+Owner fixtures were synthetic. Subsequent rendered file-chooser checks passed
+for both shared-library and template-draft uploads after the file prompts were
+approved, including media preservation through Save/Publish. A real hosted owner
+session, native Minecraft editor/audio delivery and listening remain pending.

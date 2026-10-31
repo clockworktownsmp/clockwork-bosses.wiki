@@ -1,6 +1,7 @@
 **Clockwork Bosses**
 
-- [Home](Home)
+- [Development home](Home)
+- [Public release: 0.2.2](Public-Release-0.2.2)
 - [Versions and release status](Versions-and-Release-Status)
 - [Installation and quick start](Installation-and-Quick-Start)
 - [Templates and presets](Templates-and-Presets)
@@ -8,6 +9,12 @@
 - [Hosted workshop](Workshop)
 - [Workshop troubleshooting](Workshop-Troubleshooting)
 - [Commands](Commands)
+
+**Current development: build.14**
+
+- [Moves and sequences](Moves-and-Sequences)
+- [Tutorial: tracking fireball](Making-a-Tracking-Fireball)
+- [Effect wizard and advanced controls](Effects-API)
 
 **Build the fight**
 
@@ -32,8 +39,12 @@
 
 - [Addon API](Addon-API)
 - [Lightning addon walkthrough](Lightning-Addon-Walkthrough)
+- [Optional attack addons](Attack-Addons)
+- [Attack addon settings](Attack-Addon-Settings)
 - [API reference](API-Reference)
 
 **Development testing tools**
 
 - [Boss Observatory and Test Mod](Boss-Observatory-and-Test-Mod)
+
+- [Effects and typed action fields (0.3.1 development)](Effects-API)

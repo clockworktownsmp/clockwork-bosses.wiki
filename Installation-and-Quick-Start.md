@@ -1,31 +1,53 @@
 # Installation and quick start
 
+## Installing development build.14
+
+Choose your channel before installing. The stable instructions below are for
+**0.2.2**. Current development is **0.3.1-beta.2+build.14** on Minecraft 26.3,
+Java 25, Fabric Loader 0.19.5+ and compatible Fabric API (the delivered baseline
+is 0.161.0+26.3).
+
+| Installation | Build.14 file |
+| --- | --- |
+| Dedicated server or single-player host | `clockwork_bosses-0.3.1-beta.2+build.14.jar` |
+| Modded multiplayer client | `clockwork_bosses-client-0.3.1-beta.2+build.14.jar` **or** the matching full jar |
+
+Keep **one** client distribution, replace older copies and restart. The companion
+doesn't host encounters in single-player. Install the four matching optional
+addon jars on the full-core server, replacing the same addon IDs; no extra client
+addon jars are required for their native entities. Their compatibility version
+suffixes pin build.14 even where the base addon version is unchanged.
+
+Use [Moves and sequences](Moves-and-Sequences) and [the tracking-fireball tutorial](Making-a-Tracking-Fireball)
+for the current authoring route. The dev Workshop admits exact builds 12, 13 and
+14. It does not install jars. Existing explicit Workshop origin pins stay in
+place: use [the channel instructions](Workshop#build14-development-workshop) to
+deliberately select development. Keep a separate world/config and backups.
+
 Let's make a boss! We'll start with a reusable preset and turn it into a two-player encounter called `gatekeeper`. **The presets are still placeholders**, so expect to do some tuning. Use a test world or a safe arena while you work on it.
 
-## Optional client support in 0.2.0
+<a id="optional-client-support-in-020"></a>
 
-Install `clockwork_bosses-0.2.0.jar` on the server. Players without this mod use
-the native Warden fallback; the older 0.1 release did not support that fallback.
+## Optional client support in 0.2.2
 
-Players installing the client mod need the matching 0.2.0 jar for the editor,
-skins, glow, custom sounds, music and enhanced animation timing. Players without
-it retain server combat, phases, native bars/particles, scale, rewards and player
-support with vanilla appearance. Other mods/addons can still require clients.
+Install `clockwork_bosses-0.2.2.jar` on the server. Players can join without this mod and see the native Warden fallback. That fallback wasn't available in the older 0.1 release.
+
+Players who want the editor, skins, glow, custom sounds, music and enhanced animation timing need the matching 0.2.2 client jar. Players without it still get server combat, phases, native bars/particles, scale, rewards and player support, with vanilla appearance. Other mods/addons may still need their own client installation.
 
 [Compatibility and testing](Compatibility-and-Testing) records automated coverage
 and the rendered multiplayer/latency checks that remain manual.
 
 ## Requirements
 
-| Component | Version targeted by 0.2.0 |
+| Component | Version targeted by 0.2.2 |
 | --- | --- |
 | Minecraft | 26.3 |
 | Fabric Loader | 0.19.5 |
 | Fabric API | 0.161.0+26.3 |
-| Clockwork Bosses | 0.2.0 on server; matching optional client |
+| Clockwork Bosses | 0.2.2 on server; matching optional client |
 | Java runtime | 25 or newer |
 
-Install the universal `clockwork_bosses-0.2.0.jar` on the server and on clients using the enhanced features, alongside the matching Fabric setup. Remove an old companion jar when upgrading; preserve its config/data. Restart the server and every client after replacing the jar. `/boss reload` cannot load new code or update client metadata.
+Use the universal `clockwork_bosses-0.2.2.jar` on the server and on clients using the enhanced features, with the matching Fabric setup. When upgrading, remove the old companion jar and keep its config/data. Restart the server and every client after replacing the jar. `/boss reload` applies saved settings; it can't load new code or update client metadata.
 
 Core administration defaults to Minecraft game-master permission, normally operator level 2, unless a [permission provider](Permissions-and-LuckPerms) grants or denies the relevant node. Workshop login/reload requires native owner permission, normally operator level 4; ordinary boss permission grants do not grant Workshop ownership.
 
@@ -111,9 +133,17 @@ Walk in and out of the arena, try a phase transition, and check the support sett
 
 Spawn a fresh encounter when you're ready for another full test. [Compatibility and testing](Compatibility-and-Testing) has a practical pre-launch checklist.
 
+## Try the bundled music in 0.2.2
+
+Start the server or single-player world once. Missing `boss1.ogg` and `boss2.ogg` are copied into `config/clockwork-bosses/music/`; existing files with those names are preserved. Nothing selects a song for you.
+
+Open your active template, choose **Sounds → Music → Source: Library**, pick a track and enable music. **Save**, then **Reload saved** if the boss is already spawned. Activate the encounter and enter its configured boss-bar arena. Set that arena first: selecting a song doesn't create one, and an unset box has no listeners.
+
+Use the same 0.2.2 jar on clients that need custom audio. See [Sounds and music](Sounds-and-Music#shared-music-library-022) for the two sources and shared-file backups.
+
 ## Upgrading an existing setup
 
-- Back up your templates, media, and world before changing installed versions.
+- Back up your templates, media, shared `music/` and `music-backups/` folders, and world before changing installed versions.
 - Update the server and clients that install Clockwork Bosses to matching builds, then restart them. Clients using the native fallback do not need the core jar.
 - Existing templates and presets are preserved. Missing new settings do not necessarily become enabled.
 - Older development folder layouts need to be moved manually into the [template-local layout](Templates-and-Presets). There is no automatic folder migration.
@@ -134,4 +164,32 @@ separate and no embedded HTTP server or extra inbound port is introduced.
 
 ## Trying the beta
 
-The locally packaged checkpoint is **0.3.0-beta.6**. Use a separate test server/world and matching modded clients. It is not a stable upgrade recommendation. Hosted beta support was blocked at the recorded checkpoint; a local jar or website build does not update the hosted declaration. See [Versions and release status](Versions-and-Release-Status) for stable, beta and unfinished work.
+The current locally tested candidate is **0.3.0-beta.9**. Keep it in a separate test installation and use matching jars on the server and modded clients. It is not the published stable release. Hosted beta website **0.3.0-rc.7** now declares beta.9 support. Use a fresh login on the deliberately selected beta connection; the website update doesn't install a Minecraft jar or change a pinned production origin. See [Versions and release status](Versions-and-Release-Status) for stable, beta and unfinished work.
+
+
+## Beta.12 client companion candidate
+
+The development build now produces two installation choices at the same
+**0.3.0-beta.12** version:
+
+| Where | Distribution |
+| --- | --- |
+| Dedicated server or singleplayer/LAN host | `clockwork_bosses-0.3.0-beta.12.jar` |
+| Multiplayer player connecting to the paired server | `clockwork_bosses-client-0.3.0-beta.12.jar` |
+
+Install only one of these per client instance. The full mod includes the client
+features for hosts. The companion has Fabric ID `clockwork_bosses_client` and
+does not run boss encounters in singleplayer. Addons remain on the server;
+players using this companion do not need another shared-library jar.
+
+The companion contains skins/glow/face and animation presentation, sound/music/
+voice playback, the native editor and selection tools. The server owns the
+encounter, configuration, permissions, validation, rewards, addon actions and
+Workshop relay. Server preset/music seed files are omitted from the companion;
+needed media arrives through the existing bounded transfers.
+
+Use the paired beta.12 artifacts identified in the candidate manifest. The
+version label alone does not establish compatibility with every older private
+build. Existing 0.2.2 installation instructions above remain for that release.
+Compilation and package inspection passed; native client/server/editor/audio
+acceptance of this split is pending. See [compatibility and testing](Compatibility-and-Testing#beta12-client-companion-candidate).

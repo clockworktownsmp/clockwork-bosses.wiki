@@ -1,15 +1,55 @@
 # Clockwork Bosses playtest checklist
 
+## Current development: build.14 move checks
+
+These are checks to perform, not recorded passes. Use a disposable installation
+with exact matching full/companion and addon builds. Start with
+[the tracking-fireball checklist](Making-a-Tracking-Fireball#short-playtest-checklist).
+
+- [ ] Save/reopen a shared move, link it from two boss templates, then compare
+  a shared edit, Customize for this boss and one supported per-use override.
+- [ ] Export/import a `.cwmove` as a new copy, then review an update of matching
+  IDs without losing unrelated changes. Confirm required addon/media dependencies.
+- [ ] Compare locked/continuous/until tracking, no starting target, target loss,
+  explicit Refresh aim/Change target and another eligible player's interception.
+- [ ] Test timer-only and impact-with-timeout, solid walls and blast edge; keep
+  travel/shape/particle damage, ordinary immunity and custom push-only separate.
+- [ ] Check guided versus manual timing, timeline moves/resizes, cue sound,
+  animation rate and shape/particle fades. A preview isn't a collision test.
+- [ ] Compare Hold/Normal AI/scripted boss paths and speed, plus Cast/Position/
+  Position + facing attachment. Check blocked/unloaded paths and cleanup.
+- [ ] At several real boss scales, start fresh mouth casts while aiming up/down.
+  Only mouth placement should scale; size/speed/reach remain authored. A mid-cast
+  scale change should affect the next cast, not retarget the current mouth bone.
+- [ ] Test the actual supported Summon wave and baby-zombie maximum 64 only in
+  a disposable setup; record gameplay/performance separately from authoring checks.
+
+Mark Windows/shaders, real-owner browser use, multiplayer/latency and performance
+Not run until tested. Older sections below retain their original version scope.
+
 Use this when you're sitting down for a testing session, or after changing the mod, a template, or your modpack. Go through the sections in order and keep a copy of the template settings with your results. Each checkbox tells you what to do and what should happen.
 
 Mark each result **Pass**, **Fail**, or **Not run**. If you didn't test it, don't mark it passed! After fixing a problem, run the relevant checks again.
+
+## Stable 0.2.2 music checks
+
+Run these checks with matching 0.2.2 client/server jars in a disposable setup. They're things to test, not results that have already passed.
+
+- [ ] Start once: missing `boss1.ogg` and `boss2.ogg` appear in shared `music/`; existing administrator files are preserved and no track is selected automatically.
+- [ ] In Sounds → Music, select Library and a bundled track. Save, Reload saved, activate and enter the configured arena; hear it through the selected channel. Check real speakers, a full song and looping.
+- [ ] Enter late, leave, re-enter, die and remove the boss. Confirm the expected start/fade/stop behavior. An unset box admits no listeners.
+- [ ] Switch between Template and Library, including an identical filename in both folders. Confirm the selected source is used, and a missing library file doesn't fall back silently.
+- [ ] In supported Workshop 0.2.4, use an actual owner login. Preview/select a track, Save draft, Publish, then reload. Verify that shared uploads are global operations, replacement impact/backups are shown and in-use deletion is refused.
+- [ ] Copy/export a template and confirm it keeps a library reference. Moving to another server also requires the selected shared audio file.
+
+Keep Windows visuals/audio, real multiplayer and full-modpack results separate from the earlier automated evidence. Pupils, 0.2.1 burrow timing/visibility and saved-box membership should retain their existing behavior.
 
 ## Prepare the session
 
 - Use a separate test world/server and copies of templates you can change freely.
   Several checks deliberately kill players, remove bosses or restart the server.
 - Install matching core builds on the server and modded clients. The current
-  locally tested development checkpoint is `0.3.0-beta.6`; the release remains `0.2.0`. Keep one core jar in each mods folder.
+  stable music release is `0.2.2`; the beta.6/beta.9 sections below describe separate development checkpoints. Keep one core jar in each mods folder.
 - Use Survival for players taking part in the fight. An operator can switch to
   Creative for setup, but Creative/Spectator players are not normal attack targets.
 - Bring a second player or account for targeting, late joins and shared-state
@@ -48,11 +88,7 @@ voice clips; no music track is bundled. Use autocomplete for other preset names.
 
 ## Tonight session
 
-This is a full session rather than a quick smoke test. Use fresh encounters for
-tests that end or remove the boss. Work through the editor, activation, phases,
-combat, actions, player support, visuals, audio and loot sections, then exercise
-permissions, optional clients and restart/cleanup if your setup supports them.
-The lightning addon and connected workshop sections are separate optional runs.
+Set aside time for a full session. Start a fresh encounter after any test that ends or removes the boss. Work through the editor, activation, phases, combat, actions, player support, visuals, audio and loot, then check permissions, optional clients and restart/cleanup where your setup supports them. The lightning addon and connected workshop sections are optional runs of their own.
 
 When a result is wrong, note the section and test name immediately. Capture the
 failure before changing the settings; changing several fields at once makes it
@@ -395,16 +431,21 @@ See [permission nodes and commands](Permissions-and-LuckPerms) for the grants.
 
 ## Lightning example addon
 
-Build the separate lightning example against the exact test core and install that matching addon jar. Current source identifies addon `0.1.8` and expands its core dependency from the configured build version (currently beta.6). This source inspection is not a new addon build/runtime result; inspect the actual jar metadata before installation. A matching core client
-can use the editor without a client copy of this addon.
+Use lightning **0.2.1** with its exact matching core. Compilation and packaging passed for both exact-core build sets. Gameplay, native editor, reflection, interruption and mixed-client checks remain pending. Inspect the installed pair and use [the settings reference](Attack-Addon-Settings).
 
 - [ ] **Discover and configure.** Add a subphase of **Example lightning**, set
-  warning to 40 ticks, damage to 8 and target mode to current. **Pass:** its
-  settings appear, validate, save and reopen through the ordinary editor.
-- [ ] **Execute and repeat.** Activate it with a Survival participant.
+  warning to 40 ticks, damage to 8, target mode to current, strike radius to
+  2 and Follow target off. **Pass:** settings appear, validate, save and reopen
+  through the ordinary editor.
+- [ ] **Execute and repeat.** Activate it with a Survival participant who
+  stays inside the marked position's strike radius.
   **Pass:** sparks warn for about two seconds, one visual bolt appears, native
   damage is attempted once, no fire is placed, and the next action starts.
   Armor/other damage rules can reduce or reject the configured 8 HP.
+- [ ] **Dodge and follow.** Leave the marked position before impact with Follow
+  target off. **Pass:** the bolt strikes the mark and the player takes no damage
+  outside its radius. Enable Follow target and repeat. **Pass:** the warning
+  follows the selected player and can hit at the updated position.
 - [ ] **Random and lost targets.** Repeat in random mode with two players; have
   the warned player leave or disconnect before impact. **Pass:** only eligible
   arena players are chosen; an invalid target is not hit by a stale execution.
@@ -415,6 +456,15 @@ can use the editor without a client copy of this addon.
   the addon and restart with its saved template still present. **Pass:** settings
   are preserved, unsupported action use reports the missing registration, and
   the core does not silently replace it with ordinary combat.
+
+## Configurable attack addons
+
+- [ ] Save/reopen every action's settings, including omitted/default values and lower/upper bounds. Confirm the native editor supplies the same values as the settings reference.
+- [ ] Minions: HP, movement multipliers with the native baby bonus, damage, attack-attempt interval, armor/toughness/resistance, size-aware placement, acquisition range, retargeting and leash cleanup.
+- [ ] Projectiles: captured/following aim, current/random target, burst count/spacing/spread, lifetime/distance endings and recovery only after the last shot ends. Return damage and return speed are separate fireball controls.
+- [ ] Lightning: repeated strikes share the captured mark unless following is enabled. Confirm count, spacing, dodge radius and recovery. Native invulnerability can reject closely spaced hits.
+- [ ] Wither: chance, duration, zero-based strength, particles and icon; no effect after a rejected hit.
+- [ ] Put a 60-tick core Recovery entry after an addon and confirm sequential repeats. Interrupt bursts and waves with phase change/reload/removal, and check all owned entities disappear.
 
 ## Connected workshop
 
@@ -555,3 +605,14 @@ See [Workshop troubleshooting](Workshop-Troubleshooting). Real authenticated clo
 ## Observatory coverage
 
 Keep [Observatory development tests](Boss-Observatory-and-Test-Mod) separate from this manual checklist. Carpet results do not mark real login, rendering, resource packs, latency or Better Combat combos as passed. The complete native GUI/shared-service workflow remains unfinished.
+
+## Beta.9: target time, preview and template updates
+
+Use matching beta.9 jars and a disposable world. These are human acceptance checks still needed beyond isolated automation.
+
+- [ ] **Maximum target time.** With two eligible Survival players, keep the current target out of melee reach. **Pass:** the default 100-tick deadline can interrupt wind-up and switch; 0 disables it. With no eligible alternative, the attack continues. Try phase inheritance, explicit 0, vetoing combat mods and realistic ping.
+- [ ] **Edited-event preview.** Open each rule and adjust both brow angles, inherited values and random samples with playback enabled and disabled. **Pass:** both editors show the rule being edited, preserve the saved fields and keep Load/Refresh Skin below the visible model at your GUI sizes.
+- [ ] **Named and bulk updates.** Copy older templates, including one named `all`. **Pass:** named and quoted-name updates affect only that template; bulk skips presets, validates each file and retains an exact version-labelled backup before replacement. Existing values/omissions stay intact and running fights don't reload.
+- [ ] **Failure paths.** Use disposable copies for stale revisions, denied permissions and a failed backup. **Pass:** the file isn't silently replaced or repaired; the error identifies the failed update.
+
+Connected Save/Publish clicked through a real authenticated browser remains separate from API checks. Don't mark Windows, full modpack, multiplayer or addon compatibility passed from the isolated candidate report.

@@ -1,5 +1,24 @@
 # Troubleshooting
 
+## Build.14 moves: start with scope and timing
+
+If a change appears on every linked boss, check whether you edited the shared
+move. **Customize for this boss** needs a boss Save, while per-use options belong
+to one sequence entry. Save/reload the right layer before testing again.
+
+A continuously tracking cast keeps one player; it doesn't automatically switch
+targets on loss. No eligible starting target skips it. Freeze-on-loss is
+different from an explicit Refresh aim/Change target cue. An Effect preview
+doesn't test player/wall collision. Check the enabled fuse/impact triggers and
+the independent collider radius in the [fireball walkthrough](Making-a-Tracking-Fireball).
+Native immunity can reject a blast after recent travel damage; it isn't cleared.
+
+For mouth emission, match build.14 on server/client and test a new cast after a
+scale change. Only mouth height/forward placement scales; particle dimensions,
+speed and reach do not. The preview actor remains normal size. This isn't live
+animation-bone tracking. [Moves](Moves-and-Sequences) and [Effects](Effects-API)
+separate these controls and their limits.
+
 Start with the basics: do your installed server and client builds match? Are you editing the active template you actually spawned? Is there an error in the server or client log? A preset, an unsaved draft, and a running fight can all have different settings.
 
 ## Known issues
@@ -18,6 +37,14 @@ Start with the basics: do your installed server and client builds match? Are you
 The older 0.1 jar sends extra Warden metadata that a client without Clockwork Bosses cannot decode safely. Stable 0.2.0 and beta.6 include recipient-specific filtering/native fallback. Confirm the installed server jar, and use matching builds on clients that install the core; `/boss reload` cannot update code. Real mixed-client login/latency checks remain separate from native fixtures. See [optional-client compatibility](Compatibility-and-Testing#development-source-optional-client-support).
 
 With the new server source, players without the mod intentionally see a vanilla Warden and hear no custom file audio. They cannot open the editor. If a player has Clockwork Bosses installed, its build must still match the server; the fallback is not a repair for mismatched old client jars. Other mandatory mods and addons can still have their own client requirements.
+
+## A player without the mod sees the Warden stay invisible after burrowing
+
+Minecraft's native Warden keeps its digging and emerging animation states running. The Clockwork client clears them, but a player without the mod can keep seeing the Warden underground after the server has restored it.
+
+The local current-dev and 0.2.2 source fix refreshes the tracked Warden only for viewers without the mod when it leaves either animation pose. This covers digging into emergence, normal completion and cancellation. It keeps the same server entity and encounter, and uses the existing native metadata filter.
+
+**Private candidates compiled:** both core versions now have separate jars containing this change. Actual unmodded/mixed-client burrow checks remain pending. Use a server jar containing the fix and restart; `/boss reload` cannot install a code change. Previously published jars are unchanged.
 
 ## Commands are missing or denied
 
@@ -91,7 +118,7 @@ Enabled melee has priority at close range and can cancel beam charging. Disable 
 - Use a regular file, not a linked file or directory.
 - Run `/boss reload` after replacing it.
 
-Player skins depend on each client's Minecraft/Mojang lookup. Preview failures write an actionable client-log warning per refresh. Check the live boss separately from the alignment preview's stronger glow.
+Player skins use each client's Minecraft/Mojang lookup. If a preview fails, each refresh writes a warning to the client log. Check the live boss too; the alignment preview deliberately uses stronger glow.
 
 ## Sound or music is missing
 
@@ -104,6 +131,16 @@ Player skins depend on each client's Minecraft/Mojang lookup. Preview failures w
 - `/stopsound @s music` clears default-channel encounter requests until re-entry or reload.
 
 Use mono for directional event/voice playback. Stereo files are accepted, but they won't have normal 3D positioning. See [Sounds and music](Sounds-and-Music) for the full limits.
+
+## Shared music is silent in 0.2.2
+
+- Match the installed 0.2.2 server/client jars and restart after replacing them. Unmodded fallback clients don't play custom file audio.
+- Check **Sounds → Music → Source**. Library uses `config/clockwork-bosses/music/`; Template uses that template's `sounds/`. Identical names in the two folders aren't interchangeable, and there is no fallback.
+- Choose a filename and enable music. Startup supplies missing `boss1.ogg` and `boss2.ogg` without overwriting administrator files, but selects neither automatically. If seeding failed, read the server's shared-music warning.
+- Save the active template, reload saved settings, activate the encounter and enter its saved boss-bar arena. An unset box admits no listeners. The music update doesn't create or resize that arena.
+- Keep Master and the selected music channel unmuted. Check file-validation diagnostics and the [Vorbis limits](Sounds-and-Music#shared-music-library-022).
+
+If an older client shows raw `_documentation` controls, check its installed jar too. Matching 0.2.2 hides those transport fields; a configuration reload cannot change an older client.
 
 ## Darkness seems too weak, too far away, or slow to stop
 
@@ -135,7 +172,7 @@ Use [Addon API](Addon-API) for the lifecycle and [Lightning addon walkthrough](L
 
 ## It works alone but not in the pack
 
-Record the Clockwork Bosses version, Minecraft/Fabric versions, mod list, exact reproduction steps, and relevant configuration/media warnings. Use the bounded `/boss debug` capture when investigating attack/support compatibility, then turn it off after reproducing the problem.
+When reporting a problem, include the Clockwork Bosses version, Minecraft/Fabric versions, mod list, steps that reproduce it, and relevant configuration/media warnings. For attack/support problems, turn on the bounded `/boss debug` capture, reproduce the problem, then turn it off again.
 
 See [Compatibility and testing](Compatibility-and-Testing) for what was actually checked and what still needs a real multiplayer test.
 

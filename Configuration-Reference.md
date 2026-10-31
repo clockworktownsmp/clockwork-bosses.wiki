@@ -1,6 +1,63 @@
 # Configuration reference
 
-Looking for a setting, its limits, or what it inherits? This page covers stable 0.2.0, with later beta fields labelled separately. Your generated `template.json` comments and the editor's field descriptions explain the fields available in the build you're actually running.
+## Current development settings: build.14
+
+For **0.3.1-beta.2+build.14**, the delivered server schema owns the current types,
+defaults and limits. Move library documents have a stable ID, action ID and
+`settings`; a linked phase entry uses `clockwork_bosses:custom_move` with an
+`action_settings.move` ID. Boss-specific patches live in
+`custom_move_overrides`. [Moves and sequences](Moves-and-Sequences) explains which
+settings are shared and which are local to one boss or use.
+
+Effect settings contain movement/targeting, detonation, a separate explosion,
+boss motion, timeline cues, shape/material/color and independent particle groups.
+Times are stored as whole ticks even when the editor shows seconds. Shape,
+particle and explosion damage/knockback policies are distinct. Native particle
+providers are visual-only for damage. Use [the current Effect reference](Effects-API#build14-particle-movement-and-editor-reference)
+and [the schema-checked move example](Making-a-Tracking-Fireball#copyable-move-document)
+instead of mixing fields from an older private beta.2 build.
+
+Build.14 captures boss scale for mouth height/forward placement only. Stored
+moves need no migration; dimensions/speed/reach stay authored and the preview
+actor remains normal-size. Stable 0.2.2 settings and older checkpoint notes below
+keep their own version scope.
+
+## Beta.12 candidate: skin references and included appearance
+
+For a custom 128×128 PNG, `skin.source` selects `template` or `library`.
+Missing/null means template-local; creation defaults explicitly choose the
+shared `clockworkwarden.png`. Imports and unrelated native Save operations do
+not insert the new skin into older omitted configurations. Exported JSON keeps
+the source/filename reference; it does not include the image or copy shared media
+into each template folder. Provide the selected library PNG separately when
+moving the template. Player and vanilla skin types retain their existing meaning;
+a missing library image never selects a template image of the same name.
+
+The bundled defaults and new Clockwork Warden presets use eyes (1,3)/(13,3),
+Angry brows (2,0)/(10,0), zero rotations, and enabled Auto pupils. All scales are
+1. Existing explicit values win. Gold base effects progress to deep red in the
+last phase. See [Skins and face controls](Skins-and-Face-Controls),
+[Templates and presets](Templates-and-Presets), and
+[Darkness and visual effects](Darkness-and-Visual-Effects) for the exact values,
+ownership, limits, preservation behavior and candidate acceptance status.
+
+Use the matching full server jar and matching full **or** companion client, never
+both client variants. The shared-skin channel `boss_library_skin_v1` and the
+independently gated `shared_skin_library` capability distinguish this candidate
+from older beta.12 builds. Version spelling alone does not establish support.
+
+Exact identities for this earlier beta.12 candidate are retained with its local
+release evidence. Use the current numbered build for current authoring.
+
+The matching historical Workshop capture is local dev **0.3.0-dev.shared-skins**,
+with its exact identity retained locally.
+It is not a new stable compatibility declaration or a deployed beta website.
+Its measured local checks are separate from source-derived example fixtures and
+the unrun native/owner checks. See [the remaining acceptance limits](Skins-and-Face-Controls#local-checks-and-remaining-acceptance),
+including the unresolved Windows draft-PNG rename observation.
+
+
+Looking for a setting, its limits, or what it inherits? This page covers stable 0.2.2, with later beta fields labelled separately. Your generated `template.json` comments and the editor's field descriptions explain the fields available in the build you're actually running.
 
 ## File format
 
@@ -10,11 +67,19 @@ Active templates live at:
 config/clockwork-bosses/boss-templates/<template>/template.json
 ```
 
-The file supports JSON with `//` comments through Gson. Strict JSON also works. Generated note blocks group explanations above each section. Saves preserve unknown values and regenerate comments, so hand-written comment wording is not retained exactly.
+You can use JSON with `//` comments through Gson, or keep using strict JSON. Generated notes explain each section. Saving keeps unknown values and regenerates those notes, so it won't preserve your handwritten comments exactly.
 
 The JSON examples in this wiki are valid **partial objects**. Copy their fields into the named sections of your existing template. Don't replace the whole template with one of these examples.
 
 Use **Save** for editor changes, then **Reload saved** to apply saved templates to loaded bosses. For external file edits, use `/boss reload`. Neither action loads a new jar.
+
+## Stable 0.2.2 music source
+
+Choose where the music comes from with root `music.source`. Use `template` for `sounds/<file>` inside the active template, or `library` for `config/clockwork-bosses/music/<file>`. Leaving the source out or setting it to null keeps `template`. The mod won't try the other folder if a file is missing. Leave `music.file` blank to disable playback.
+
+The music defaults are still volume **0.75**, looping **true**, fade-out **2 seconds**, and channel **music**. New files leave the filename blank, so neither bundled song starts until you choose it. Exporting a template keeps its library reference; it doesn't put the song inside the JSON. See [the music example and limits](Sounds-and-Music#shared-music-library-022).
+
+Other gameplay and omission rules retain the 0.2.1 baseline. Later beta fields below are not part of this music-only update. In particular, 0.2.2 retains the older web policy that rejects a giant exponent in an unknown addon value before saving a draft; native Save preserves those values. The newer 0.3 unknown-number policy is documented separately.
 
 ## Development source: shared definitions
 
@@ -100,7 +165,7 @@ The general combat chain is **Attack child → health phase → base settings**.
 | Empty roar filename | Use the normal Warden roar. |
 | Empty music filename | Disable encounter music. |
 
-Missing health/potion support sections in older files stay disabled. Missing loot stays disabled. Opening and saving an old file doesn't necessarily enable new features.
+If an older file has no health/potion support sections, those features stay disabled. Missing loot stays disabled too. Opening and saving the file doesn't automatically turn on new features.
 
 Fresh default templates have the Beacon effects master switch off, with individual level-I effect entries enabled. The six player-count presets have the master switch on with only Regeneration I enabled. Both enable the 100 HP fight-health floor, first-entry healing, and the default reusable potion.
 
@@ -145,7 +210,25 @@ Fresh default templates have the Beacon effects master switch off, with individu
 
 Ticks use game time. At normal server speed, 20 ticks is one second. Seconds-based audio limits and file byte limits are listed on [Sounds and music](Sounds-and-Music).
 
-The target time gate can postpone forced rotation beyond `max_attacks`. Minimum native melee scheduling can also prevent a small configured cooldown from producing equally fast attacks. A value can be within the allowed range without making attacks happen at exactly that interval.
+The target hold time can delay a forced switch beyond `max_attacks`. Minecraft's minimum melee interval can also stop a short cooldown from making attacks happen that quickly. The editor may accept a value without the fight running at exactly that interval.
+
+## Local source work: preserve unknown number tokens
+
+**Status:** the earlier unrun source-work note is superseded by the beta.9 candidate build and isolated checks. Core and local browser/API verification have progressed; that does not change older jars or certify a deployed website. See [the beta.9 validation record](Compatibility-and-Testing#local-tested-candidate-030-beta9) for exact scope and remaining limits. The local committed core rebuild is verified byte-identical to the accepted candidate; hosted beta rc.7 now declares beta.9 support, with gameplay and real-owner browser acceptance still separate.
+
+Unknown values are kept exactly as written. The editor validates the fields it understands. A number token is the number's original text in the JSON file. Keeping an unknown token opaque means preserving that text without converting it, rounding it or doing arithmetic on it.
+
+Keep **inspection** separate from **editing**. The core source patch inspects known comparison/constants/integer values within its existing bounds: raw number tokens up to 128 characters, normalized exponent magnitude at most 9,999, and defensive scale −9,999 through 10,127. Comparison guards keep enormous values from being expanded during inspection. It doesn't impose edit precision on an unedited legacy known value such as `1e-120`. Known numeric edits still use the existing 128-character, 64-significant-digit and scale −64 through 64 limits, plus the field's own range. Opaque unknown tokens use document budgets, not those arithmetic limits. Malformed JSON is still invalid; no silent data loss has been established.
+
+This applies to standalone Import/Download and connected **Save draft** as well as **Publish draft**. The core-web parser reads the document before choosing the draft or publication path, so a browser-only fix wouldn't cover connected drafts. The source patch separates lexical template parsing through `parseDocument` from generic relay/control parsing, whose prior numeric guard stays in place. Keep unknown tokens and imported omission/null values intact across the template paths.
+
+For health cutoffs, use the agreed [phase authoring rules](Phases-and-Subphases#local-source-work-phase-authoring-rules). Don't apply their defaults to unrelated addon values.
+
+## Beta.9: maximum target time
+
+`targeting.max_target_ticks` is an integer **0–12,000**, default **100**. At 20 TPS, 100 ticks is five seconds; 0 disables it. Missing/null base values use 100, phase overrides inherit base, and subphase overrides inherit the parent phase. Explicit 0 disables the limit at that scope.
+
+This limit measures how long the boss has kept the same opponent. Charging a new attack doesn't restart it. When it expires, another eligible opponent can interrupt pending combat before the usual minimum/count/chance rules would allow a switch. If there's nobody eligible to switch to, the current attack continues. See [Combat and targeting](Combat-and-Targeting#beta9-maximum-target-time) for examples and reset rules.
 
 ## Naming and media limits
 
@@ -167,6 +250,14 @@ Settings support numbers, booleans and bounded text/options. For registered acti
 Unknown setting keys survive saves but are not exposed as arbitrary controls or execution settings. Missing action IDs fail validation. Client catalog metadata is virtual and is not written into templates. Switching Type replaces `action_settings` with the new mechanic's defaults.
 
 Existing legacy `attack` and `recovery` types keep their original root-level `attacks_before_next` and `duration_ticks` fields. For namespaced core IDs, those values belong inside `action_settings`. Generated comments and the editor show each registered field's description, default and limits.
+
+**Build.14 development:** the delivered Effect definitions include the shared
+`particle_emission`, `particle_motion`, `particle_lifetime`, `particle_program`
+and conditional `native_particle` groups, plus separate explosion-particle
+groups. The earlier awaiting-delivery status is superseded. Explicit saved
+values remain; omitted spread/speed/offset defaults follow the surface without
+extra drift. See [the current field groups and limits](Effects-API#build14-particle-movement-and-editor-reference).
+This does not change the released 0.2.2 or separate 0.3.0 beta baseline.
 
 ## Development preview: encounter PvP protection (0.3.0-beta.1)
 
@@ -209,5 +300,8 @@ Hit overrides attack/roar, then new target, then rest. Expiry reuses the ten-tic
 watcher and may add up to nine game ticks. These fields affect glow appearance
 only. All seven bundled presets include disabled event defaults; existing omitted
 settings keep the legacy look. Native fixture/editor/atlas checks passed in
-beta.6; real multiplayer and deployment remain pending. Hosted beta does not
-yet declare this jar compatible. See [Compatibility and testing](Compatibility-and-Testing).
+beta.6 at its earlier checkpoint. Hosted rc.7 now declares beta.6 and beta.9 support; real multiplayer and core installation remain separate from that website deployment. See [Compatibility and testing](Compatibility-and-Testing).
+
+Announcement cooldown is normalized from the supplied literal 10 to its
+existing native effective 20-tick minimum. The native rule and actual encounter
+timing stay unchanged; this makes the files satisfy the existing editor schema.

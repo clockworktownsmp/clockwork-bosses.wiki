@@ -1,26 +1,72 @@
-# Clockwork Bosses
+# Clockwork Bosses development
 
-Clockwork Bosses lets you build complex boss fights around vanilla mobs (wardens for now). You can set arena triggers, health phases, attack sequences, custom skins and audio, player buffs/potions, and loot. Start with **stable release 0.2.0** for **Minecraft 26.3 on Fabric**. You'll also find sections for the local **0.3.0-beta.6** build and work that's still in progress. Those are labelled separately so you know what applies to your version.
+This is the **dev branch** guide for **0.3.1-beta.2+build.14**. The public release
+is still **0.2.2**, with its own [public-release page](Public-Release-0.2.2).
+These development changes stay on `dev`; this update leaves the published
+[public wiki](https://github.com/clockworktownsmp/clockwork-bosses/wiki) on
+`master` unchanged. Earlier beta checkpoints below are labelled separately.
 
-Start with a preset, make an arena, place the encounter in your arena, then tune it in the in-game editor. You can get a fight running without opening any configs, and you can edit bosses on the fly!
+## Current development guide: build.14
 
-## Current release
+**0.3.1-beta.2+build.14** is the current development delivery. Start with
+[Moves and sequences](Moves-and-Sequences), then [make a tracking fireball](Making-a-Tracking-Fireball).
+The full server, matching full/companion client and optional addon set must match.
+Use one client distribution, restart after jar changes, and keep the 0.2.2 stable,
+0.3.0 beta and current development installations separate.
 
-The current release is **0.2.0**. The mod and Workshop connection now come in one jar, including sound uploads. If you're upgrading, remove the old companion jar but keep its config and data. The website still runs on Cloudflare, so you don't need to host it yourself. If the Workshop connection goes down, your fights keep running.
+| Channel | Core | Workshop |
+| --- | --- | --- |
+| Public/stable | 0.2.2 | [Production Workshop](https://workshop.clockworkboss.com/) |
+| Separate beta baseline | 0.3.0 | [Beta Workshop](https://beta.clockworkboss.com/) |
+| Development | 0.3.1-beta.2+build.14 | [Development Workshop](https://dev.clockworkboss.com/), explicitly admitting builds 12, 13 and 14 |
 
-[Workshop setup and migration](Workshop) covers `/boss workshop open`, its temporary aliases, who can use it, and how your existing settings are copied without changing their contents. Commands that load files do that work in the background. Wait for the completion message in chat before moving on.
+The development build adds the Moves library, unified action picker, attack
+wizard, timeline/cues, moving/detonating effects and expanded particle controls.
+Build.13 keeps shared-media listing usable around non-media archives; build.14
+makes mouth height/forward placement follow captured boss scale. Existing moves
+need no recreation. These are development features, not new stable promises.
 
-The release passed 5,216 core audit assertions, all workshop suites and 40
-native GameTests both without and with Lithium. Packaged-server checks cover
-disabled/unavailable workshop, migration, commands and clean shutdown. Client
-checks cover native models and glow-mask pixels with tested EMF/ETF versions.
-Melee wind-up now continues while either combatant moves; reach and visibility
-are checked at impact. The tendril tint mask excludes body/face UVs.
+The delivered checks cover source/build, geometry and exact-jar authoring paths;
+they aren't fresh rendered gameplay, real-owner login, multiplayer or performance
+acceptance. See [Versions](Versions-and-Release-Status) and
+[Compatibility and testing](Compatibility-and-Testing). Earlier sections below
+retain their own checkpoints and don't describe every later delivery.
 
-Rendered multiplayer chase/latency and the reported whole-skin flash still need
-an in-game confirmation. [Compatibility and testing](Compatibility-and-Testing)
-separates current checks from earlier beta relay and release evidence. A new
-jar requires a server/client restart; this preparation did not deploy it.
+## Earlier beta.12 skin/preset checkpoint
+
+The shared-skin and revised-preset implementation is complete locally. This
+candidate adds the shared Clockwork Warden skin, new face/glow
+defaults, and four supplied eight-phase presets for 2/3/4/10 players plus the
+sounds example. The former six player-count presets no longer ship; installed
+files stay intact. See [Templates and presets](Templates-and-Presets) and
+[Skins and face controls](Skins-and-Face-Controls#beta12-candidate-shared-skins-and-new-face-defaults).
+
+The core source is committed and pushed on `dev` at
+[4de7f1e](https://github.com/clockworktownsmp/clockwork-bosses/commit/4de7f1ef65e19ac4527584cc8ce77cc7a7ce8ad4).
+The matching local Workshop implementation and scoped browser/API checks are
+complete. It is still a private development capture, not a declared or deployed
+beta website release. Native Minecraft delivery/rendering, fights, genuine owner
+login and listening remain unverified, and a Windows draft-PNG rename failure
+still needs resolution/retesting. This is a documentation handoff, not full
+release acceptance or a stable 0.2.2 update. Older checkpoint sections below keep
+their own version and evidence limits.
+
+
+Create a boss template, customize its fight, then spawn bosses from it wherever you need them. Clockwork Bosses uses vanilla mobs (Wardens for now), with settings for arena triggers, health phases, attack sequences, custom skins and audio, player buffs/potions, and loot. This development guide targets **0.3.1-beta.2+build.14** for **Minecraft 26.3 on Fabric**. The public **0.2.2** release has [its own page](Public-Release-0.2.2); **0.3.0 beta** and earlier checkpoints keep their version labels.
+
+Start with a preset, make an arena, place your boss, then adjust the fight in the in-game editor. You can get it running without opening a config file. Templates are reusable, too, so you don't have to set everything up again for every boss!
+
+## Public release: 0.2.2
+
+Use [the separate 0.2.2 page](Public-Release-0.2.2) for the public release,
+matching jars and shared music. Moves, the attack wizard and the tracking-fireball
+tutorial in this branch describe development builds.
+
+## Earlier beta.9 public-beta checkpoint
+
+**0.3.0-beta.9** is built and has passed isolated core/native/editor checks. Try it in a separate test installation with matching client and server jars. It adds a maximum target time, previews that follow the expression you're editing, and commands for updating older template documents safely.
+
+The stable release is **0.2.2**. A candidate build isn't a live-server installation or a stable release. Workshop beta **0.3.0-rc.7** is now deployed and explicitly supports beta.9. That website update doesn't install or restart a Minecraft jar. [Versions and release status](Versions-and-Release-Status) separates the artifact and website checkpoints; [Compatibility and testing](Compatibility-and-Testing#local-tested-candidate-030-beta9) records what passed and what still needs human testing.
 
 ## Experimental addon development
 
@@ -28,6 +74,8 @@ The action API is included in stable 0.2.0 and beta.6, but it's still **experime
 
 - [Addon API](Addon-API): what addons own, interruption cleanup and compatibility limits.
 - [Lightning addon walkthrough](Lightning-Addon-Walkthrough): the example from registration through execution and cleanup.
+- [Optional attack addons](Attack-Addons): the local lightning update, returnable fireball, wither skull and baby-zombie wave, with exact-core builds and pending playtests.
+- [Attack addon settings](Attack-Addon-Settings): damage, minion stats, speed, cadence, defaults and limits.
 - [API reference](API-Reference): methods, settings, capabilities and encounter events.
 
 Build an addon against the exact core version it will run with. Some addons also require a client installation; native-only server addons do not automatically require one.
@@ -40,7 +88,7 @@ Build an addon against the exact core version it will run with. Some addons also
 4. [Set activation and arena boundaries](Arenas-and-Activation).
 5. [Work through the playtest checklist](Playtest-Checklist) before opening the encounter to players.
 
-Stable 0.2.0 includes optional client support, permission nodes, the compact editor, pupils, shared schema and spatial audio. [Permissions and LuckPerms](Permissions-and-LuckPerms) explains delegated access. Provider-specific playtests still need their own results.
+Stable 0.2.2 retains optional client support, permission nodes, the compact editor, pupils, shared schema and spatial audio. [Permissions and LuckPerms](Permissions-and-LuckPerms) explains delegated access. Provider-specific playtests still need their own results.
 
 **Local beta.6** adds encounter PvP protection, safer potion placement with Better Combat and cosmetic eyebrow expressions. It is packaged and automatically tested, but has not been deployed. The hosted beta compatibility gap remains recorded separately. [Versions and release status](Versions-and-Release-Status) is the starting point for those distinctions.
 
@@ -58,7 +106,7 @@ Stable 0.2.0 includes optional client support, permission nodes, the compact edi
 
 ## Keep these three things in mind
 
-- **Match installed client/server builds.** Stable 0.2.0 supports clients without Clockwork Bosses through the native fallback. Clients using the editor, custom visuals or audio need the matching core build. Other mods can still require clients. Restart after a jar update.
+- **Match installed client/server builds.** Stable 0.2.2 supports clients without Clockwork Bosses through the native fallback. Clients using the editor, custom visuals or audio need the matching core build. Other mods can still require clients. Restart after a jar update.
 - **Save and Reload saved do different jobs.** Save writes the file. Reload saved applies saved templates to loaded bosses. Save first.
 - **Templates and presets are separate.** Editing a preset changes future copies, not encounters already using an active template.
 
@@ -69,3 +117,14 @@ For exact syntax, see [Commands](Commands). For file edits, see [Configuration r
 The earlier **0.1** release recorded 4,384 config/media assertions, 1,038 native GUI assertions, and 28/28 native server tests both with and without the supplied server pack. A packaged production jar also passed startup and a spawn/activate/save/remove check in a disposable local pack server.
 
 Those checks do not cover every modpack, real multiplayer latency, or full-pack client play. See the [testing page](Compatibility-and-Testing) for what those checks cover and what still needs testing.
+
+<a id="031-beta1-api-development"></a>
+
+## 0.3.1-beta.2 API development
+
+The current numbered delivery is **build.14**. [Moves and sequences](Moves-and-Sequences)
+covers reusable actions and boss-specific edits; [the fireball tutorial](Making-a-Tracking-Fireball)
+walks through a tracking projectile-style Effect. [Effects and typed action fields](Effects-API)
+keeps the advanced controls and experimental API limits together. Development
+Workshop publication doesn't install a Minecraft jar or turn this into stable
+0.2.2. Older checkpoint results remain tied to their original artifacts.

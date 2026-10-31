@@ -1,6 +1,97 @@
 # Templates and presets
 
-A **template** holds the settings for one of your named encounters. A **preset** is a starting point you can copy to make new templates. You can spawn multiple bosses from the same template without setting everything up again, and each runs its own fight.
+## Current development templates and shared moves
+
+In **0.3.1-beta.2+build.14**, a boss template owns its phase **Move sequence** and
+can reference the server's reusable Moves library. The shared move, this boss's
+`custom_move_overrides` and this-use options resolve in that order. A plain
+template export doesn't include the whole move library; use `.cwmove` export
+for moves and their supported custom image/sound-cue dependencies.
+
+Preset copies remain independent templates. Editing a preset changes future
+copies, not existing encounters. Existing moves need no recreation for the
+scale-aware mouth fix. The artist skin, music and four supplied Clockwork Warden
+encounter presets are retained; select a music filename explicitly where blank.
+See [Moves and sequences](Moves-and-Sequences), [the fireball tutorial](Making-a-Tracking-Fireball)
+and [shared-library listing](Sounds-and-Music#build13-and-later-archive-aware-shared-libraries).
+The beta.12 bundle/checkpoint descriptions below retain their historical scope.
+
+## Unreleased beta.12: server catalogs and larger encounters
+
+The matching Workshop lists installed preset folders from the connected server,
+including administrator presets, rather than assuming its bundled examples match.
+**Active templates** and independent **Server drafts** have separate lists.
+Refresh replaces catalog entries; loading reads the selected file's current
+bytes. Deleting an active file preserves any saved recovery draft. Browser
+publication makes an active copy, not a preset edit.
+
+Template JSON/JSONC and generated comment files allow **4 MiB UTF-8**. Workshop
+imports, downloads and compatible server saves use that same ceiling. The native
+GUI has a separate **896 KiB expanded JSON** budget for virtual defaults and
+catalogs, raised from 65,536 characters. This gives larger encounters room
+without increasing the supported 16 phases and 16 subphases per phase. Native
+Save still sends at most 24,000 UTF-8 bytes/512 changed fields per operation.
+Unusually large extension data may still require file/Workshop editing.
+
+Use `/boss template edit preset <preset>` with the matching server and full or
+companion client. Older clients retain small responses and receive an update
+message for large documents. Saving does not run `/boss reload` for you.
+The matching beta.12 full/client jars compiled and packaged after focused
+core/API regressions and native Linux integrated editor acceptance. Both a
+preset and active template with 16 phases and 16 subphases each retained all
+256 edits after Save in two batches, close and reopen. Node editor/relay
+checks passed. Windows, remote multiplayer, listening and hosted real-owner
+acceptance remain pending; website changes remain local and undeployed.
+Earlier evidence below covers earlier candidates. Released 0.2.2 limits and
+installed files are unchanged.
+
+The native form validator now permits 65,536 nodes instead of 4,096, so
+supported 16-by-16 encounters can Save. Byte, nesting, phase-count and
+per-Save patch guards remain; this is not an unlimited document budget.
+
+## Beta.12 candidate: Clockwork Warden presets
+
+The new bundle contains exactly the four supplied Observatory encounters and
+the sounds example:
+
+| Preset | Intended players | HP | Phases |
+| --- | ---: | ---: | ---: |
+| `clockwork_warden_2p` | 2 | 705 | 8 |
+| `clockwork_warden_3p` | 3 | 2,150 | 8 |
+| `clockwork_warden_4p` | 4 | 3,280 | 8 |
+| `clockwork_warden_10p` | 10 | 10,425 | 8 |
+| `boss-sounds-example` | Sound demonstration | — | 4 |
+
+The former 1–6 player presets no longer ship or seed. Previously installed
+presets and active templates are preserved; the older table below describes
+the previous bundle. New copies select the shared Clockwork Warden atlas and
+gold-to-deep-red effects, plus the new eye/brow/pupil defaults.
+
+Health, combat timing, targeting, player support and arena settings from the
+four supplied encounters are retained. Combat and Recovery steps use current
+registered action settings; optional action voices start disabled. The original
+announcement cooldown literal **10** already clamps to **20 ticks** in native
+code. Migrated JSON now writes **20** explicitly; runtime timing and the existing
+schema minimum are unchanged. Replace
+their supplied test-arena coordinates for your world. Their blank music files
+stay blank; choose Library and `boss1.ogg` or `boss2.ogg` when configuring music.
+The sounds example references global clips rather than copying them per boss.
+
+```text
+/boss create preset clockwork_warden_2p my_warden
+/boss spawn my_warden Clockwork Warden
+```
+
+Preset IDs are lowercase and path-free. The separate spawn name accepts spaces,
+so the displayed boss can be **Clockwork Warden**. Use a distinct instance name
+when multiple bosses are loaded. Observatory beta.11 results do not validate
+this candidate's gameplay. The matching local Workshop uses the exact five
+preset files and passed its scoped API/SDK/browser checks. Those checks and static
+tuning comparisons do not establish native rendering, fight balance or genuine
+Minecraft-owner acceptance. See [the shared-skin evidence and remaining limits](Skins-and-Face-Controls#local-checks-and-remaining-acceptance).
+
+
+A **template** stores a fight you've set up. A **preset** gives you a starting point to copy into a new template. Customize the template once, then use it to spawn as many bosses as you need. They share the settings, but each runs its own fight.
 
 ## Folder layout
 
@@ -24,7 +115,9 @@ config/clockwork-bosses/
 
 Only named folders containing `template.json` under `boss-templates/` are active templates. Presets live separately, so you won't see them in `/boss template list` or active-template autocomplete. Use their own editor tab and preset-name autocomplete instead.
 
-Names use lowercase ASCII letters, digits, dots, underscores, or hyphens. No spaces or capitals.
+Names use 1–64 lowercase ASCII letters, digits, dots, underscores, or hyphens. Start with a letter, digit, underscore, or hyphen; do not end with a dot. Windows device names such as `con` or `aux.track` are reserved. No spaces or capitals.
+
+**Development source:** the Workshop now applies the same name rules as native templates, including names such as `raid.v2`, `_arena`, and `-arena`. Shared-music reference checks include those saved templates even when no boss is loaded, so an in-use track cannot be deleted. This change is local source until a new build/site is published.
 
 Each template has its own media. Two templates can both have a `roar.ogg` and use completely different sounds; their cached files stay separate too. Bosses spawned from the same template share those files, but each boss tracks its own voice playback timing.
 
@@ -55,13 +148,19 @@ These presets use scale 2.0 and include Regeneration I arena support plus their 
 
 **Replace the supplied test-arena coordinates.** Set the spawn, activation region, and arena for your world before using the encounter. The player-count presets have empty event filenames and empty media folders.
 
-The `boss-sounds-example` preset includes five sample event clips and four attack voice clips. Copy it as a template, or copy the clips you want into another template's own `sounds/` folders. No encounter music track is bundled.
+The `boss-sounds-example` preset includes five sample event clips and four attack voice clips. Copy it as a template, or copy the clips you want into another template's own `sounds/` folders. In 0.2.2, two encounter tracks are bundled separately for the shared library, rather than copied into this preset. Choose Library and a filename to use one; no track is selected automatically.
+
+## Shared music references in 0.2.2
+
+Template-local event, voice and music files still belong to the template folder. Setting `music.source` to `library` instead points encounter music at `config/clockwork-bosses/music/`. Several templates can reuse one song without copying it.
+
+Copying a template or preset, saving a draft, or exporting JSON keeps the song reference, but doesn't include the audio file. Moving the encounter to another server? Bring the selected library file too. Back up `music/` and `music-backups/` separately. Replacing a shared file can change the song for every template that uses it. A missing/null source keeps the original template-local behavior. See [Sounds and music](Sounds-and-Music#shared-music-library-022).
 
 ## What startup preserves
 
 Restarting keeps your existing preset files. Missing preset documents are recreated in `boss-presets/`; this does not create or replace an active template. Editing a preset affects future copies only.
 
-Preset copying validates configuration and media before publishing the new folder. The copy job is bounded to 96 files and 32 MiB, with one pending job.
+Before copying a preset, the mod checks its configuration and media. The copy can contain up to 96 files and 32 MiB, with one pending job at a time.
 
 ## File editing and inheritance
 
@@ -130,7 +229,7 @@ The Workshop has two workflows. **Standalone editing** reads local JSON/JSON-wit
 3. For standalone work, **Download JSON**, copy it into the intended template folder as `template.json`, then run `/boss reload`.
 4. For connected work, wait for **Save draft**, then **Publish draft**, then run `/boss reload` to apply it to already spawned bosses. Publishing reads the saved draft, not unsaved browser fields.
 
-Standalone edits stay in the tab until downloaded. Downloads remove handwritten comments/whitespace while preserving unknown addon values, ordered entries, explicit nulls, unedited number tokens and imported omissions. Local preview files are not uploaded server media.
+Standalone edits stay in your browser tab until you download them. Downloads remove handwritten comments and whitespace, but keep unknown addon values, entry order, explicit nulls, unedited number tokens and imported omissions. Choosing a local preview file doesn't upload it to the server.
 
 **Load addon schema** accepts the server's `/boss template schema` export. Connected editing uses that server's live schema. Neither route runs addon Java in the browser; server validation remains authoritative.
 
@@ -148,10 +247,56 @@ Spawn position belongs to the template, not a global spawn file. `/boss setspawn
 /boss template delete my_boss
 ```
 
-Remove encounter instances first, including instances in unloaded chunks. The command refuses deletion while loaded bosses use that template. It removes the active template from the list and retains the whole folder under `config/clockwork-bosses/deleted-templates/`.
+Remove the encounter instances first, including any saved in unloaded chunks. The command refuses to delete a template while loaded bosses use it. Once deletion succeeds, the template leaves the active list and its whole folder is kept under `config/clockwork-bosses/deleted-templates/`.
 
 You can't delete presets with this command. See [Commands](Commands) for boss removal and the rest of the command list.
 
 ## Boss templates and test presets
 
-A boss preset is a reusable starting point for an encounter. An Observatory **test preset** describes how to test one: players, loadouts, bot decisions, repetitions, limits and expected outcomes. Keep those definitions separate. The shared test-preset editors are unfinished development work; see [Boss Observatory and Test Mod](Boss-Observatory-and-Test-Mod).
+A boss preset helps you build a fight. An Observatory **test preset** says how to test it: players, loadouts, bot decisions, repetitions, limits and expected outcomes. They're separate definitions. The shared test-preset editors are still unfinished development work; see [Boss Observatory and Test Mod](Boss-Observatory-and-Test-Mod).
+
+## Beta.9: update older template documents
+
+Use `/boss template update <template>` for one active template, or `/boss template update all` for the bounded bulk operation. A template literally named `all` needs quotes: `/boss template update "all"`. Presets are not updated. The bulk scan refuses to start writes above 256 templates or 4,096 active-root directory entries; use named updates instead.
+
+The command adds only fields with a promised legacy fallback, an empty catalog, or the selected action's declared defaults. It doesn't fill older files with new-template defaults. Existing values, explicit nulls, unknown addon data, numeric tokens and phase/subphase/roar/reward order stay intact. Generated comments are refreshed; root-only editor transport metadata isn't saved, while identical nested addon keys remain.
+
+Some missing fields must stay missing. Inherited settings, `server_default` fields and disabled legacy sections aren't invented. Missing PvP protection, rewards, fight health and reusable potions aren't enabled. Missing/null dormant Darkness keeps its current-phase behavior; the updater doesn't insert an empty section that would change inheritance.
+
+Before replacing a changed file, the command verifies a byte-for-byte backup under `config/clockwork-bosses/template-update-backups/`. Its name follows `<template>--mod-<lowercase-running-version>--<UTC timestamp>--<UUID>.json`, for example containing `--mod-0.3.0-beta.9--` on beta.9. Backups aren't overwritten. A failed backup, stale-file conflict or unavailable atomic replacement prevents that file's update.
+
+Original and rendered data must pass current validation and retain existing compiled behavior. Missing addons or invalid legacy values are reported, not guessed or silently repaired. This doesn't inspect unchanged media/world geometry or run addon actions. Files already matching the rendered document are left alone without another backup; other valid templates can finish when one fails.
+
+**Running fights do not change.** Future loads read the saved files. Use `/boss reload` separately when you want to apply saved settings to loaded bosses. The named and bulk commands have separate [permission nodes](Permissions-and-LuckPerms).
+
+
+## Beta.12 candidate sound-example storage
+
+The new bundled `boss-sounds-example` selects shared-library event/voice files.
+All nine bundled clips seed missing-only into `config/clockwork-bosses/sounds/`;
+new packages contain no preset OGG copies. Existing installed presets/templates
+and their local audio are retained. A previously installed sound-example remains
+its existing local version until you explicitly edit its sources. JSON exports
+contain references; include the shared library separately when moving servers.
+See [shared short sounds](Sounds-and-Music#beta12-candidate-shared-event-and-voice-clips).
+
+Announcement cooldown is normalized from the supplied literal 10 to its
+existing native effective 20-tick minimum. The native rule and actual encounter
+timing stay unchanged; this makes the files satisfy the existing editor schema.
+
+
+### 0.3.1 development sound example refresh
+
+In **0.3.1-beta.2 development**, new `boss-sounds-example` documents leave the
+spawn clip blank, use the refreshed
+`death.ogg`, retain the three phase cues, and select four named hit voices:
+`cannotdefeat.ogg`, `killyou.ogg`, `smellyou.ogg`, `touchgrass.ogg`.
+Existing installed presets and templates keep their configured selections.
+The artist skin, `boss1.ogg`/`boss2.ogg` and the four supplied Clockwork Warden
+encounter preset files remain unchanged. Those encounters' empty music filenames
+stay empty until an owner chooses a track. The earlier beta.12 nine-clip record
+above describes that older bundle.
+See [the voice-library refresh](Sounds-and-Music#031-development-refreshed-voice-recordings)
+for the 14 new recordings, three retained phase clips and the backed-up replacement
+needed to change an existing `death.ogg`. Missing-only seeding does not overwrite
+it or delete retired files.

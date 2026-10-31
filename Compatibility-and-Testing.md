@@ -1,14 +1,59 @@
 # Compatibility and testing
 
+## Current build.14 evidence and practical limits
+
+The current test delivery is **0.3.1-beta.2+build.14**. Its full core, companion,
+schemas and four optional addons were checked against the delivered source and
+artifact records for this documentation update. No builds or gameplay tests were
+rerun to write the wiki.
+
+Recorded build/basic checks include mouth geometry/contact at scales **0.25×–4×**,
+aim/tracking and wizard/preview contracts, full/companion distribution parity and
+catalog startup. Exact-jar results include **271 scaled-mouth assertions**,
+**12 headless client/preview assertions**, **35 four-addon startup/catalog
+assertions** and **122 actual addon registration/settings/move
+save/reopen/export/import assertions**. The four addons expose **54 current
+scalar settings**. These are assertions and authoring checks, not 54 new actions.
+
+The matching dev Workshop publisher records source/capture checks and
+browser/native mouth-position parity, with exact builds 12/13/14 admitted.
+That isn't a genuine hosted-owner login/Save session. Build.14's focused checks
+are not fresh rendered gameplay, multiplayer or performance acceptance.
+Successful hands-on development playtests do not certify every platform/pack.
+
+Keep Windows/NVIDIA/Iris/shader rendering, audio listening, real-owner editing,
+human combat/latency and performance results separate. The normal-size preview
+actor cannot validate a scaled encounter's mouth placement. Do not transfer an
+older checkpoint's complete suite to newer bytes without the corresponding
+artifact evidence. Stable 0.2.2 and beta 0.3.0 retain separate evidence.
+
 If you're testing in game, use [the playtest checklist](Playtest-Checklist). It has commands, steps you can repeat, and what should happen for core features, multiplayer, permissions, optional clients, the example addon, and cleanup. Mark each test Pass, Fail, or Not run. This page records tests that have already been done; the checklist tells you what to test.
 
 ## Read the evidence by version
 
-**Stable 0.2.0** and **local beta.6** are separate artifacts. The beta.6 checkpoint below is packaged and automatically tested, not deployed or manually verified in real multiplayer. [Versions and release status](Versions-and-Release-Status) summarizes the mod, Workshop and unfinished Observatory work.
+Check which build a result belongs to. **Stable 0.2.2**, the earlier stable releases and **local beta.6/beta.9** each have their own artifacts. The beta.6 checkpoint below was packaged and automatically tested, but wasn't deployed or manually checked in real multiplayer. [Versions and release status](Versions-and-Release-Status) brings together the mod, Workshop and unfinished Observatory records.
 
-Older development sections below retain their original results and limits. Statements such as “current beta” within those dated records mean the host at the time of that check, not today's compatibility declaration. The old 0.1 release required matching clients; stable 0.2.0 includes optional-client fallback.
+The older development sections keep their original results and limits. When a dated record says “current beta,” it means the host at the time of that check. Use the current compatibility declaration for your setup. The old 0.1 release needed matching clients; stable 0.2.0 includes the optional-client fallback.
 
 The migration preserved source and artifacts and passed compilation/UI checks; it did not repeat runtime tests. Do not count those checks as a new server, client or multiplayer playtest.
+
+## Stable 0.2.2 music backport
+
+The verified release is [commit `6dda8fb`](https://github.com/clockworktownsmp/clockwork-bosses/commit/6dda8fb2b353ed17d77f3396cd48a7ac8641280c) on `release/0.2.2`, based on 0.2.1. The 8,079,851-byte universal jar has its exact identity recorded in local release evidence. Its metadata is 0.2.2 and both bundled song hashes match the release implementation.
+
+The saved backport test report records these results. They weren't rerun for this documentation update:
+
+- Full build/regressions, **5,253 baseline audit assertions**, **35 common music assertions**, **70 Windows library assertions** and **71 Linux library checks** passed. One Windows symlink case remained explicitly not tested.
+- **77 integrated native client assertions** and **2 server GameTests** passed, covering actual editor Save/selection, source identity, missing-file refusal, unknown values, negotiation, transfer/cancellation and native JOrbis/OpenAL streaming. Runtime classes/resources were bound to the exact jar.
+- The packaged jar booted on dedicated servers with Minecraft **26.3**, Java **25**, Loader **0.19.5**, and Fabric API **0.161.0+26.3** and **0.163.0+26.3**. Bundled decoder loading, song seeding, commands and clean stop passed; these boots did not include a remote player login.
+- Baseline comparison found **238 existing production classes byte-identical**, with all changed/new classes in music scope, unchanged non-music values in all eight defaults/presets, and four music-only schema differences.
+- Matching local Workshop checks covered **18 exact-jar API cases**, owner revocation, DOM/resource/schema/audio lifecycle checks and a rendered **synthetic-owner** upload/import/Save/Publish/Download flow. That local flow is separate from hosted real-owner acceptance.
+
+The source push is recorded independently from the candidate-era test report. Workshop 0.2.4's later publication receipt records production rendering and exact support for core 0.2.0/0.2.1/0.2.2; older “public Workshop unchanged” statements in candidate evidence describe that earlier test stage.
+
+Native audio testing used software graphics and a null audio device. **Physical listening, full-song looping, Windows GPU presentation, real remote multiplayer, full-modpack behavior and a hosted real-owner Workshop flow remain unverified.** These results don't validate later development fixes.
+
+Gameplay remains the 0.2.1 baseline, including pupils, burrow visibility cleanup/full native timing and saved-box arena behavior. Later beta target deadlines, expressions, PvP, potion placement and template-update commands are not imported. See [Sounds and music](Sounds-and-Music#shared-music-library-022) and [Versions and release status](Versions-and-Release-Status).
 
 ## Release 0.2.0 — 2026-10-12
 
@@ -399,7 +444,7 @@ Prepared October 13, 2026, for existing friendly-fire, Better Combat/potion and
 face controls. No additional roadmap mechanic was added. One universal jar:
 `clockwork_bosses-0.3.0-beta.6.jar`, explicit beta build channel, API revision 1.
 
-SHA-256: `d917fbe4af296e5b54d839b6c04f0db9336f98549b1eff508f5f56b6f58473de`.
+Exact artifact identity is retained in local release evidence.
 
 - Full offline build/check passed: **74,241** audit assertions plus registered
   Workshop/file-worker suites.
@@ -440,3 +485,90 @@ No deployment, installation, commit or push occurred. Historical released
 Test Mod **0.4.0-dev** uses a fingerprinted beta.5 development core snapshot, not stable 0.2.0 or an automatically interchangeable beta.6 jar. Its historical six-cycle stability fixture passed native death, four phases and cleanup across empty offhand, occupied shield and full inventory cases. Each fight took 195 native ticks. This low-damage fixture is not balance validation, reward coverage or proof of a leak-free server.
 
 The later native GUI/shared-service extension compiled, but the full profile-launch → GUI → saved-results flow and browser connection to that shared service remain unfinished/unverified. Migration checks did not rerun the stability suite. [Boss Observatory and Test Mod](Boss-Observatory-and-Test-Mod) lists supported workflows, evidence and remaining coverage.
+
+## Local tested candidate: 0.3.0-beta.9
+
+The October 16 candidate is a public-beta build, not a stable release or an installed live-server update. Its packaged channel is explicitly beta, and addon API revision 1 remains experimental. That candidate is separate from the later stable 0.2.2 music-only release.
+
+Local `dev` commit `cdba80576826ab63331e6b90719f0508c3e3cd04` was rebuilt offline in a fresh output folder. The receipt verifies the jar, sources and schema are byte-identical to the accepted candidate: the locally recorded jar, source and schema identities. The fresh 46-second build/check passed 74,306 audit assertions across 31 tasks. Earlier native/render/API evidence binds to the identical payload; heavy runtime checks were not rerun. No core push, tag, installation or deployment occurred.
+
+- Build/check passed, including **74,306** audit assertions and registered Workshop checks.
+- **36 native server checks** passed on each of Fabric API **0.161.0+26.3** and **0.163.0+26.3**, with Minecraft 26.3, Loader 0.19.5 and Java 25. They include the 100-tick deadline, veto/redirect/error handling, template-update backups/commands and PvP cleanup.
+- The final minimum-API GUI run passed **129 face-editor assertions**, **52 burrow-widget checks** and **6,588 model comparisons**. Four low/high Body/Head screenshots were reviewed; the upper-face crop found in the first candidate was corrected in a fresh candidate.
+- The exact final candidate jar passed a dedicated loopback boot, native commands and graceful shutdown. **11 loopback app/API checks** passed with synthetic owner/permissions.
+- Local Workshop browser checks covered event-following expressions, independent rotations, body animation, skin controls, low/high layouts and Import/Download preservation. API Save/Publish checks are separate from clicking those buttons in an authenticated browser.
+
+Linux/software-rendered evidence does not establish Windows graphics, real player login, connected multiplayer, full modpacks, Better Combat combos, binary-addon compatibility, balance or performance. A website deployment does not install a Minecraft jar. Frozen rc.3/0.3.0 and Observatory batches against them remain separate evidence; they do not validate beta.9's new features.
+
+The separate rc.7 website receipt records 78 editor tests, 45 relay tests, 11 actual beta.9 jar API/app checks, 10 legacy 0.2.0 SDK flow groups and a hosted public browser preview smoke without warnings/errors. Its sealed artifact identities are retained with local evidence. This does not establish real-owner authenticated browser Save/Publish, a licensed Minecraft login or gameplay acceptance. See [the Workshop deployment record](Workshop#verified-beta-deployment-030-rc7).
+
+The template-update guide now reflects the beta.9 build and recorded checks. Keep static review, isolated validation and human playtesting separate; older source-only notes do not describe this committed rebuild.
+
+
+## Beta.12 client companion candidate
+
+This uncommitted private candidate keeps **0.3.0-beta.12** and produces:
+
+
+The guarded Linux build completed jar, clientJar, sourcesJar, clientSourcesJar
+and schema export. The client/common sources compile without the main output on
+their classpath. Package inspection found 106 client-distribution classes, with
+all 104 shared/client classes present in both distributions byte-identical and
+no missing internal Clockwork class dependencies. Server implementation,
+factories, relay, presets and music seed entries are excluded from the companion.
+Both metadata files retain beta.12 and reject co-installation in one client.
+
+An additional offline schema export actually registered the four supplied
+beta.12 addon jars through the addon API and produced ten action descriptors.
+It verifies advertised target-count fields and removal of retarget/icon controls;
+it does not execute addon actions or establish in-game acceptance.
+
+No regression suite, Minecraft process, native editor Save, mixed-client
+multiplayer, physical listening, Windows rendering or full-modpack acceptance
+was run for this split. Check the paired companion/full server, skins/face and
+charge/burrow animation, music/voice, editor Save/reload, selector clicks,
+reconnect/resource reload, full-mod singleplayer, and unmodded-client fallback
+before wider use. Historical beta.11/earlier addon results do not verify these
+binaries. No installation, source commit, release publication or core deployment
+is part of this candidate build.
+
+
+## Beta.12 shared short-sound candidate
+
+This replacement candidate keeps beta.12, with a distinct full/client pair and
+shared-sound schema. Both jar/source distributions and schema exports compiled
+under the existing bounded Linux build guard. Package inspection found 108
+client classes, including 106 shared/full classes with identical bytes and no
+missing internal companion dependencies. All nine moved bundled clips retain
+their original hashes; the full jar contains no preset OGG copies, and the
+companion contains no server library seeds. The actual four-addon API export
+retains ten action definitions, with the common cue and Roar source fields.
+
+No new automated regression suite, Minecraft process, native Save, actual
+audio-device decoding/listening, multiplayer negotiation or transfer cleanup
+acceptance was run for these new sound-library bytes. Browser work is reviewed
+separately. Check missing-only seeding with an existing config, local-source
+compatibility, per-boss random pools, event/action/Roar/phase playback, source
+inheritance, Save/reload/import/export, owner upload/impact/backups/deletion and
+disconnect/resource reload with the exact pair. Older results do not prove it.
+No release, installation or production website/core deployment is part of this build.
+
+
+### Subsequent shared-sound Workshop qualification
+
+The paired full and companion artifacts remain the same compiled jars for
+that checkpoint. The matching beta website is **0.3.0-rc.10**, the immutable capture recorded with its local publication evidence.
+Its reviewed checks passed: 97 editor, 35 relay, 13 packaged Java API scopes,
+7 filesystem/security scopes and 6 SDK workflows. They cover exact nine-clip
+seeding/streams, revisions/impact/backups, invalid audio, upload destination,
+permissions, quotas, deletion refusal and opaque config/media consistency.
+Rendered Save/Publish/Download preserved identical document bytes. Earlier
+beta.12 and released 0.2.0 API/SDK regressions passed in isolated fixtures.
+
+These are not joined Minecraft tests. Audio graphs were silent deterministic
+fixtures. Subsequent rendered file-chooser checks passed for shared-library
+and template-draft uploads, including ordered voice selection, exact config
+publication and byte-identical published voice media. File prompts were approved
+for that follow-up. Real hosted-owner authentication, native editor/client
+delivery, spatial audibility and human listening remain open. All reviewed fixtures report
+clean teardown; hosted asset/metadata verification is separate from an owner test.

@@ -1,5 +1,116 @@
 # Skins and face controls
 
+## Current development skin handling
+
+Build.14 retains the shared skin source, missing-only original artist atlas and
+explicit saved face settings described below. Shared PNGs stay server-owned;
+template JSON references don't embed them. Build.13's archive-aware listing
+ignores non-PNG notes/archives while keeping actual PNG validation, quotas and
+owner/revision/backups unchanged. See [shared-library listing](Sounds-and-Music#build13-and-later-archive-aware-shared-libraries).
+
+The scale-aware mouth fix changes Effect mouth placement, not this atlas or
+the face editor. It captures scale at cast start; the preview actor remains
+normal-size. Use [the Effect guide](Effects-API#scale-aware-mouth-emission-in-build14)
+for placement and keep older face-check evidence tied to its original build.
+
+## Beta.12 candidate: shared skins and new face defaults
+
+The current beta.12 bundle uses the revised artist atlas under the unchanged
+`clockworkwarden.png` filename. Updating the jar does not overwrite an existing
+shared-library image; replace that PNG explicitly on an existing server. This
+atlas replacement was built without new rendering or gameplay tests.
+
+The current development candidate adds `skin.source`: `template` selects the
+template's own `skins/` folder; `library` selects
+`config/clockwork-bosses/skins/`. Missing/null retains template-local behavior.
+Use `skin.type: "custom"` with either PNG source. The original artist-supplied
+`clockworkwarden.png` is bundled once and seeded only when missing, even when
+the config folder already exists. Existing files and explicit saved selections
+are preserved. All five newly included presets select that shared skin.
+Player and vanilla skin types keep their existing meanings. An unavailable
+library file never falls back to a same-named template PNG; vanilla rendering
+remains until the requested image is available and reloaded.
+
+```json
+{"skin":{"type":"custom","source":"library","file":"clockworkwarden.png"}}
+```
+
+PNGs must fully decode as a 128×128 Warden atlas and be at most 512 KiB.
+Use lowercase, path-free PNG filenames without reserved device names.
+Exported JSON keeps the reference; supply the server's shared image separately
+when moving the template. The library allows **64 images / 64 MiB** and shares
+the **256 MiB** managed media/backup quota with audio. Original PNG bytes are
+kept without resizing or re-encoding.
+
+Native source/filename selectors and the matching local Workshop use the shared
+definitions. In the skin editor, choose **Template** or **Library**, then the
+filename. In the local Workshop, **Skin Library** manages shared files; choose
+the upload destination explicitly for a library upload or a template draft.
+Uploading does not select a filename or publish a template. Save your selected
+source/file, then reload saved settings for loaded bosses; in Workshop, use
+**Save draft → Publish draft → /boss reload**.
+
+Global library writes happen separately from template publishing. They require
+owner authentication, current library/file revisions, complete reference impact
+and backups in `config/clockwork-bosses/skins-backups/`; in-use deletion is refused.
+Template PNG uploads stay isolated in draft bundles until Publish. Previewing an
+atlas or model, changing the camera, or choosing an animation leaves JSON
+unchanged. Authenticated previews are scoped to their editor/session and release
+their image resources when that context changes.
+
+New creation and included-template face defaults are eyes **(1,3)/(13,3)**,
+scale **1×1**; **Angry** eyebrows **(2,0)/(10,0)**, rotations **0**; pupils
+**enabled**, all positions **-1 (Auto)**, scale **1×1**. Missing face fields use
+these updated positions; explicit saved values still win. Earlier defaults in
+the sections below describe older builds.
+
+Use the matching **full server jar**, and either the matching full jar or small
+companion on the client, **never both client variants**. Shared skin delivery
+requires `boss_library_skin_v1`; the independent `shared_skin_library` capability
+and relay gate protect the new Workshop routes. The beta.12 label alone is
+insufficient to identify this candidate. Older supported sessions retain their
+template-local media; clients without the new library channel use vanilla
+rendering for that image. `/boss reload` refreshes changed shared image bytes.
+Closing an editor preview releases only that preview's texture; disconnect and
+shutdown release the bounded client caches.
+
+### Local checks and remaining acceptance
+
+The full core, companion and source jars and exact schemas compiled, with **107 shared
+classes identical** and companion dependencies complete. No new core gameplay
+regression suite, native Minecraft rendering/fight checks or listening checks
+were run for this candidate. Earlier beta.12 results do not validate these new
+bytes.
+
+The matching local Workshop reports **136 editor checks**, **61 relay checks**,
+**11 packaged API scopes**, **9 filesystem/security scopes**, **9 actual captured
+SDK scopes** and **5 fresh draft-safety scopes** passed. Actual 0.2.0 and prior
+rc.10 beta.12 API/SDK regressions passed without enabling unsupported new skin
+routes. Rendered browser checks showed the artist atlas/model and a 4.2-second
+Roar, kept preview choices out of JSON, and preserved exact config through visible
+Save/Publish with no duplicated shared PNGs. The initial API capture had identical
+final Worker sources; later SDK/rendered checks used the exact final capture.
+
+These are private loopback and packaged-class fixtures with synthetic owners,
+DOM/bitmap and silent-audio qualifications. They do not establish genuine
+Minecraft-owner authentication, native client delivery/rendering, dedicated
+gameplay, physical listening or hosted website acceptance. The rendered PNG
+file-chooser upload itself was not exercised; real API/SDK PNG uploads were.
+
+One Windows check's first draft PNG upload returned **400** while `Files.move`
+tried to rename a staging bundle into an immutable generation. No subtype or cause
+was established. Previous draft/active bytes remained intact and cleanup
+completed; a fresh rerun passed all five draft-safety scopes. No core fix or
+automatic mutation retry was added. Keep the failure and passing rerun separate,
+and resolve/retest this observation before calling the candidate fully accepted.
+
+The local Workshop capture is **0.3.0-dev.shared-skins**, not a declared or
+deployed beta release. Stable 0.2.2, rc.10 and the existing stable/dev sites retain
+their separate status. See [the exact candidate identity](Configuration-Reference#beta12-candidate-skin-references-and-included-appearance),
+[Templates and presets](Templates-and-Presets), and
+[Darkness and visual effects](Darkness-and-Visual-Effects).
+
+
 Open **Skin preview / eyes** to change how your boss looks. The in-game model preview lets you line up its face before you test it in the world.
 
 ## Skin types
@@ -10,7 +121,7 @@ Open **Skin preview / eyes** to change how your boss looks. The in-game model pr
 | `player` | Maps the named account's 64×64 Minecraft skin onto the Warden. |
 | `custom` | Uses a server-supplied 128×128 PNG in the vanilla Warden atlas layout. |
 
-Player skins are resolved by each client through Minecraft/Mojang services. The mapping uses nearest-neighbor scaling without a vanilla base-texture overlay. The moving chest rib plates retain their original Warden pixels, keeping the torso and opening ribs distinct.
+Each client looks up player skins through Minecraft/Mojang services. The skin uses nearest-neighbor scaling without a vanilla base-texture overlay. The moving chest rib plates keep their original Warden pixels, so the torso and opening ribs stay distinct.
 
 Normal Wardens keep their original textures and emissive rendering.
 
@@ -41,7 +152,7 @@ Custom files must be:
 - **512 KiB or smaller**
 - A lowercase `.png` basename without spaces, capitals, or a directory path
 
-Custom PNGs are loaded as-is, without scaling or remapping. A player-skin PNG won't automatically become a custom Warden atlas.
+Custom PNGs load exactly as supplied, with no scaling or remapping. A player-skin PNG won't turn into a Warden texture just because you put it in this folder.
 
 The server sends a custom skin to clients tracking a boss that uses it. Players don't need to copy the file onto their clients. After replacing a PNG, run `/boss reload` to refresh the server cache and tracking clients.
 
@@ -97,9 +208,9 @@ This partial template uses the default face positions and eye scale:
 
 The eyes include darker pupil pixels. To move the eyebrows, use the separate brow controls; moving the eyes won't move them.
 
-Alignment preview uses stronger, steady face glow and the selected phase hue at full saturation and brightness. The live boss uses your configured RGB color and the native pulse, so expect a different brightness in-world.
+The alignment preview uses strong, steady face glow and the selected phase hue at full saturation and brightness so you can see what you're lining up. In the world, the boss uses your configured RGB color and Minecraft's pulse, so it will look different in brightness.
 
-If the preview fails, refresh once and check the client log for its actionable warning. See [Troubleshooting](Troubleshooting) for file and version checks.
+If the preview fails, refresh once and check the warning in the client log. See [Troubleshooting](Troubleshooting) for file and version checks.
 
 ## Development source: pupil controls
 
@@ -204,3 +315,9 @@ occurred. At that checkpoint, hosted beta declared only beta.4, beta.3 and 0.2.0
 contain these face controls; beta.6 edits/publishing were correctly blocked. Recheck the hosted declaration before using it as a current support claim.
 The standalone website source passed regression and browser roundtrip checks.
 See [Compatibility and testing](Compatibility-and-Testing) for checkpoint limits.
+
+## Beta.9: event-following preview
+
+When you edit Melee, Sonic Boom, Roar, Hurt or Target change, the 3D preview follows that rule's expression and separate left/right angles. Inherit uses the corresponding base value. Random uses a still sample. The edited rule can be previewed with events disabled; enabling playback is a separate encounter choice.
+
+Load/Refresh Skin sits below the model in both editors. Body/Head framing and expression/rotation changes have isolated native/local-browser evidence, not Windows or multiplayer acceptance. The preview doesn't run event timing, and local pose/sample selectors never become saved template fields. See [In-game editor](In-Game-Editor#beta9-preview-the-expression-youre-editing) and [the beta.9 validation limits](Compatibility-and-Testing#local-tested-candidate-030-beta9).

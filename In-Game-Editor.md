@@ -1,5 +1,41 @@
 # In-game editor
 
+## Current development editor: build.14
+
+For **0.3.1-beta.2+build.14**, open an active template with
+`/boss template edit <template>`. The left index's **Moves** page creates and edits
+the shared library. A phase's **Move sequence → + Add move** uses one searchable
+chooser for Saved, Built-in and Addons actions. Pick a row, then **Use selected
+move**; browsing doesn't change the boss draft.
+
+For an Effect move, **Build move with questions** starts the wizard;
+**Edit / preview shared move** exposes full controls. Apply edits the parent
+draft, **Save shared move** writes the library, and the boss's **Save** writes
+the template and boss-specific patches. **Reload saved** applies saved settings
+to loaded encounters. See [shared versus boss versus per-use changes](Moves-and-Sequences#shared-boss-specific-and-this-use-settings).
+
+The wizard's basic questions and expandable Advanced groups, seconds/ticks,
+timeline scrub/drag/resize, independent cues and target rehearsal all describe
+the same server settings. Preview targets are local examples; collision, damage,
+native AI and actual scaled-mouth placement require a real encounter. Start with
+[the fireball walkthrough](Making-a-Tracking-Fireball) or [the advanced Effect reference](Effects-API#build14-particle-movement-and-editor-reference).
+Earlier version-specific editor sections below retain their historical scope.
+
+## Unreleased beta.12: large encounters
+
+Use the matching current beta.12 server and either the full or companion client.
+Template files now allow 4 MiB UTF-8, including generated comments. Expanded
+native forms allow 896 KiB and the validator allows 65,536 nodes, raised from
+4,096. Nesting, phase-count and scalar Save guards remain in place. One Save
+patch is at most 24,000 UTF-8 bytes/512 fields; save edits in batches if requested.
+
+A native Linux integrated Minecraft test opened a preset and active template
+with 16 phases and 16 subphases each, edited all 256 subphases, saved in two
+batches, closed and reopened from disk. Windows, remote multiplayer, combat,
+audio and hosted Workshop owner acceptance were not covered by that check.
+The jars are private test builds; released 0.2.2 and installed files retain their
+existing behavior. These changes do not deploy the separate Workshop website.
+
 You can edit your fight settings right in Minecraft. Open the server's templates or presets in the editor and adjust them there, without opening a JSON file.
 
 ```text
@@ -18,17 +54,9 @@ picker, which lists only the kinds you can edit. **Reload saved** separately nee
 
 ## Development source: compact workshop layout
 
-The editor now matches the workshop's brown panels, copper accents, brass
-headings and cream text. Minecraft's normal text size is retained. Shorter
-headers, controls and list rows leave more space for settings; wide forms pair
-compatible number/option fields. Filenames and structured values keep their
-full width. Narrow layouts stack labels, and a stacked model leaves room for
-the skin/face controls. Coordinate fields pair when there is enough room.
+The editor uses the workshop's brown panels, copper accents, brass headings and cream text, with Minecraft's normal text size. Compact headers, controls and list rows leave more room for your settings. Wider forms put compatible number/option fields side by side, while filenames and structured values keep the full width. Narrow layouts stack labels and the model to leave room for skin/face controls. Coordinate fields sit together when there's enough space.
 
-Save, Reload and Cancel stay together at the bottom. The **?** button toggles
-expanded field/page help. A short footer and field tooltips remain available
-with help collapsed. Short darkness explanations still appear by their fields.
-Phase/reward dragging and scroll bounds use the same compact row measurements.
+Save, Reload and Cancel stay at the bottom. Click **?** to expand the field/page help. With help collapsed, you still have the short footer, tooltips and Darkness explanations beside their fields. Phase/reward dragging and scrolling use the same compact row sizes.
 
 The compact layout is included in stable 0.2.0. The later beta.6 checkpoint passed automated loot and face-editor checks at three representative sizes, including a rendered detached Warden preview. These checks do not replace a real multiplayer editor session or your own GUI-scale check.
 
@@ -61,9 +89,17 @@ Scroll the left index to find more sections, and scroll the form to find more fi
 
 Numeric fields show inclusive limits. Hover over a field or focus it to read the same explanation used in generated comments. The GUI displays target switch chance as **0–100%**; the file stores **0–1**.
 
+## Choose shared music in 0.2.2
+
+Use matching 0.2.2 client/server jars. Open **Sounds → Music**, choose **Source: Library**, and select `boss1.ogg`, `boss2.ogg` or another available shared filename. Enable music, **Save**, then **Reload saved** for loaded bosses. Choose **Template** to keep using the selected template's own `sounds/` folder.
+
+If your selected file goes missing, the dropdown keeps its name so you can see what needs fixing. It won't pick a replacement song for you. The file help shows the shared folder even if the general section footer still mentions template sounds. You can select existing library files here; use the owner-only [Workshop Music Library](Sounds-and-Music#shared-music-library-022) to upload, replace or delete them.
+
+The matching 0.2.2 editor keeps `_documentation` out of editable settings; it's information passed to the editor. If you see a raw Documentation section on an older client, check its installed jar and restart after replacing it. Reloading a template can't update the client code.
+
 ## Overrides and mode switches
 
-**Base / inherit** explicitly stores `null` for an override. An empty event sound filename disables that event. Unknown structured settings are preserved.
+Choose **Base / inherit** to store `null` for an override and use the inherited setting. An empty event sound filename turns that event sound off. Unknown structured settings stay in the file.
 
 Mode-specific controls appear only when relevant:
 
@@ -121,7 +157,14 @@ The server sends descriptions of the settings, not Java code for the client to r
 
 Changing Type resets `action_settings` to the selected action's defaults. Other stored native combat overrides remain preserved; controls irrelevant to the action are hidden. Missing/null declared scalar settings use their registered defaults. Unknown settings remain preserved without becoming arbitrary editable/executable fields.
 
-Saves are validated against the server's action catalog. Missing action IDs and invalid settings fail validation. Installing a new addon requires a restart; Reload saved cannot discover new Java classes. Try [the lightning walkthrough](Lightning-Addon-Walkthrough) for a concrete example. Server-only editor interaction and runtime behavior still need in-game verification.
+The server checks saves against its own action catalog, so missing action IDs and invalid settings fail validation. Installing an addon needs a restart; Reload saved can't load new Java classes. [The lightning walkthrough](Lightning-Addon-Walkthrough) shows the process with an example. Server-only editor interaction and runtime behavior still need in-game verification.
+
+**Build.14 development:** particle surface/native controls are now in the
+delivered test pair and matching dev Workshop. The previous source-only note is
+superseded within the recorded checks' scope. Use the current guide above and
+[Effect field reference](Effects-API#build14-particle-movement-and-editor-reference),
+with matching server/client builds. The API remains experimental revision 1;
+authoring checks aren't fresh rendered gameplay or hosted-owner acceptance.
 
 ## Development source: pupil controls
 
@@ -140,4 +183,55 @@ Under **Glowing eyebrows**, choose Angry, Neutral, Curious or Sad and adjust eac
 
 Use **Preview expression/pose** to see what a pose looks like. It's a still preview, so it won't trigger encounter events, and the pose/sample selectors aren't saved to your template. Save the actual rules, use Reload saved, then test them on the boss.
 
-A hurt pose takes priority over an attack and restores it only while that attack is still active. [Skins and face controls](Skins-and-Face-Controls#development-source-eyebrow-expressions-and-combat-events) explains inheritance, priority, random pools and expiry. These controls are locally packaged/tested in beta.6, not deployed to hosted beta.
+A hurt pose takes priority over an attack and restores it only while that attack is still active. [Skins and face controls](Skins-and-Face-Controls#development-source-eyebrow-expressions-and-combat-events) explains inheritance, priority, random pools and expiry. That paragraph describes the original beta.6 checkpoint. See the beta.9 preview section below for newer behavior; hosted support depends on the separate website release.
+
+## Beta.9: preview the expression you're editing
+
+Open an encounter-expression rule such as **Melee**, then change its shape or either brow rotation. The model follows that edited rule instead of showing an unrelated pose. Inherited rotations use the saved base angles; the still random sample lets you inspect a random rule without waiting for a fight. You can preview a rule while event playback stays disabled.
+
+The Load/Refresh Skin controls now sit below the 3D model in both editors. Low/high Body and Head framing was checked, including a small native GUI where the first candidate cropped the upper face. Previewing still doesn't run encounter timers or save the local pose selector.
+
+Native/editor and local Workshop browser checks passed within [their recorded limits](Compatibility-and-Testing#local-tested-candidate-030-beta9). They don't establish Windows graphics, actual connected multiplayer or browser-button Save/Publish acceptance. Hosted beta publication is separate.
+
+## Development source: Save validation work
+
+Native Save builds its validation tree once, checks the current file revision directly from bounded raw bytes before writing, and builds the fresh library catalog only for the returned editor document. Conflict detection, unknown addon values, backup handling, and shared-music dependency checks are retained. This local source optimization is not published.
+
+
+## Beta.12: voice lines and explicit roars
+
+These core features require **0.3.0-beta.12 on server and modded clients**. They are not added to the released 0.2.2 core. The 0.2.2 addon pack contains the combat changes only.
+
+Every subphase has an optional `voice_line` object next to `type` and `action_settings`. Its file is a lowercase OGG Vorbis basename in that template's `sounds/` folder, separate from the random hit `sounds/voice-lines/` catalog. The cue is attempted once when the action starts, not once per target/strike/volley. Blank `file` disables it. `volume` is 0-4 (default 1), `pitch` 0.5-2 (default 1), and `range` 0-512 (default 0, automatic arena sound distance). Missing/null values use these declared defaults, not parent-phase values.
+
+```json
+{
+  "type": "clockwork_lightning_example:lightning",
+  "voice_line": {"file": "lightning.ogg", "volume": 1, "pitch": 1, "range": 0},
+  "action_settings": {"target_mode": "random", "target_count": 2, "strike_count": 3}
+}
+```
+
+The cue uses the existing validated audio cache, native volume controls and bounded media delivery. It shares the boss's one-voice gate: a boss already speaking skips a new cue rather than overlapping. Pending file/delivery work is cancelled when its action closes; a clip already playing may finish. No filesystem read or directory scan runs in the action's tick.
+
+Automatic **Roar between** controls and interludes are removed in beta.12. Add an explicit **Roar** subphase wherever it belongs in the sequence, then set **Action settings -> Sound filename**, volume, pitch and range. A blank roar filename keeps the native roar. Legacy `roar_between_subphases` and separate `roars` data are preserved on save/export but ignored by this beta; they are not silently converted or deleted. Existing 0.2.2 behavior is unchanged.
+
+Native editor definitions and the exported schema include these fields. The separately hosted beta Workshop needs the matching schema, controls and compatibility metadata before it can be claimed ready for beta.12; its handoff is prepared separately. No website deployment is part of this source update.
+
+This section describes an uncommitted beta.12 candidate. Earlier published-version behavior and historical checks elsewhere on this page apply to their original versions. Current compilation/package evidence and unrun native acceptance are recorded with the candidate.
+
+
+## Beta.12 candidate: shared sound selection
+
+In **Sounds**, event/phase-change and random voice controls can select Template
+or Library. Common subphase **Voice line** and explicit Roar **Action settings**
+also expose a source selector. Library filenames come from the server catalog;
+unavailable current filenames remain visible so they can be corrected. Phase
+source and filename inherit independently through Base/Parent controls.
+
+Random hit voices use a per-boss list: **Add** picks clips; the comma-separated
+input also supports removing/reordering filenames. Library empty is silent;
+Template empty retains the old voice-folder scan. An upload does not enroll a
+clip automatically. Save/reload uses the selected source without fallback.
+See [sound sources and voice pools](Sounds-and-Music#beta12-candidate-shared-event-and-voice-clips).
+This replacement full/client pair compiled; native Save/audio acceptance is pending.
