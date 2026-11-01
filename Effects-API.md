@@ -1,5 +1,7 @@
 # Effects and typed action fields — development build.14
 
+For the newer native stage, see [Surface layers and easing (beta.4)](Surface-Layers-and-Easing). The build.14 reference below remains historical.
+
 ## Start with a reusable move
 
 This page describes **0.3.1-beta.2+build.14 development**. The API remains

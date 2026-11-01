@@ -1,5 +1,7 @@
 # Clockwork Bosses development
 
+The current native stage is **0.3.1-beta.4+build.1**: [surface layers and easing](Surface-Layers-and-Easing). It adds independently animated beams/rings and shared easing controls. Website publication remains separate.
+
 The **0.3.1-beta.3+build.1** checkpoint adds
 [client graphics settings](Client-Graphics-Settings), Mod Menu access and
 `/boss config`. The published build.14 documentation below remains the website

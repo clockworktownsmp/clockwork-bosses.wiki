@@ -4,6 +4,7 @@
 - [Public release: 0.2.2](Public-Release-0.2.2)
 - [Versions and release status](Versions-and-Release-Status)
 - [Installation and quick start](Installation-and-Quick-Start)
+- [Surface layers and easing (beta.4)](Surface-Layers-and-Easing)
 - [Client graphics settings (beta.3)](Client-Graphics-Settings)
 - [Templates and presets](Templates-and-Presets)
 - [In-game editor](In-Game-Editor)
