@@ -53,8 +53,7 @@ the first dot with `:` and later dots with `/`; for example,
 The template and preset edit grants each open the picker; it lists only the file
 kind the player may edit. Saving does not require reload permission. If that
 permission is absent, **Reload saved** reports a denial instead of applying edits.
-The combined `/boss select activation <template> true` needs **both** selection
-nodes, since it changes both areas.
+Each selection command needs only its own permission node. The existing `command.select.activation` and `command.select.arena` node names are retained so existing grants keep working.
 
 Removing one boss and removing all bosses are independent operations. Granting
 `clockwork_bosses.command.remove` alone does not grant `remove.all`. A provider's
@@ -108,7 +107,7 @@ access by changing a packet's preset flag or a selector item's tags.
 
 Selection clicks use the server's stored session to choose permissions. Losing
 either required grant cancels that selection on the next interaction and removes
-its arrow. `/boss select cancel` can still clean up the player's own session after
+its arrow. `/boss cancel` can still clean up the player's own session after
 revocation, and an editor **Close** request can still discard its own session.
 Neither cleanup operation writes a template.
 
@@ -136,7 +135,7 @@ Before release, check with a Minecraft 26.3 permission-provider build:
 3. Preset-only editing cannot read/save templates; template-only editing cannot read/save presets.
 4. `remove` cannot remove all bosses, and `remove.all` works without a `remove` grant.
 5. Revocation while an editor/selector is open denies new operations and allows own-session cleanup.
-6. Combined selection needs both grants; an explicit denial also blocks an operator.
+6. Activation-only and arena-only grants work independently; an explicit denial also blocks an operator.
 7. Provider menu refresh and contextual grants match your server setup.
 
 These are pending runtime checks, not recorded test results.

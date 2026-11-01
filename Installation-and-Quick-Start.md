@@ -82,7 +82,8 @@ This saves your block position and dimension. The player-count presets come with
 For a first encounter, use the same box for entry activation and arena membership:
 
 ```text
-/boss select activation arena_boss true
+/boss activation arena_boss
+/boss arena arena_boss
 ```
 
 The selector arrow is automatically selected in your hotbar.
@@ -91,7 +92,7 @@ The selector arrow is automatically selected in your hotbar.
 - Right-click to set the second corner.
 - Keep each axis at or below 256 blocks.
 
-The final `true` copies this AREA selection to boss-bar visibility too. That arena also controls configured player support after activation. For separate regions, see [Arenas and activation](Arenas-and-Activation).
+Select the activation and arena boxes separately. The arena controls boss-bar visibility and configured player support after activation. Saving one selection leaves the other unchanged. See [Arenas and activation](Arenas-and-Activation).
 
 ## 4. Review and save
 

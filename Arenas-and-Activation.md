@@ -5,22 +5,18 @@ Activation is **what starts the fight**. The arena controls **who sees the boss 
 ## Select a box
 
 ```text
-/boss select activation my_boss
-/boss select arena my_boss
+/boss activation my_boss
+/boss arena my_boss
 ```
 
 Run the selector you need, then left-click for corner one and right-click for corner two. The arrow is automatically selected in your hotbar. It belongs to your active selector session; ordinary arrows still work normally.
 
-To use the same box for both settings:
+Activation and arena save independently. To use the same box for both, run each command and select the same corners twice. There is no combined true/false option.
+
+For activation selection, sneak + right-click switches between yellow **AREA** and red **REDSTONE** mode. Arena selection always stays in AREA mode. To stop selecting:
 
 ```text
-/boss select activation my_boss true
-```
-
-For activation selection, sneak + right-click switches between yellow **AREA** and red **REDSTONE** mode. Combined activation/arena selection stays in AREA mode. To stop selecting:
-
-```text
-/boss select cancel
+/boss cancel
 ```
 
 Each box axis is limited to **256 blocks**. Invalid or oversized boxes in hand-edited files are ignored. Holding the selector button does not repeatedly select or start mining after completion; a fresh click restores normal input.

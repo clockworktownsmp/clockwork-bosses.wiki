@@ -39,13 +39,15 @@ Use the template name for its settings, and the boss name for the encounter you 
 
 ## Region selection
 
+Development **0.3.1-beta.4+build.2** separates activation and arena selection. Older builds use the previous `/boss select` commands.
+
 | Command | What it does |
 | --- | --- |
-| `/boss select activation <template> [also_bossbar]` | Starts activation area/redstone selection. Use `true` to copy an AREA selection to boss-bar visibility too. |
-| `/boss select arena <template>` | Selects the box for boss-bar visibility and configured player effects after activation. |
-| `/boss select cancel` | Ends the selector session. |
+| `/boss activation <template>` | Selects only the activation area or redstone block; leaves the arena unchanged. |
+| `/boss arena <template>` | Selects the box for boss-bar visibility and configured player effects after activation. |
+| `/boss cancel` | Ends the selector session. |
 
-Left-click sets corner one; right-click sets corner two. In activation selection, sneak + right-click switches AREA/REDSTONE modes. A combined activation/boss-bar selection stays in AREA mode. See [Arenas and activation](Arenas-and-Activation).
+Left-click sets corner one; right-click sets corner two. In activation selection, sneak + right-click switches AREA/REDSTONE modes. Arena selection always stays in AREA mode. See [Arenas and activation](Arenas-and-Activation).
 
 ## Compatibility capture
 

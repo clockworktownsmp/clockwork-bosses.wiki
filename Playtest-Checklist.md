@@ -64,10 +64,11 @@ Create the first test template in-game:
 ```text
 /boss create preset 2_players playtest
 /boss setspawn playtest
-/boss select activation playtest true
+/boss activation playtest
+/boss arena playtest
 ```
 
-Click the two opposite arena corners with the supplied arrow. Make the vertical
+After each selection command, click its two opposite corners with the supplied arrow. Make the vertical
 bounds tall enough for jumping and the scaled boss. Then open:
 
 ```text

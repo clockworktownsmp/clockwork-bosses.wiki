@@ -4,7 +4,7 @@ Let's make a fireball that follows a player, then explodes on player or wall
 impact—or after three seconds if neither happens first. You'll save it as a
 reusable move and add it to a boss's phase.
 
-This uses the **built-in Effect** in **0.3.1-beta.2+build.14**, not the external
+This uses the **built-in Effect** in **0.3.1-beta.4+build.2**, not the external
 Returnable fireball addon. It creates a travelling effect and server-tested
 contact shape, not a ghast projectile. No extra addon is needed. Use the matching
 full server jar and matching full **or** companion client, never both client variants.
@@ -18,12 +18,13 @@ around its starting point so it doesn't immediately touch a wall or ceiling.
 ```text
 /boss create new fireball_boss
 /boss setspawn fireball_boss
-/boss select activation fireball_boss true
+/boss activation fireball_boss
+/boss arena fireball_boss
 /boss template edit fireball_boss
 ```
 
-Click two corners with the selector arrow. The final `true` also sets the
-boss-bar arena, which determines eligible participants. Use a Survival player
+Click two corners after the activation command, then select the arena corners
+after the arena command. The arena determines eligible participants. Use a Survival player
 inside that arena when testing targeting. Replace any supplied test coordinates
 if you're starting from a preset instead.
 
