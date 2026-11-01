@@ -1,5 +1,12 @@
 # Clockwork Bosses development
 
+The **0.3.1-beta.3+build.1** checkpoint adds
+[client graphics settings](Client-Graphics-Settings), Mod Menu access and
+`/boss config`. The published build.14 documentation below remains the website
+baseline until the separate hosting update. Packaged client checks and the
+dedicated-server effect checks passed; this documentation commit does not
+publish a new site.
+
 This is the **dev branch** guide for **0.3.1-beta.2+build.14**. The public release
 is still **0.2.2**, with its own [public-release page](Public-Release-0.2.2).
 These development changes stay on `dev`; this update leaves the published
