@@ -1,6 +1,6 @@
 # Surface layers and easing — beta.4
 
-This page describes the **0.3.1-beta.4+build.1** native editor stage. The API is
+This page describes the **0.3.1-beta.4+build.3** native editor stage. The API is
 still experimental revision 1. The hosted Workshop has not been updated for
 this stage; the public **0.2.2** wiki remains separate.
 
@@ -28,6 +28,31 @@ opacity control. The default ring uses a base band with circulating runes.
 The first mask set also includes helix, travelling rings, longitudinal lines,
 arcane geometry, magma, light shafts, Celtic knotting, gears, comets and chaos.
 The earlier thorns and runic-lightning masks remain available.
+
+Each layer also has an independent **Elemental style**. Ice adds icy surface
+detail; **Cracked ice** is a separate neutral mask. Combine that mask with Ice,
+Fire or any other style. The mask cuts out the style's surface, then the layer's
+color and gradients tint the result. Disable **Use preset colors** to remove the
+style's own hue and use only your selected colors. **Style detail & motion**
+contains speed, opacity, full brightness and surface turbulence. Style motion
+and the layer's pattern flow combine; set style speed to zero for keyframe-only flow.
+
+Additional masks include Cracked earth, Bubbly poison, Void, Shockwave,
+Fire ring, Ice ring, Light ring and Transparency gradient. The original ring
+patterns and two-layer defaults are preserved.
+
+The built-in move is now called **Scripted Attack**. Arrange visuals, particles,
+damage, movement, animation and sound on the timeline—**no coding required**.
+Existing saved moves still use the same internal action ID.
+
+Build.3 also fixes missing inherited opacity/size curve controls and the live
+attack dropping the preview's layers. Open a curve, choose **Enable curve**, then
+adjust its stops. Disabling one curve leaves the other sections unchanged.
+
+For repeated knockback, choose **Push frequency → Repeat** in the shape or
+particle knockback section and set its interval. This is separate from damage
+hit mode. **Once** intentionally permits only the first push per impact or burst;
+repeating damage alone does not change it. Normal Minecraft damage immunity remains.
 
 ## Animate a layer
 
@@ -92,6 +117,10 @@ Use matching full/server and client companion builds. New grammar and eased
 animation payloads are negotiated explicitly; older clients retain the existing
 fallback/update-required behavior. No layer timer survives effect cleanup, and
 texture disposal remains owned by the existing connection resource cache.
+
+Layer materials have their own negotiated capability. Clients combine the style
+and mask textures once in the existing bounded cache; there are no new server
+entities, generated server texture variants, or extra render passes per layer.
 
 This stage does not add the remaining disc/fan/sphere/dome layer mappings, shader
 integration or Workshop parity. Performance profiling follows visual acceptance;
