@@ -1,5 +1,7 @@
 # Combat and targeting
 
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
 Clockwork Bosses uses Minecraft's own health and Warden combat systems, then applies your settings to the bosses you create. Normal Wardens keep doing normal Warden things.
 
 ## Health and scale
@@ -33,7 +35,7 @@ In 0.2.0, a pending melee hit records its target and deadline. The Warden keeps 
 
 A Sonic Boom captures its complete definition when charging starts: timing, damage, cooldown, range, line of sight, knockback, and close-range melee rule. An uninterrupted charge uses that captured definition.
 
-**Stable 0.2.0 and beta.6:** phase transitions, including healing into another phase, and reload interrupt the owning action and cancel its pending beam. A replacement charge gets its full wind-up. Completed attacks retain their cooldown. The earlier pre-API implementation could let a captured beam finish after reload; that is historical behavior, not the current contract. See [recorded native evidence](Compatibility-and-Testing#development-source-removal-and-schema-review) and the later [beta.6 checkpoint](Compatibility-and-Testing#local-tested-checkpoint-030-beta6).
+**Stable 0.2.2:** phase transitions, including healing into another phase, and reload interrupt the owning action and cancel its pending beam. A replacement charge gets its full wind-up. Completed attacks retain their cooldown. The earlier pre-API implementation could let a captured beam finish after reload; that is historical behavior, not the current contract. See [recorded native evidence](Compatibility-and-Testing#development-source-removal-and-schema-review).
 
 Lost, switched, or invalid targets and the captured obstruction/range rules can cancel the beam. A roar or melee taking over also cancels it. An old beam's completion cannot advance a replacement subphase sequence. Unload/removal clears runtime attack state.
 

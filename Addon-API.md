@@ -1,8 +1,10 @@
 # Addon API
 
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
 Want to give your boss an attack we haven't included? The addon API lets you add an action and its settings through your own Fabric mod. Clockwork Bosses still handles phases, subphase order, who's in the arena, targeting, player support, and rewards.
 
-**Status: experimental revision 1, included in stable 0.2.0 and local beta.6.** The older 0.1 jar contains neither this API nor optional-client fallback. Clients installing the core must match the server build. An API included in a stable core release still has no stable binary compatibility promise. Beta.6 has native automated checks; addon-specific real multiplayer and interruption tests remain separate. See [Versions and release status](Versions-and-Release-Status).
+**Status: experimental revision 1, included in stable 0.2.2.** The older 0.1 jar contains neither this API nor optional-client fallback. Clients installing the core must match the server build. An API included in a stable core release still has no stable binary compatibility promise. Beta.6 has native automated checks; addon-specific real multiplayer and interruption tests remain separate. See [Versions and release status](Versions-and-Release-Status).
 
 Read this overview first, then follow the [lightning addon walkthrough](Lightning-Addon-Walkthrough). Use the [API reference](API-Reference) for exact methods and limits.
 
@@ -112,7 +114,10 @@ Revision 1 is experimental. Its revision constant and jar metadata identify the 
 
 Before declaring a stable API, define what stays compatible across supported releases: public Java methods, setting IDs and keys, lifecycle behavior, event timing and supported Minecraft/Fabric versions. Adding an optional method or setting can preserve compatibility; removing a method or changing the meaning of an existing setting can break addons.
 
-Current example source identifies addon **0.1.8**. Its build reads the core's configured version and pins that exact version in runtime metadata (currently **0.3.0-beta.6**). This is source inspection, not a newly verified packaged addon. Inspect the actual jar metadata and rebuild after changing core versions; a shared API revision does not promise binary compatibility.
+The historical lightning example is not a verified 0.2.2 addon delivery.
+Inspect the actual jar metadata and rebuild after changing core versions;
+a shared API revision does not promise binary compatibility. See
+[the example's version boundary](Lightning-Addon-Walkthrough#version-boundary).
 
 ## Maintenance map
 

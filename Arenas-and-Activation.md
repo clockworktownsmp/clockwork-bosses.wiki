@@ -1,5 +1,7 @@
 # Arenas and activation
 
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
 Activation is **what starts the fight**. The arena controls **who sees the boss bar and gets the player support you've enabled**. You can use the same box for both, or give them separate areas.
 
 ## Select a box

@@ -1,5 +1,7 @@
 # Sounds and music
 
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
 Give your boss some personality! Each template can have event sounds for moments in the fight, voice lines when it lands a hit, and one music track for the arena.
 
 ```text
@@ -100,7 +102,7 @@ An empty roar filename uses the normal Warden roar. A custom filename with volum
 
 ## Encounter music
 
-Place the track in the template's `sounds/` folder, then add or edit this root section:
+For template-local music, place the track in the template's `sounds/` folder, then add or edit this root section. In 0.2.2, omitted or null `music.source` keeps this original source:
 
 ```json
 {
@@ -127,6 +129,42 @@ Choose a channel in the GUI:
 
 Every category follows Master. The selected channel affects live volume changes, category-specific `/stopsound`, and menu pause exemptions.
 
+### Shared music library (0.2.2)
+
+Want several bosses to use the same song? Keep one copy in `config/clockwork-bosses/music/` and select **Library** as the source. On startup, 0.2.2 validates and copies bundled `boss1.ogg` and `boss2.ogg` only when each file is missing. It preserves existing administrator files and selects no track automatically.
+
+1. Install matching 0.2.2 jars on the server and modded clients, then restart.
+2. Open `/boss template edit <template>`, choose **Sounds → Music**, set **Source** to **Library**, and select a filename.
+3. Enable music, **Save**, then **Reload saved** for loaded bosses. Activate the encounter and enter its configured boss-bar arena with Master and the selected sound channel unmuted.
+
+This partial object selects one bundled song:
+
+```json
+{
+  "music": {
+    "enabled": true,
+    "source": "library",
+    "file": "boss1.ogg",
+    "volume": 0.75,
+    "channel": "music",
+    "loop": true,
+    "fade_out_seconds": 2.0
+  }
+}
+```
+
+`music.source` accepts only `template` or `library`. Template uses that template's `sounds/` folder; Library uses the shared `music/` folder. Missing/null source means Template. The same filename in both folders identifies two different assets. There is no fallback between sources. Blank filename disables music; a missing or invalid selected library track produces a diagnostic rather than substituting a different song.
+
+The existing saved boss-bar arena still decides who hears it. An unset box admits no listeners; music selection doesn't fill in arena bounds. Volume, channel, looping and fades remain per-template settings. Unmodded fallback clients hear no custom file audio.
+
+The library allows **64 files / 64 MiB**. Each track must be mono/stereo OGG Vorbis at **8–96 kHz**, at most **8 MiB minus 1 KiB / 10 minutes**. Opus is not accepted. Use lowercase, path-free OGG filenames and avoid reserved device names.
+
+Templates, presets, drafts and JSON exports store library references, not copies of songs. Back up or move the shared folder separately when moving a server. Replacing a shared track can affect every template referencing it. Workshop replacement backups live in `config/clockwork-bosses/music-backups/`.
+
+In supported Workshop 0.2.4, sign in from your 0.2.2 server and open **Music Library**. **Use in open template** changes the open template's source/file fields; **Save draft → Publish draft → /boss reload** applies that choice to an existing boss. Local Play only previews audio.
+
+Library uploads, replacements and deletions write globally on the server when confirmed, separately from draft saving and publishing. They require server-owner access. Review the complete reference impact and current revision before confirming; replacements require backups and in-use deletion is refused. If the library changed, Refresh and review again. Selecting an existing library song in the native editor needs ordinary template-edit permission and does not grant global music management.
+
 ### Overlapping encounters and interruptions
 
 One encounter track plays per client. The most recently entered ready encounter takes priority, with up to **16 overlapping requests**. Switching fades the previous track first. Vanilla ambient music is held during the boss track/fade, then resumes normal scheduling.
@@ -150,10 +188,10 @@ Event/voice files also have a **4,096-page OGG limit**, **128 KiB** limits on ea
 
 Media uses **16 KiB chunks** with a **64 KiB in-flight window**. First-use downloads can arrive late on slow connections. Music streams through the native decoder rather than allocating a full decoded track, and keeps a four-file compressed cache.
 
-For a ready-made starting point, copy `boss-sounds-example`. No music track is bundled. See [Templates and presets](Templates-and-Presets).
+For sample event and voice clips, copy `boss-sounds-example`. In 0.2.2, `boss1.ogg` and `boss2.ogg` are bundled separately for the shared music library; no track is selected by default. See [Templates and presets](Templates-and-Presets).
 
 ## Connected Workshop audio
 
-With a supported server login, the Workshop can list/play server sounds and upload OGG files into a draft. A local browser preview is not an upload. Save the draft, publish successfully, then run `/boss reload` for bosses already spawned.
+With a supported server login, the Workshop can list/play server sounds and upload template-local OGG files into a draft. Shared-library uploads are separate global operations, as described above. A local browser preview is not an upload. Save the draft, publish successfully, then run `/boss reload` for bosses already spawned.
 
 Draft event/voice uploads allow at most **1 MiB minus 1 KiB / 30 seconds**; music allows **8 MiB minus 1 KiB / 10 minutes**. Filenames must be path-free lowercase OGG basenames, and the server validates the decoded content. Use mono for positional clips. See [Workshop](Workshop#drafts-and-media) for backups and publication, or [Workshop troubleshooting](Workshop-Troubleshooting) if a capability is missing.

@@ -1,5 +1,7 @@
 # Loot
 
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
 You can set rewards for templates and presets on the **Loot** page in version 0.1. Choose **Entry editor** for built-in item rewards, or **Datapack table** for a server loot-table ID.
 
 Enable loot, choose the reward source, and decide whether to keep or replace vanilla table drops. Missing loot sections stay disabled.

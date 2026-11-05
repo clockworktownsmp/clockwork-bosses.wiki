@@ -1,15 +1,30 @@
 # Clockwork Bosses playtest checklist
 
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
 Use this when you're sitting down for a testing session, or after changing the mod, a template, or your modpack. Go through the sections in order and keep a copy of the template settings with your results. Each checkbox tells you what to do and what should happen.
 
 Mark each result **Pass**, **Fail**, or **Not run**. If you didn't test it, don't mark it passed! After fixing a problem, run the relevant checks again.
+
+## Stable 0.2.2 music checks
+
+These are checks to perform, not recorded passes. Use matching 0.2.2 client/server jars in a disposable setup.
+
+- [ ] Start once: missing `boss1.ogg` and `boss2.ogg` appear in shared `music/`; existing administrator files are preserved and no track is selected automatically.
+- [ ] In Sounds → Music, select Library and a bundled track. Save, Reload saved, activate and enter the configured arena; hear it through the selected channel. Check real speakers, a full song and looping.
+- [ ] Enter late, leave, re-enter, die and remove the boss. Confirm the expected start/fade/stop behavior. An unset box admits no listeners.
+- [ ] Switch between Template and Library, including an identical filename in both folders. Confirm the selected source is used, and a missing library file doesn't fall back silently.
+- [ ] In supported Workshop 0.2.4, use an actual owner login. Preview/select a track, Save draft, Publish, then reload. Verify that shared uploads are global operations, replacement impact/backups are shown and in-use deletion is refused.
+- [ ] Copy/export a template and confirm it keeps a library reference. Moving to another server also requires the selected shared audio file.
+
+Keep Windows visuals/audio, real multiplayer and full-modpack results separate from the earlier automated evidence. Pupils, 0.2.1 burrow timing/visibility and saved-box membership should retain their existing behavior.
 
 ## Prepare the session
 
 - Use a separate test world/server and copies of templates you can change freely.
   Several checks deliberately kill players, remove bosses or restart the server.
 - Install matching core builds on the server and modded clients. The current
-  locally tested development checkpoint is `0.3.0-beta.6`; the release remains `0.2.0`. Keep one core jar in each mods folder.
+  stable music release is `0.2.2`. Keep one core jar in each mods folder.
 - Use Survival for players taking part in the fight. An operator can switch to
   Creative for setup, but Creative/Spectator players are not normal attack targets.
 - Bring a second player or account for targeting, late joins and shared-state
@@ -395,7 +410,7 @@ See [permission nodes and commands](Permissions-and-LuckPerms) for the grants.
 
 ## Lightning example addon
 
-Build the separate lightning example against the exact test core and install that matching addon jar. Current source identifies addon `0.1.8` and expands its core dependency from the configured build version (currently beta.6). This source inspection is not a new addon build/runtime result; inspect the actual jar metadata before installation. A matching core client
+Only run this section with a separately reviewed addon built for the exact 0.2.2 core. The historical example is not a verified matching delivery; see [the version boundary](Lightning-Addon-Walkthrough#version-boundary). Inspect the actual addon metadata before installing it.
 can use the editor without a client copy of this addon.
 
 - [ ] **Discover and configure.** Add a subphase of **Example lightning**, set
@@ -496,53 +511,6 @@ Repeatable? How many times?
 Screenshot/video, debug dump and log:
 ```
 
-## Development preview: encounter PvP protection (0.3.0-beta.1)
-
-Use two survival players with server PvP enabled. Enable
-`boss_bar.pvp_protection.enabled` and configure a known arena.
-
-- [ ] Dormant: normal PvP. Activated/emerging: block both directions of harm,
-  including a player outside attacking someone inside and the reverse.
-- [ ] Test melee, sweeps, crits, flaming/tipped arrows, tridents/Channeling, splash/lingering
-  poison and instant harm, and attributed TNT/explosions. No player hurt/push;
-  the same attacks still affect ordinary mobs.
-- [ ] Healing/helpful buffs, boss attacks, self harm and ordinary hazards still
-  work. Existing poison is not erased; authorized `/effect give` still works.
-- [ ] Leave/re-enter; move radius arenas; retain fixed boxes. Include arrows
-  already in flight, shooters logging out, reload off/on, kill/remove and overlaps.
-- [ ] Repeat with an unmodded client, high latency/poor connections, then the
-  combat pack. Record versions and observed results; native tests are separate.
-
-
-## Development preview: Better Combat (0.3.0-beta.2)
-
-Use the pinned versions in [Compatibility and testing](Compatibility-and-Testing#development-preview-basic-better-combat-compatibility-030-beta2),
-two Survival players and a copied test encounter. Record Pass, Fail or Not run.
-
-- [ ] Empty offhand, occupied shield, dual weapons, and a two-handed weapon
-  hiding equipment: potion placement is safe and personal items stay put.
-- [ ] Select the inventory bottle in the main hand; drink, interrupt, swap
-  weapons, and try copies in both hands: one successful dose and one cooldown.
-- [ ] Full inventory fails safely. Exit/removal during drinking and actual
-  death/grave recovery leave no usable temporary bottle or duplicated gear.
-- [ ] Fast/slow weapons, dual wielding, crits, scaled reach and phase crossing:
-  one health loss per accepted hit, normal animations, no distant damage.
-- [ ] Protected melee/sweeps, Fire Aspect and projectiles in both directions:
-  no player damage/push/harmful effects; boss/environmental damage still works.
-- [ ] Test a client with Better Combat but without Clockwork. Separately run
-  without Better Combat and without the Clockwork client. Repeat at real ping.
-
-## Local beta.6: expression rules
-
-Use matching beta.6 server/client jars in an isolated world. These are pending real-player checks, separate from the native automated fixtures.
-
-- [ ] **Static shapes and rotation.** Try all four shapes and independent −45°/45° angles, then Save/reopen/Reload saved. **Pass:** fields persist and pixels stay inside the face; ordinary Wardens remain unchanged.
-- [ ] **Hit priority.** Give hurt and melee different shapes, then hit during wind-up. **Pass:** hurt temporarily overrides the attack and returns to it only if it is still active.
-- [ ] **Target, roar and sonic rules.** Use distinct poses with two players. **Pass:** hurt wins over attack/roar, which wins over target change, then resting face. Check cooldowns and expiry; the ten-tick watcher can add up to nine ticks.
-- [ ] **Random and inherited values.** Use a restricted random pool and null rotation overrides. **Pass:** draws stay in the pool; inherited angles use the base pose; resting changes follow completed swings/beams.
-- [ ] **Interruption and cleanup.** Change phase, reload, remove and stop during a reaction. **Pass:** stale reactions do not survive the owning state or alter ordinary combat.
-- [ ] **Preview versus fight.** Change local pose/sample selectors without editing a rule. **Pass:** selectors are not saved fields; the actual boss uses encounter events. Repeat with real ping and your rendering pack.
-
 ## Connected Workshop failure and recovery
 
 - [ ] **Unsaved fields.** Change fields after saving or during confirmation. **Pass:** publishing requires a successful save of the intended draft rather than silently publishing older values.
@@ -550,8 +518,4 @@ Use matching beta.6 server/client jars in an isolated world. These are pending r
 - [ ] **Upload and outage.** Upload valid/invalid OGGs and interrupt a mutation. **Pass:** live files stay intact until successful publication; reconnect does not replay the operation.
 - [ ] **Unsupported server.** Use a deliberately unsupported test version. **Pass:** writes/autosave are blocked while permitted recovery downloads/previews remain available; local Import/Download still works.
 
-See [Workshop troubleshooting](Workshop-Troubleshooting). Real authenticated cloud Save/Publish for beta.6 waits for an approved compatible website release.
-
-## Observatory coverage
-
-Keep [Observatory development tests](Boss-Observatory-and-Test-Mod) separate from this manual checklist. Carpet results do not mark real login, rendering, resource packs, latency or Better Combat combos as passed. The complete native GUI/shared-service workflow remains unfinished.
+See [Workshop troubleshooting](Workshop-Troubleshooting). Test real authenticated cloud Save/Publish with the supported stable core and production site.

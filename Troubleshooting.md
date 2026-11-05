@@ -1,5 +1,7 @@
 # Troubleshooting
 
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
 Start with the basics: do your installed server and client builds match? Are you editing the active template you actually spawned? Is there an error in the server or client log? A preset, an unsaved draft, and a running fight can all have different settings.
 
 ## Known issues
@@ -15,7 +17,7 @@ Start with the basics: do your installed server and client builds match? Are you
 
 ## A player without the client mod disconnects near a boss
 
-The older 0.1 jar sends extra Warden metadata that a client without Clockwork Bosses cannot decode safely. Stable 0.2.0 and beta.6 include recipient-specific filtering/native fallback. Confirm the installed server jar, and use matching builds on clients that install the core; `/boss reload` cannot update code. Real mixed-client login/latency checks remain separate from native fixtures. See [optional-client compatibility](Compatibility-and-Testing#development-source-optional-client-support).
+The older 0.1 jar sends extra Warden metadata that a client without Clockwork Bosses cannot decode safely. Stable 0.2.2 include recipient-specific filtering/native fallback. Confirm the installed server jar, and use matching builds on clients that install the core; `/boss reload` cannot update code. Real mixed-client login/latency checks remain separate from native fixtures. See [optional-client compatibility](Compatibility-and-Testing#development-source-optional-client-support).
 
 With the new server source, players without the mod intentionally see a vanilla Warden and hear no custom file audio. They cannot open the editor. If a player has Clockwork Bosses installed, its build must still match the server; the fallback is not a repair for mismatched old client jars. Other mandatory mods and addons can still have their own client requirements.
 
@@ -105,6 +107,16 @@ Player skins depend on each client's Minecraft/Mojang lookup. Preview failures w
 
 Use mono for directional event/voice playback. Stereo files are accepted, but they won't have normal 3D positioning. See [Sounds and music](Sounds-and-Music) for the full limits.
 
+## Shared music is silent in 0.2.2
+
+- Match the installed 0.2.2 server/client jars and restart after replacing them. Unmodded fallback clients don't play custom file audio.
+- Check **Sounds → Music → Source**. Library uses `config/clockwork-bosses/music/`; Template uses that template's `sounds/`. Identical names in the two folders aren't interchangeable, and there is no fallback.
+- Choose a filename and enable music. Startup supplies missing `boss1.ogg` and `boss2.ogg` without overwriting administrator files, but selects neither automatically. If seeding failed, read the server's shared-music warning.
+- Save the active template, reload saved settings, activate the encounter and enter its saved boss-bar arena. An unset box admits no listeners. The music update doesn't create or resize that arena.
+- Keep Master and the selected music channel unmuted. Check file-validation diagnostics and the [Vorbis limits](Sounds-and-Music#shared-music-library-022).
+
+If an older client shows raw `_documentation` controls, check its installed jar too. Matching 0.2.2 hides those transport fields; a configuration reload cannot change an older client.
+
 ## Darkness seems too weak, too far away, or slow to stop
 
 Darkness centers on the actual boss position, including its underground offset. A small dormant radius may not reach players above it. There is no aura during emergence.
@@ -121,7 +133,7 @@ Basic entries grant default items; advanced enchantment/component editing is not
 
 ## Experimental addon actions are missing or stopped
 
-These checks apply to the experimental API in stable 0.2.0 and beta.6; the old 0.1 jar has no API.
+These checks apply to the experimental API in stable 0.2.2; the old 0.1 jar has no API.
 
 - Check the addon's exact core dependency in its jar metadata. Current example source pins the version used for compilation; rebuild it when changing the core. An API revision number alone does not promise binary compatibility.
 - Install the action addon on the server and restart. Reloading templates cannot load a newly installed jar.

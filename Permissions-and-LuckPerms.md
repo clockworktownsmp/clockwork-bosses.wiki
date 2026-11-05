@@ -1,8 +1,10 @@
 # Permissions and LuckPerms
 
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
 ## Status
 
-Permission nodes are included in **stable 0.2.0** and the local **beta.6** checkpoint. They use Fabric Permission API v1. Earlier 0.1 jars retain operator-only checks.
+Permission nodes are included in **stable 0.2.2**. They use Fabric Permission API v1. Earlier 0.1 jars retain operator-only checks.
 
 The core's automated checks don't replace testing with your particular LuckPerms build. Check which permission API version your provider uses; a different version isn't automatically supported. See [Versions and release status](Versions-and-Release-Status).
 

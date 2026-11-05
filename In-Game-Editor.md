@@ -1,5 +1,7 @@
 # In-game editor
 
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
 You can edit your fight settings right in Minecraft. Open the server's templates or presets in the editor and adjust them there, without opening a JSON file.
 
 ```text
@@ -10,7 +12,7 @@ You can edit your fight settings right in Minecraft. Open the server's templates
 
 The first command opens a picker with **Templates** and **Presets** tabs. The other commands open a specific file directly.
 
-Stable 0.2.0 and beta.6 support [delegated editing permissions](Permissions-and-LuckPerms).
+Stable 0.2.2 support [delegated editing permissions](Permissions-and-LuckPerms).
 `clockwork_bosses.command.template.edit` allows active templates;
 `clockwork_bosses.command.preset.edit` allows reusable presets. Either opens the
 picker, which lists only the kinds you can edit. **Reload saved** separately needs
@@ -30,7 +32,7 @@ expanded field/page help. A short footer and field tooltips remain available
 with help collapsed. Short darkness explanations still appear by their fields.
 Phase/reward dragging and scroll bounds use the same compact row measurements.
 
-The compact layout is included in stable 0.2.0. The later beta.6 checkpoint passed automated loot and face-editor checks at three representative sizes, including a rendered detached Warden preview. These checks do not replace a real multiplayer editor session or your own GUI-scale check.
+The compact layout is inherited from stable 0.2.0. Check your own GUI scale and multiplayer editor session; a later beta fixture is not a 0.2.2 acceptance result.
 
 ## Save and reload
 
@@ -61,6 +63,14 @@ Scroll the left index to find more sections, and scroll the form to find more fi
 
 Numeric fields show inclusive limits. Hover over a field or focus it to read the same explanation used in generated comments. The GUI displays target switch chance as **0–100%**; the file stores **0–1**.
 
+## Choose shared music in 0.2.2
+
+Use matching 0.2.2 client/server jars. Open **Sounds → Music**, choose **Source: Library**, and select `boss1.ogg`, `boss2.ogg` or another available shared filename. Enable music, **Save**, then **Reload saved** for loaded bosses. Choose **Template** to keep using the selected template's own `sounds/` folder.
+
+The dropdown retains a missing current filename so you can see and repair it; it doesn't silently choose another track. The focused file help identifies the shared folder even if the generic section footer still mentions template sounds. This editor selects existing library files; global uploads/replacements/deletion belong to the owner-only [Workshop Music Library](Sounds-and-Music#shared-music-library-022).
+
+The matching 0.2.2 editor hides transport-only `_documentation` from editable settings. If an older client shows a raw Documentation section, confirm the installed client jar and restart after replacing it. Reloading a template cannot update client code.
+
 ## Overrides and mode switches
 
 **Base / inherit** explicitly stores `null` for an override. An empty event sound filename disables that event. Unknown structured settings are preserved.
@@ -80,7 +90,7 @@ You can try a new order in your local draft before you Save. After reordering he
 
 ## Safe saves
 
-- Operational requests require authorization and a server-issued session token. Stable 0.2.0 and beta.6 check the relevant edit/reload node, with game-master fallback. Closing your own session remains possible after revocation.
+- Operational requests require authorization and a server-issued session token. Stable 0.2.2 check the relevant edit/reload node, with game-master fallback. Closing your own session remains possible after revocation.
 - Sessions expire after 30 minutes and clear on disconnect.
 - Revision checks reject stale edits if another admin or a hosting panel changed the file.
 - One rolling `template.json.gui-backup` retains the previous file.
@@ -100,7 +110,7 @@ For a registered action, **Action default** writes null and uses that setting's
 declared default. It does not copy a parent's `action_settings`. Base/parent
 inheritance for ordinary phase/combat overrides retains its existing meaning.
 
-Shared definitions are included in stable 0.2.0 and beta.6. The old optional-client test jar is historical and must not be used to infer current support. See
+Shared definitions are included in stable 0.2.2. The old optional-client test jar is historical and must not be used to infer current support. See
 [Templates and presets](Templates-and-Presets#development-source-format-and-schema).
 
 ## Development source: shared control visibility
@@ -111,11 +121,11 @@ children expose duration. Registered actions use their own Action settings.
 Melee-only actions hide Sonic overrides, and Sonic-only actions hide melee.
 Recovery/roar/burrow hide unused combat overrides. Hidden values remain stored
 so switching back does not lose them. The core roar's filename control and saves
-apply the same lowercase OGG rules as other sounds. These definitions are included in stable 0.2.0 and beta.6; real addon-specific editor interactions still need their own playtest.
+apply the same lowercase OGG rules as other sounds. These definitions are included in stable 0.2.2; real addon-specific editor interactions still need their own playtest.
 
 ## Experimental addon controls
 
-With stable 0.2.0 or a matching beta core, installed action addons appear in the subphase Type dropdown alongside core actions. Their declared fields appear under **Action settings**. The server supplies labels, help, defaults, choices and ranges; clients generate ordinary number fields, boolean choices and text/dropdown controls from those descriptions.
+With stable 0.2.2, compatible installed action addons appear in the subphase Type dropdown alongside core actions. Their declared fields appear under **Action settings**. The server supplies labels, help, defaults, choices and ranges; clients generate ordinary number fields, boolean choices and text/dropdown controls from those descriptions.
 
 The server sends descriptions of the settings, not Java code for the client to run. That means an addon using native visuals can provide these controls from the server without players installing the addon. New assets, renderers, entities, or custom networking may still need a client installation.
 
@@ -132,12 +142,4 @@ automatic placement; -1 follows the inner/bottom edge of the owning eye. Scale
 The website exposes the same settings and previews; imported omissions remain
 unchanged. See [Skins and face controls](Skins-and-Face-Controls#development-source-pupil-controls).
 
-Pupil controls are included in stable 0.2.0 and beta.6. The separate Workshop uses the connected server schema to expose supported fields. The beta.6 checkpoint includes native face/editor checks; real multiplayer visual checks remain pending.
-
-## Local beta.6: eyebrow expressions
-
-Under **Glowing eyebrows**, choose Angry, Neutral, Curious or Sad and adjust each rotation from −45° to 45°. Enable **Encounter expressions** to assign poses for melee, sonic boom, roar, getting hit and changing target.
-
-Use **Preview expression/pose** to see what a pose looks like. It's a still preview, so it won't trigger encounter events, and the pose/sample selectors aren't saved to your template. Save the actual rules, use Reload saved, then test them on the boss.
-
-A hurt pose takes priority over an attack and restores it only while that attack is still active. [Skins and face controls](Skins-and-Face-Controls#development-source-eyebrow-expressions-and-combat-events) explains inheritance, priority, random pools and expiry. These controls are locally packaged/tested in beta.6, not deployed to hosted beta.
+Pupil controls are included in stable 0.2.2. The separate Workshop uses the connected server schema to expose supported fields. Real multiplayer visual checks remain separate from the recorded stable evidence.

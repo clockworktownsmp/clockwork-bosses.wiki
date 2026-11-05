@@ -1,6 +1,8 @@
 # Configuration reference
 
-Looking for a setting, its limits, or what it inherits? This page covers stable 0.2.0, with later beta fields labelled separately. Your generated `template.json` comments and the editor's field descriptions explain the fields available in the build you're actually running.
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
+Looking for a setting, its limits, or what it inherits? This page covers stable 0.2.2, with development-only fields excluded from this mirror. Your generated `template.json` comments and the editor's field descriptions explain the fields available in the build you're actually running.
 
 ## File format
 
@@ -15,6 +17,14 @@ The file supports JSON with `//` comments through Gson. Strict JSON also works. 
 The JSON examples in this wiki are valid **partial objects**. Copy their fields into the named sections of your existing template. Don't replace the whole template with one of these examples.
 
 Use **Save** for editor changes, then **Reload saved** to apply saved templates to loaded bosses. For external file edits, use `/boss reload`. Neither action loads a new jar.
+
+## Stable 0.2.2 music source
+
+The music backport adds root `music.source`: `template` reads `sounds/<file>` within the active template; `library` reads `config/clockwork-bosses/music/<file>`. Omitted/null source keeps `template`. There is no cross-source fallback, and blank `music.file` disables playback.
+
+Music defaults remain volume **0.75**, looping **true**, fade-out **2 seconds**, and channel **music**. New files have a blank filename, so neither bundled song starts automatically. A library reference isn't audio embedded in a JSON export. See [the music example and limits](Sounds-and-Music#shared-music-library-022).
+
+Other gameplay and omission rules retain the 0.2.1 baseline. Later beta fields are not part of this music-only update. In particular, 0.2.2 retains the older web policy that rejects a giant exponent in an unknown addon value before saving a draft; native Save preserves those values. The newer 0.3 unknown-number policy is documented separately.
 
 ## Development source: shared definitions
 
@@ -56,7 +66,7 @@ checks cutoff order, inherited attack budgets, reward quantity relationships,
 geometry, addon availability, registry IDs and media contents. These remaining
 checks are listed in `x-clockwork.runtime_checks`. A first experimental browser
 editor now uses these definitions; it does not replace server validation. This
-schema and automatic sound distance are included in stable 0.2.0 and beta.6. Installation and connected schema availability are separate. See
+schema and automatic sound distance are included in stable 0.2.2. Installation and connected schema availability are separate. See
 [Templates and presets](Templates-and-Presets#experimental-browser-editor).
 
 ## Settings map
@@ -160,54 +170,10 @@ Use regular files inside the template's own folder. Linked template/media parent
 
 ## Experimental action configuration
 
-Stable 0.2.0 and beta.6 resolve a subphase's `type` through the registered action catalog. An addon introduces the mechanic; the template selects its ID and supplies its declared `action_settings` values. See [API reference](API-Reference) and [Lightning addon walkthrough](Lightning-Addon-Walkthrough).
+Stable 0.2.2 resolve a subphase's `type` through the registered action catalog. An addon introduces the mechanic; the template selects its ID and supplies its declared `action_settings` values. See [API reference](API-Reference) and [Lightning addon walkthrough](Lightning-Addon-Walkthrough).
 
 Settings support numbers, booleans and bounded text/options. For registered actions, `action_settings` is optional: leave it out or use `{}` for the declared defaults. If present, it must be an object, not `null`, an array or a scalar. Within that object, missing or `null` declared scalar fields use their defaults. Native combat inheritance stays separate; a custom action does not inherit another action's settings.
 
 Unknown setting keys survive saves but are not exposed as arbitrary controls or execution settings. Missing action IDs fail validation. Client catalog metadata is virtual and is not written into templates. Switching Type replaces `action_settings` with the new mechanic's defaults.
 
 Existing legacy `attack` and `recovery` types keep their original root-level `attacks_before_next` and `duration_ticks` fields. For namespaced core IDs, those values belong inside `action_settings`. Generated comments and the editor show each registered field's description, default and limits.
-
-## Development preview: encounter PvP protection (0.3.0-beta.1)
-
-Partial example:
-
-```json
-{
-  "boss_bar": {
-    "pvp_protection": { "enabled": true }
-  }
-}
-```
-
-This boolean is encounter-wide, not a phase/subphase override. Missing/null
-sections or missing/null `enabled` mean disabled; new files explicitly use true.
-The schema exports creation true separately from omitted false. String values
-such as `"true"` are rejected by editors; use a JSON boolean. `/boss reload`
-applies edits to loaded bosses. It uses `boss_bar.visibility_area`, not the
-activation trigger. See [Player support](Player-Support#development-preview-encounter-pvp-protection-030-beta1).
-
-## Development source: eyebrow expressions and combat events
-
-The later source adds fields under `skin.glowing_eyebrows`. They are packaged
-in local checkpoint **0.3.0-beta.6**, not deployed. See [Skins and face controls](Skins-and-Face-Controls) for the
-editor workflow, example and current validation limits.
-
-- `expression`: angry (default), neutral, curious or sad.
-- `left_rotation`, `right_rotation`: whole degrees -45–45, default 0; positive clockwise.
-- `events.enabled`: false by default; missing/false preserves the static face.
-- `events.melee`, `sonic_boom`, `roar`, `hurt`, `target_change`: each holds
-  `expression` (inherit, a named shape, or random) and nullable left/right rotation overrides.
-  Inherit always means the base shape; null angles use the base angles, not a previous event.
-- `events.hit_duration_ticks` / `target_duration_ticks`: 1–12000, default 20.
-- `events.hit_cooldown_ticks` / `target_cooldown_ticks`: 0–12000, default 20.
-- `events.random_between_attacks`: false by default; when enabled, resting
-  expressions roll once after a completed melee swing/sonic beam.
-- `events.random_pool`: angry/neutral/curious/sad booleans, default true; all false uses base.
-
-Hit overrides attack/roar, then new target, then rest. Expiry reuses the ten-tick
-watcher and may add up to nine game ticks. These fields affect glow appearance
-only. All seven bundled presets include disabled event defaults; existing omitted
-settings keep the legacy look. Native fixture/editor/atlas checks passed in
-beta.6; real multiplayer and deployment remain pending. Hosted beta does not
-yet declare this jar compatible. See [Compatibility and testing](Compatibility-and-Testing).

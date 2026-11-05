@@ -1,5 +1,7 @@
 # Templates and presets
 
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
 A **template** holds the settings for one of your named encounters. A **preset** is a starting point you can copy to make new templates. You can spawn multiple bosses from the same template without setting everything up again, and each runs its own fight.
 
 ## Folder layout
@@ -24,7 +26,7 @@ config/clockwork-bosses/
 
 Only named folders containing `template.json` under `boss-templates/` are active templates. Presets live separately, so you won't see them in `/boss template list` or active-template autocomplete. Use their own editor tab and preset-name autocomplete instead.
 
-Names use lowercase ASCII letters, digits, dots, underscores, or hyphens. No spaces or capitals.
+Names use 1–64 lowercase ASCII letters, digits, dots, underscores, or hyphens. Start with a letter, digit, underscore, or hyphen; do not end with a dot. Windows device names such as `con` or `aux.track` are reserved. No spaces or capitals.
 
 Each template has its own media. Two templates can both have a `roar.ogg` and use completely different sounds; their cached files stay separate too. Bosses spawned from the same template share those files, but each boss tracks its own voice playback timing.
 
@@ -55,7 +57,13 @@ These presets use scale 2.0 and include Regeneration I arena support plus their 
 
 **Replace the supplied test-arena coordinates.** Set the spawn, activation region, and arena for your world before using the encounter. The player-count presets have empty event filenames and empty media folders.
 
-The `boss-sounds-example` preset includes five sample event clips and four attack voice clips. Copy it as a template, or copy the clips you want into another template's own `sounds/` folders. No encounter music track is bundled.
+The `boss-sounds-example` preset includes five sample event clips and four attack voice clips. Copy it as a template, or copy the clips you want into another template's own `sounds/` folders. In 0.2.2, two encounter tracks are bundled separately for the shared library, rather than copied into this preset. Choose Library and a filename to use one; no track is selected automatically.
+
+## Shared music references in 0.2.2
+
+Template-local event, voice and music files still belong to the template folder. Setting `music.source` to `library` instead points encounter music at `config/clockwork-bosses/music/`. Several templates can reuse one song without copying it.
+
+Copying a template or preset, saving a draft, or exporting JSON preserves that reference; it does not package the shared audio. When moving the encounter to another server, also provide the selected library file. Back up `music/` and `music-backups/` separately. Replacing one shared file can affect all its references. Missing/null source retains the original template-local behavior. See [Sounds and music](Sounds-and-Music#shared-music-library-022).
 
 ## What startup preserves
 
@@ -82,7 +90,7 @@ The later template tooling foundation adds `format_version: 1` to new/saved
 files and bundled presets. A missing version means an older revision-1 template;
 reading it leaves the file alone. Unsupported explicit versions and duplicate
 JSON member names are rejected. Existing installed presets are preserved.
-This format/schema foundation is included in stable 0.2.0 and beta.6. The older `0.1-client-optional.1` jar predates it.
+This format/schema foundation is included in stable 0.2.2. The older `0.1-client-optional.1` jar predates it.
 
 An operator running a newly built jar can export the shared setting definitions:
 
@@ -136,7 +144,7 @@ Standalone edits stay in the tab until downloaded. Downloads remove handwritten 
 
 The current Workshop supports appearance previews, skin fetching, authenticated sound lists/playback and draft OGG uploads where the connected server provides the capability. Draft uploads do not alter active encounter files until publication. Built-in preset sources remain read-only; create a draft/copy for changes.
 
-See [Workshop](Workshop) for login, media limits and publication, [Workshop troubleshooting](Workshop-Troubleshooting) for conflicts/recovery, and [Versions and release status](Versions-and-Release-Status) for channel support. The locally tested beta.6 face controls are separate from the last verified hosted beta.
+See [Workshop](Workshop) for login, media limits and publication, [Workshop troubleshooting](Workshop-Troubleshooting) for conflicts/recovery, and [Versions and release status](Versions-and-Release-Status) for channel support.
 
 ## Spawn settings
 

@@ -1,39 +1,33 @@
-**Clockwork Bosses**
+**Clockwork Bosses 0.2.2**
 
 - [Home](Home)
-- [Versions and release status](Versions-and-Release-Status)
+- [Public release 0.2.2](Public-Release-0.2.2)
+- [Versions and release boundaries](Versions-and-Release-Status)
 - [Installation and quick start](Installation-and-Quick-Start)
 - [Templates and presets](Templates-and-Presets)
 - [In-game editor](In-Game-Editor)
-- [Hosted workshop](Workshop)
-- [Workshop troubleshooting](Workshop-Troubleshooting)
 - [Commands](Commands)
-
-**Build the fight**
-
+- [Configuration reference](Configuration-Reference)
+- [Arenas and activation](Arenas-and-Activation)
 - [Phases and subphases](Phases-and-Subphases)
 - [Combat and targeting](Combat-and-Targeting)
-- [Arenas and activation](Arenas-and-Activation)
 - [Player support](Player-Support)
 - [Skins and face controls](Skins-and-Face-Controls)
 - [Sounds and music](Sounds-and-Music)
 - [Darkness and visual effects](Darkness-and-Visual-Effects)
 - [Loot](Loot)
-
-**Reference and help**
-
 - [Permissions and LuckPerms](Permissions-and-LuckPerms)
-- [Configuration reference](Configuration-Reference)
-- [Troubleshooting](Troubleshooting)
+- [Workshop](Workshop)
+- [Workshop troubleshooting](Workshop-Troubleshooting)
 - [Compatibility and testing](Compatibility-and-Testing)
-- [In-game playtest checklist](Playtest-Checklist)
+- [Playtest checklist](Playtest-Checklist)
+- [Troubleshooting](Troubleshooting)
 
-**Experimental addon development**
+**Experimental public API**
 
 - [Addon API](Addon-API)
-- [Lightning addon walkthrough](Lightning-Addon-Walkthrough)
 - [API reference](API-Reference)
+- [Lightning example version boundary](Lightning-Addon-Walkthrough)
+- [Separate testing-tool boundary](Boss-Observatory-and-Test-Mod)
 
-**Development testing tools**
-
-- [Boss Observatory and Test Mod](Boss-Observatory-and-Test-Mod)
+[GitHub wiki](https://github.com/clockworktownsmp/clockwork-bosses/wiki)

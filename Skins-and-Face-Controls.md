@@ -1,5 +1,7 @@
 # Skins and face controls
 
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
 Open **Skin preview / eyes** to change how your boss looks. The in-game model preview lets you line up its face before you test it in the world.
 
 ## Skin types
@@ -64,13 +66,13 @@ The page has separate Skin and Glowing eyes sections, plus face controls:
 - Move selected eyes by one atlas pixel with the direction pad, or edit coordinates.
 - Use **Narrower / Wider** to adjust spacing.
 - Adjust eye and eyebrow positions separately.
-- Use independent eye **Scale X / Y** controls from **0.5–4**, rounded to **1–8 atlas pixels**. Scale 1 gives a 2×2 eye. The static eyebrow source mask is 4×4; beta.6 rotation can extend pixels beyond it before clipping to the face.
+- Use independent eye **Scale X / Y** controls from **0.5–4**, rounded to **1–8 atlas pixels**. Scale 1 gives a 2×2 eye. The stable eyebrow source mask is 4×4.
 
 Coordinates are atlas pixels measured from the 16×16 front face's top-left.
 
 - `skin.glowing_eyes` stores integer `left_x`, `left_y`, `right_x`, and `right_y`. The editor accepts **0–15**. Rendering clamps X to **0 through 16 minus eye width**, and Y to **0 through 16 minus eye height**, so scaled eyes stay inside the face.
 - Eye `scale_x` and `scale_y` accept **0.5–4**, default **1**. Default eye positions are **(3,7)** and **(11,7)**. A default 2×2 eye therefore renders at coordinates no greater than 14, even though the editor accepts 15.
-- `skin.glowing_eyebrows` stores integer `left_x`, `left_y`, `right_x`, and `right_y` from **0–12** for the 4×4 source masks. Beta.6 rotates around each mask's center and clips resulting pixels to the face. Default positions are **(2,2)** and **(10,2)**.
+- `skin.glowing_eyebrows` stores integer `left_x`, `left_y`, `right_x`, and `right_y` from **0–12** for the 4×4 source masks. Default positions are **(2,2)** and **(10,2)**.
 
 This partial template uses the default face positions and eye scale:
 
@@ -125,82 +127,5 @@ preview rules. An older connected server schema hides unsupported controls
 without dropping imported pupil data. New/default presets include the section;
 existing templates can omit it and keep their appearance.
 
-Pupil controls are included in stable 0.2.0 and beta.6. The connected Workshop needs a server schema that exposes them. Beta.6 includes native face/atlas/editor checks; real multiplayer visual checks remain pending. Earlier `0.2.beta.1` jars lack these controls. Normal Wardens retain
+Pupil controls are included in stable 0.2.2. The connected Workshop needs a server schema that exposes them. Real multiplayer visual checks remain separate from the recorded stable evidence. Earlier `0.2.beta.1` jars lack these controls. Normal Wardens retain
 their original rendering; clients without the core retain the native fallback.
-
-## Development source: eyebrow expressions and combat events
-
-The current development source adds **Angry**, **Neutral**, **Curious** and
-**Sad** eyebrow shapes, with independent left/right rotation in whole degrees
-from **-45 to 45**. Positive rotates clockwise around each brow's center. The
-source mask is still 4×4, but rotated pixels can extend one pixel beyond it;
-everything clips to the 16×16 face. Shape selection preserves saved positions.
-Reset restores selected positions and zero rotation while keeping the expression.
-Small angle changes can look identical on the pixel grid.
-
-Under **Glowing eyebrows → Encounter expressions**, enable event rules to choose
-a shape and angle overrides for melee, sonic boom, roar, getting hit and a new
-target. Rules affect only the glow face. Native attacks, damage, movement and
-animations continue to run through their existing paths.
-
-| Setting | Meaning |
-| --- | --- |
-| Base `expression` | angry, neutral, curious or sad; default angry. |
-| Base `left_rotation`, `right_rotation` | Independent integer angles -45–45; default 0. |
-| `events.enabled` | Enables the event rules; default false. Missing/disabled keeps the static face. |
-| Rule `expression` | inherit = base shape; angry/neutral/curious/sad = fixed shape; random = one draw from random_pool. |
-| Rule rotations | Null/missing keeps the corresponding base rotation; an integer -45–45 overrides it. |
-| `hit_duration_ticks`, `target_duration_ticks` | Temporary reaction length, whole ticks 1–12000; default 20. |
-| `hit_cooldown_ticks`, `target_cooldown_ticks` | Minimum time between reactions, 0–12000; default 20. Extra events during cooldown do not extend a reaction. |
-| `random_between_attacks` | Choose a new resting shape after each completed melee swing/sonic beam; default false. Cancelled attempts do not roll. |
-| `random_pool` | Four booleans: angry, neutral, curious, sad. Default all true. An empty pool uses the base shape; explicit rule angles still apply. |
-
-**Priority:** getting hit → attack/roar → new target → resting face. A hit briefly
-overrides the current attack expression, then returns to it if the attack/recovery
-is still running. The hit rule observes accepted nonfatal player-owned damage,
-including player-owned projectiles. It does not react to vetoed attempts,
-environmental damage or fatal hits.
-
-Twenty game ticks equal one second at normal tick speed. Reactions and recovery
-expiry share the existing ten-tick boss watcher, so a pose can last up to nine
-extra ticks. There is no independent random timer. Reload, health-phase changes
-and encounter end discard transient poses. Attack interruption clears that attack
-pose; an old stop callback cannot clear a newer attack's face.
-
-For example, this partial section keeps angry attacks and briefly shows sad
-eyebrows when a player hits the boss:
-
-```json
-{
-  "skin": {
-    "glowing_eyebrows": {
-      "expression": "angry",
-      "left_rotation": 0,
-      "right_rotation": 0,
-      "events": {
-        "enabled": true,
-        "hit_duration_ticks": 20,
-        "hit_cooldown_ticks": 20,
-        "melee": { "expression": "angry" },
-        "sonic_boom": { "expression": "curious" },
-        "hurt": { "expression": "sad" }
-      }
-    }
-  }
-}
-```
-
-Both editors offer a local **Preview expression/pose** selector and a still random
-sample; these selectors are not template settings and are never saved. The preview
-does not simulate event timing. Older connected schemas hide unsupported controls
-while preserving imported data. Normal Wardens and unmodded clients keep vanilla
-rendering; older Clockwork clients retain their old eyebrow shape.
-
-**Status, October 13, 2026:** packaged in the local **0.3.0-beta.6** checkpoint.
-Native server hooks/priority/cleanup, client atlases and editor controls at three
-sizes passed automated checks; the detached Warden preview rendered. Real
-multiplayer, latency and rendering under load remain unverified. No deployment
-occurred. At that checkpoint, hosted beta declared only beta.4, beta.3 and 0.2.0 and did not
-contain these face controls; beta.6 edits/publishing were correctly blocked. Recheck the hosted declaration before using it as a current support claim.
-The standalone website source passed regression and browser roundtrip checks.
-See [Compatibility and testing](Compatibility-and-Testing) for checkpoint limits.

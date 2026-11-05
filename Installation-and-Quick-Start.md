@@ -1,13 +1,17 @@
 # Installation and quick start
 
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
 Let's make a boss! We'll start with a reusable preset and turn it into a two-player encounter called `gatekeeper`. **The presets are still placeholders**, so expect to do some tuning. Use a test world or a safe arena while you work on it.
 
-## Optional client support in 0.2.0
+<a id="optional-client-support-in-020"></a>
 
-Install `clockwork_bosses-0.2.0.jar` on the server. Players without this mod use
+## Optional client support in 0.2.2
+
+Install `clockwork_bosses-0.2.2.jar` on the server. Players without this mod use
 the native Warden fallback; the older 0.1 release did not support that fallback.
 
-Players installing the client mod need the matching 0.2.0 jar for the editor,
+Players installing the client mod need the matching 0.2.2 jar for the editor,
 skins, glow, custom sounds, music and enhanced animation timing. Players without
 it retain server combat, phases, native bars/particles, scale, rewards and player
 support with vanilla appearance. Other mods/addons can still require clients.
@@ -17,15 +21,15 @@ and the rendered multiplayer/latency checks that remain manual.
 
 ## Requirements
 
-| Component | Version targeted by 0.2.0 |
+| Component | Version targeted by 0.2.2 |
 | --- | --- |
 | Minecraft | 26.3 |
 | Fabric Loader | 0.19.5 |
 | Fabric API | 0.161.0+26.3 |
-| Clockwork Bosses | 0.2.0 on server; matching optional client |
+| Clockwork Bosses | 0.2.2 on server; matching optional client |
 | Java runtime | 25 or newer |
 
-Install the universal `clockwork_bosses-0.2.0.jar` on the server and on clients using the enhanced features, alongside the matching Fabric setup. Remove an old companion jar when upgrading; preserve its config/data. Restart the server and every client after replacing the jar. `/boss reload` cannot load new code or update client metadata.
+Install the universal `clockwork_bosses-0.2.2.jar` on the server and on clients using the enhanced features, alongside the matching Fabric setup. Remove an old companion jar when upgrading; preserve its config/data. Restart the server and every client after replacing the jar. `/boss reload` cannot load new code or update client metadata.
 
 Core administration defaults to Minecraft game-master permission, normally operator level 2, unless a [permission provider](Permissions-and-LuckPerms) grants or denies the relevant node. Workshop login/reload requires native owner permission, normally operator level 4; ordinary boss permission grants do not grant Workshop ownership.
 
@@ -111,9 +115,17 @@ Walk in and out of the arena, try a phase transition, and check the support sett
 
 Spawn a fresh encounter when you're ready for another full test. [Compatibility and testing](Compatibility-and-Testing) has a practical pre-launch checklist.
 
+## Try the bundled music in 0.2.2
+
+Start the server or single-player world once. Missing `boss1.ogg` and `boss2.ogg` are copied into `config/clockwork-bosses/music/`; existing files with those names are preserved. Nothing selects a song for you.
+
+Open your active template, choose **Sounds → Music → Source: Library**, pick a track and enable music. **Save**, then **Reload saved** for an already spawned boss. Activate the encounter and enter its configured boss-bar arena. An unset box admits no listeners; selecting music doesn't create an arena.
+
+Use the same 0.2.2 jar on clients that need custom audio. See [Sounds and music](Sounds-and-Music#shared-music-library-022) for the two sources and shared-file backups.
+
 ## Upgrading an existing setup
 
-- Back up your templates, media, and world before changing installed versions.
+- Back up your templates, media, shared `music/` and `music-backups/` folders, and world before changing installed versions.
 - Update the server and clients that install Clockwork Bosses to matching builds, then restart them. Clients using the native fallback do not need the core jar.
 - Existing templates and presets are preserved. Missing new settings do not necessarily become enabled.
 - Older development folder layouts need to be moved manually into the [template-local layout](Templates-and-Presets). There is no automatic folder migration.
@@ -131,7 +143,3 @@ where they were. A fresh install keeps workshop access disabled. See [Workshop](
 Clients with the mod use the same jar; players without it retain native gameplay
 fallback. Rendered mixed-client behavior still needs a playtest. The website is
 separate and no embedded HTTP server or extra inbound port is introduced.
-
-## Trying the beta
-
-The locally packaged checkpoint is **0.3.0-beta.6**. Use a separate test server/world and matching modded clients. It is not a stable upgrade recommendation. Hosted beta support was blocked at the recorded checkpoint; a local jar or website build does not update the hosted declaration. See [Versions and release status](Versions-and-Release-Status) for stable, beta and unfinished work.

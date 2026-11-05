@@ -1,10 +1,12 @@
 # API reference
 
-Start with [Addon API](Addon-API) for the basics, or follow the [Lightning addon walkthrough](Lightning-Addon-Walkthrough) to see a complete example. This page is the reference for the current development API.
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
+Start with [Addon API](Addon-API) for the basics. [The lightning example boundary](Lightning-Addon-Walkthrough) explains why the historical addon walkthrough is not a verified 0.2.2 delivery. This page documents the inherited experimental public contract for the stable core.
 
 ## Status and scope
 
-This is **experimental API revision 1**, included in stable 0.2.0 and the local beta.6 checkpoint. The older 0.1 release contains neither this API nor optional-client fallback. Clients installing the core must match the server build; clients without it use native Warden presentation. Addons can still require their own client assets/networking.
+This is **experimental API revision 1**, included in stable 0.2.2. The older 0.1 release contains neither this API nor optional-client fallback. Clients installing the core must match the server build; clients without it use native Warden presentation. Addons can still require their own client assets/networking.
 
 `BossAddon.API_REVISION` and `clockwork_bosses:api_revision` metadata identify the contract, not a stable binary compatibility guarantee. Build addons against the exact core version they will run with. [Versions and release status](Versions-and-Release-Status) separates released, local beta and unfinished work.
 
@@ -12,7 +14,7 @@ The public Java package is `clockwork.bosses.api`. The contract provides registe
 
 Core combat, melee, sonic boom, recovery, roar and burrow use the action catalog and public context/controller. Warden-specific animation stays in the controller backend. Addons can reuse phases, membership, native targeting, support and rewards without rebuilding an encounter. Legacy `attack` and `recovery` subphases still work. Existing templates do not gain extra phases or actions automatically.
 
-Custom targeting strategies, conditions/triggers, arbitrary mob registration, custom client controls and a separately published API dependency remain future work. Native beta.6 checks do not establish a second mob adapter or arbitrary addon compatibility.
+Custom targeting strategies, conditions/triggers, arbitrary mob registration, custom client controls and a separately published API dependency remain future work. The existing tests do not establish a second mob adapter or arbitrary addon compatibility.
 
 ## Register an addon
 
@@ -139,7 +141,7 @@ their declared default; a present `action_settings` must remain an object.
 Template format revision **1**, schema revision **2** and experimental API revision **1** are separate contracts.
 See [Templates and presets](Templates-and-Presets#development-source-format-and-schema)
 and `TEMPLATE_SCHEMA.md` in the source repository. This work follows packaging of
-`0.1-client-optional.1`. The schema is now included in stable 0.2.0 and local beta.6; packaging does not publish the separate website.
+`0.1-client-optional.1`. The schema is now included in stable 0.2.2; packaging does not publish the separate website.
 
 ## Action lifecycle
 
@@ -276,14 +278,8 @@ Slow or looping callbacks can still stall the server. Factories must return fres
 
 ## Standalone example and verification
 
-[The lightning example](Lightning-Addon-Walkthrough) is its own Gradle
-project. It registers one action using only the public API, supplies number and
-dropdown fields, uses native warning particles and a visual-only lightning bolt,
-and routes damage through the encounter context. It has no mixins or client
-entrypoint and is not bundled or automatically installed with the core.
-
-Current example source identifies addon **0.1.8** and reads the core build's configured version/archive name. Its runtime dependency pins that exact version, currently **0.3.0-beta.6**. This is not a new addon packaging/runtime result. Rebuild the addon after changing core
-versions. See [the lightning checks](Playtest-Checklist#lightning-example-addon)
-for registration, editor integration, execution and cleanup.
-
-Earlier verification recorded core/client and independent addon compilation in the Java 25 / Minecraft 26.3 environment. The later beta.6 core checkpoint has native lifecycle checks, but does not establish a newly built addon 0.1.8, server-only addon editor interaction, real multiplayer or a second mob adapter. Inspect the actual installed pair and run the addon checklist. Earlier 0.1 release results do not cover this API.
+The [historical lightning example](Lightning-Addon-Walkthrough) is not a
+verified 0.2.2 addon build. Use only the public contract, compile against the
+exact stable core and inspect the resulting metadata. Check native execution,
+permissions, invalid saves, interruptions and cleanup on that exact pair.
+Compilation alone does not establish gameplay or multiplayer compatibility.

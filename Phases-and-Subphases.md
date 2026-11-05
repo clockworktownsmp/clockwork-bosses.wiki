@@ -1,5 +1,7 @@
 # Phases and subphases
 
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
 **Health phases** change the fight as the boss loses or gains HP. **Subphases** let you build a sequence of attacks and Recovery periods inside each health phase. You can also add **roar interludes** between them.
 
 ## Health phases
@@ -131,7 +133,7 @@ For cooldown and in-flight attack behavior, continue to [Combat and targeting](C
 
 ## Experimental registered actions
 
-Stable 0.2.0 and beta.6 accept registered action IDs as a subphase's Type. The API remains experimental revision 1; older 0.1 jars lack it. See [Addon API](Addon-API) for scope and compatibility.
+Stable 0.2.2 accept registered action IDs as a subphase's Type. The API remains experimental revision 1; older 0.1 jars lack it. See [Addon API](Addon-API) for scope and compatibility.
 
 | Core action ID | Behavior |
 | --- | --- |
@@ -179,4 +181,4 @@ This partial object shows burrow followed by ordinary combat without a roar inte
 }
 ```
 
-Burrow is included through the experimental action catalog in stable 0.2.0 and beta.6. Keep terrain, scale, interruption, save/restart and moving-radius playtests tied to the exact installed build; old 0.1 results do not verify this action. See [Compatibility and testing](Compatibility-and-Testing) and [the playtest checklist](Playtest-Checklist).
+Burrow is included through the experimental action catalog in stable 0.2.2. Keep terrain, scale, interruption, save/restart and moving-radius playtests tied to the exact installed build; old 0.1 results do not verify this action. See [Compatibility and testing](Compatibility-and-Testing) and [the playtest checklist](Playtest-Checklist).

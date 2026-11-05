@@ -1,5 +1,7 @@
 # Workshop troubleshooting
 
+**Public release 0.2.2 · Minecraft 26.3 / Fabric.** [Release boundaries](Versions-and-Release-Status#release-boundaries).
+
 Having trouble logging in, saving, publishing, or uploading files? Start here. Before refreshing or opening another template, use **Download JSON** to keep a copy of your edits. The server handles saved files and validation, but unsaved changes and previews are still in your browser. If the relay goes down, your fights keep running.
 
 ## Login does not open
@@ -10,21 +12,29 @@ Your login link works once and expires after two minutes. After restarting Minec
 
 The server needs outbound TLS on port 443; no additional inbound web port or separate companion jar is required. [Workshop setup](Workshop#upgrade-and-settings) explains the canonical settings.
 
+## Shared Music Library is missing or a track cannot be selected
+
+Production Workshop 0.2.4 supports core 0.2.0/0.2.1/0.2.2, but library management needs the connected **0.2.2** server's music capability and an owner login from that server. Opening the website alone doesn't provide its files. Confirm the installed server jar, selected origin and session; restart after a jar change and open a fresh login.
+
+Refresh the library after a revision/reference-impact refusal and review the new impact before confirming. An in-use track cannot be deleted. Library writes happen globally when confirmed; template-local sound uploads remain draft media. **Use in open template** still needs **Save draft → Publish draft**, then `/boss reload` for an already loaded encounter. See [the music guide](Sounds-and-Music#shared-music-library-022).
+
 ## The website reports an unsupported version
 
-Check the mod version, selected channel/origin, and compatibility message in server status. Then check that site's `build-info.json`. The website has its own version number, so look for explicit support for your installed mod version.
+Check the installed core version and server status, then inspect the
+production site's `build-info.json`. The recorded Workshop 0.2.4 release
+supports core 0.2.0, 0.2.1 and 0.2.2. Shared music management additionally
+needs the connected 0.2.2 server's advertised capability.
 
-The October 14 publisher receipt records hosted beta **0.3.0-rc.5**, retaining rc.4 support for **beta.6**, **beta.5**, **beta.4**, **beta.3** and **0.2.0**. The earlier rc.3 checkpoint excluded beta.6; that is historical now. If writes are still blocked, check the selected origin, exact installed version and reported reason rather than bypassing the gate. Installing a jar alone cannot update a website. Standalone Import/Download remains available for local recovery.
-
-Unsupported writes/autosave stay paused. Login/logout and permitted authenticated downloads/previews remain available for recovery. Beta/dev missing or invalid metadata does not fall back to a production host. See [Versions and release status](Versions-and-Release-Status).
-
-Website support doesn't install or restart a Minecraft jar. The beta.6 artifact remains a locally tested, undeployed checkpoint. The new release's disposable HTTPS checks also don't replace a fresh licensed Minecraft login or real multiplayer test.
+Keep unsupported writes paused. Read the reason instead of bypassing the
+gate; installing a jar doesn't update the website. Use standalone
+Import/Download for local recovery where available. Website/API checks are
+separate from a real-owner session and Minecraft gameplay acceptance.
 
 ## Save succeeded, but the boss has not changed
 
 **Save draft** stores the server draft. **Publish draft** validates and commits that saved draft and its media. **`/boss reload`** applies saved settings/media to already spawned bosses. Wait for each successful result before the next step.
 
-Publishing uses the saved draft, so save your browser changes first. It also doesn't reload a running fight. Beta.6 refreshes autocomplete after publishing; stable 0.2.0 and older betas need a manual reload for the name list too. Be careful with the command: `/boss workshop reload` reloads the connection settings, not your bosses.
+Publishing uses the saved draft, so save your browser changes first. It also doesn't reload a running fight. Stable 0.2.2 needs a manual reload for the autocomplete list too. Be careful with the command: `/boss workshop reload` reloads the connection settings, not your bosses.
 
 ## Active template changed or a stale edit is rejected
 
@@ -47,7 +57,7 @@ Transient reconnects do not replay interrupted save, upload or publish requests.
 
 Upload support comes from the server opened by your login link and its schema/capabilities, as well as the matching website UI. A new core jar does not update the hosted UI. Confirm which server the link accesses.
 
-Choosing a file for a local preview doesn't upload it. When you're connected to the server, OGG uploads go into the draft's media folder. The active files only change after you successfully publish.
+Choosing a file for a local preview doesn't upload it. When you're connected to the server, template-local OGG uploads go into the draft's media folder. Those active files only change after you successfully publish. Music Library uploads/replacements/deletions are separate global writes when confirmed.
 
 Event sounds and voice lines are limited to **1 MiB minus 1 KiB / 30 seconds**. Music is limited to **8 MiB minus 1 KiB / 10 minutes**. Use lowercase OGG filenames without a path, and make sure the audio is actually OGG Vorbis. Renaming an MP3 to `.ogg` won't convert it! Use mono for normal positional playback.
 
@@ -55,15 +65,10 @@ If a reconnect interrupts an upload, review the saved draft before retrying. [So
 
 ## The vanilla preview has no texture
 
-Beta **0.3.0-rc.5** restores the four Warden PNGs. If an older beta tab still shows the neutral fallback, Download JSON first to keep unsaved edits, then refresh. The publisher checked a fresh page displaying **Vanilla Warden texture.** and the textured model. If it still fails, check which host/build is open and whether its texture requests succeed.
-
-This browser preview fix doesn't change the core's in-game skin/rendering behavior or prove Minecraft gameplay compatibility. For a future beta upload, public-source preparation alone excludes those textures: the publisher needs the private overlay. Keep the PNGs and private capture out of wiki/GitHub.
-
-## The wrong channel opens
-
-Version spelling and Git branch names do not select a host. An explicit testing channel takes priority; otherwise an existing `relay_url` remains pinned. Build-channel selection applies only when enabled by the settings, and legacy files retain their stable default.
-
-Testing origins use separate identities. Use a separate test server/world/configuration and a fresh login for the deliberately selected host. Do not copy the production identity to another origin or expect unavailable beta metadata to redirect to production. [Workshop channels](Workshop#beta-preview-explicit-workshop-channels-030-beta4) explains the precedence.
+Download JSON first if you need to preserve unsaved browser edits, then
+refresh. Check the production host/build and whether the preview's texture
+requests succeed. A browser preview failure is separate from the core's
+in-game skin rendering; record which surface failed in your report.
 
 ## What to include in a report
 
