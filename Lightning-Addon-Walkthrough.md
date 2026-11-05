@@ -17,7 +17,7 @@ does not present that code or its development install steps as a delivered
 Start with [Addon API](Addon-API) and [API reference](API-Reference) for the
 experimental public contract. Build against the exact 0.2.2 core, inspect the
 resulting dependency metadata and test the actual pair before distribution.
-The [historical walkthrough](https://github.com/clockworktownsmp/clockwork-bosses/wiki/Lightning-Addon-Walkthrough)
+The [historical walkthrough](https://github.com/clockworktownsmp/clockwork-bosses/wiki/Lightning-Addon-Walkthrough/7e6d008c41af4bbdbdbaeac0b61f218f16b15496)
 remains available on GitHub with its own version and acceptance limits.
 
 ## Test the matching pair
