@@ -1,5 +1,37 @@
 # Sounds and music
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+Start in **Sounds** when you want to hear a clip, voice list or music playlist.
+Preview, pause, replay or stop it there, then choose where it belongs on the
+boss. Template, phase, move and sequence references each have their own scope. A filename-only sparse sequence override inherits its original
+library source; explicit `source: null` resets the source. Portable export
+includes and remaps the selected media. Focused build.11 native-companion checks
+cover sequence override save/reopen and standalone effect audio. See
+[Libraries](Libraries-and-Assets) and [portable projects](Portable-Boss-Projects).
+
+## Native shared-clip filename choices
+
+For supported event, voice and roar filename fields, choose Library as the
+source before selecting a shared clip. The native filename choices come from
+the server's available OGG catalog. A currently selected missing/unavailable
+filename stays visible so you can correct it; it isn't silently replaced.
+
+Read the diagnostic if the catalog cannot be loaded or the clip is invalid.
+Close and reopen the editor when it asks you to refresh the library. A
+missing shared clip never falls back to a template-local file with the same
+name. Music and playlist choices keep their separate category and controls.
+The recorded sound-picker checks are headless contracts, not a listening test.
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
+## Development beta.7 and later: music per phase
+
+Phases can now override individual music settings or request silence. See
+[Phase music and shader appearance](Phase-Music-and-Shader-Appearance) for
+inheritance, transitions and a step-by-step setup. Public 0.2.2 is unchanged.
+
 ## Build.13 and later: archive-aware shared libraries
 
 Build.14 retains the shared server roots `config/clockwork-bosses/sounds/`,
@@ -341,3 +373,5 @@ at server initialization. The matching development Workshop supports this
 beta.2 authoring flow, while stable 0.2.2 and beta 0.3.0 keep their own guidance.
 Use matching full or companion client jars, never both client variants. No live
 Minecraft installation was changed by the delivery or this documentation review.
+
+</details>

@@ -1,5 +1,19 @@
 # Addon API
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+The reference below retains earlier version-specific details. For this beta's
+current editor and transferable assets, start with [Libraries](Libraries-and-Assets),
+[the editor](In-Game-Editor) and [portable boss projects](Portable-Boss-Projects).
+Use the installed build's schema, action catalog and permission checks when
+authoring or integrating an addon. The action API remains experimental and
+requires exact-core compatibility. [Testing](Compatibility-and-Testing)
+records the current beta evidence and its limits.
+
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 Want to give your boss an attack we haven't included? The addon API lets you add an action and its settings through your own Fabric mod. Clockwork Bosses still handles phases, subphase order, who's in the arena, targeting, player support, and rewards.
 
 **Status: experimental revision 1, included in stable 0.2.0 and local beta.6.** The older 0.1 jar contains neither this API nor optional-client fallback. Clients installing the core must match the server build. An API included in a stable core release still has no stable binary compatibility promise. Beta.6 has native automated checks; addon-specific real multiplayer and interruption tests remain separate. See [Versions and release status](Versions-and-Release-Status).
@@ -8,7 +22,7 @@ Read this overview first, then follow the [lightning addon walkthrough](Lightnin
 
 ## What an API is
 
-API means Application Programming Interface: a documented way for one program to use another. Here, that means Java interfaces and methods inside Minecraft. You don't need a web request, API key or separate service.
+API stands for Application Programming Interface. Here, it's the Java interfaces and methods your addon uses to work with Clockwork Bosses inside Minecraft. You don't need a web request, API key or separate service.
 
 An addon is an ordinary Fabric mod with its own jar. Installing it adds the code; selecting its action in a template configures that code. A template alone can't create a new mechanic.
 
@@ -55,7 +69,7 @@ During startup, Fabric discovers the addon's `clockwork_bosses` entrypoint. Cloc
 
 An ID such as `clockwork_lightning_example:lightning` has an addon namespace before the colon and an action name after it. The registrar checks ownership and rejects duplicate IDs. Restart after installing an addon; `/boss reload` cannot load new Java code.
 
-When a subphase selects the action, its factory creates a fresh object for that execution. Each object should have its own target and timing fields. The core doesn't check that the instance is fresh, so returning a shared mutable object can mix state between bosses. Always return a new instance.
+When a subphase starts the action, its factory should create a new object with its own target and timers. The core doesn't check that you've returned a fresh instance. If two bosses share one mutable object, they can overwrite each other's state, so always return a new instance.
 
 ## The action lifecycle
 
@@ -94,7 +108,7 @@ For temporary attributes, prefer removing only your own namespaced modifier. Res
 
 A phase/subphase change, reload, death, removal, unload or shutdown closes the owned execution. Closure happens before callbacks, so reentrant cleanup cannot reopen it. Each execution has a generation counter; an old execution cannot finish a newer subphase. If a stop callback changes or removes the boss, the outer transition abandons its stale work. Replacement actions wait until outgoing cleanup returns. Snapshot-capture failure cannot skip resource release.
 
-Recoverable runtime errors are logged and cleanup is attempted. The failed execution stays stopped until a transition or reload. It doesn't restart every tick. This may leave its action paused and still requires diagnosis. Fatal VM errors are not swallowed.
+If a recoverable runtime error occurs, it's logged and cleanup is attempted. That execution stays stopped until a transition or reload instead of failing again every tick. You still need to diagnose it; the action may remain paused. Fatal VM errors aren't swallowed.
 
 Missing action IDs fail template validation instead of substituting another mechanic or deleting saved settings. Restore the addon or select a registered action. Duplicate/invalid registration or a failing entrypoint can prevent initialization, which is a different failure from an interrupted running attack.
 
@@ -112,7 +126,7 @@ Revision 1 is experimental. Its revision constant and jar metadata identify the 
 
 Before declaring a stable API, define what stays compatible across supported releases: public Java methods, setting IDs and keys, lifecycle behavior, event timing and supported Minecraft/Fabric versions. Adding an optional method or setting can preserve compatibility; removing a method or changing the meaning of an existing setting can break addons.
 
-Current example source identifies addon **0.1.8**. Its build reads the core's configured version and pins that exact version in runtime metadata (currently **0.3.0-beta.6**). This is source inspection, not a newly verified packaged addon. Inspect the actual jar metadata and rebuild after changing core versions; a shared API revision does not promise binary compatibility.
+The lightning example is now **0.2.1**; fireball, wither-shot and baby-zombie addons are **0.1.1**. Their configurable candidates target exact core **0.2.2** or private **0.3.0-beta.10**. Compilation and packaging passed for both exact-core build sets. Gameplay, native editor, reflection, interruption and mixed-client checks remain pending. See [Attack addons](Attack-Addons) and [all settings](Attack-Addon-Settings). Inspect jar metadata and rebuild after changing core versions; revision 1 is not a binary compatibility promise.
 
 ## Maintenance map
 
@@ -142,3 +156,5 @@ The API review on 2026-10-10 added the safeguards above and checked operator-onl
 - **Validate domain inputs.** Text length/choices do not make a file path or URL safe. Whole-number setting definitions must fit a signed 32-bit integer, matching `integer(key)`.
 
 The review above recorded compilation/source checks rather than gameplay, latency or heap tests. On 2026-10-12 the example's build/runtime dependencies were corrected and addon 0.1.1 compiled against core `0.2.0-beta.3`. The API remains experimental. Use [the playtest checklist](Playtest-Checklist#lightning-example-addon) for registration, server-only editor fields, execution and interruption cleanup.
+
+</details>

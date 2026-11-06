@@ -1,4 +1,60 @@
-# Clockwork Bosses development
+# Clockwork Bosses beta
+
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+Let's build a boss. Start with a template, give it a model and some moves,
+then place the encounter in your world. You can start small and build up the
+fight as you go. The native test baseline is **0.3.1-beta.13+build.23**; the matching hosted builder is **Workshop 0.3.1-rc.2**.
+
+1. [Install the matching server and client](Installation-and-Quick-Start).
+2. Open [Templates and Presets](Templates-and-Presets), choose **New**, and save
+   your first template.
+3. Build an attack in [Moves](Moves-and-Sequences), or follow
+   [the tracking-fireball tutorial](Making-a-Tracking-Fireball).
+4. Add a model, animation and equipment through [Libraries](Libraries-and-Assets).
+5. Set the arena and activation, spawn the encounter, then run
+   [the playtest checklist](Playtest-Checklist).
+
+New bosses start with a **32-block Radius arena**. Existing templates keep
+their saved arena behavior. Use [Arenas and activation](Arenas-and-Activation)
+to change the arena or entry trigger deliberately.
+
+The beta adds a common library browser, reusable sequences, imported GLB
+bodies, authored animations and props, visual emergence, independently animated
+shapes and particle emitters. [Saved models and animations](Saved-Models-and-Animations)
+explains which settings affect presentation and which opt into controlled
+weapon damage. [Portable boss projects](Portable-Boss-Projects) explains how
+to move a whole encounter with its dependencies.
+
+The [beta boss builder](https://beta.clockworkboss.com/) is now published as
+**Workshop 0.3.1-rc.2**, supporting exact native **0.3.1-beta.13+build.23**.
+Use [the beta connection steps](Workshop#connect-your-build23-server) for your
+server. Installing JARs, connecting the website and reloading a saved encounter
+remain separate operations.
+
+Photon is unsupported for this beta. Focused Wardigo checks passed with shader
+mods absent, shaders off and Complementary. The two-player multiplayer pass
+is deferred. See [Compatibility and testing](Compatibility-and-Testing) for
+the evidence and its scope.
+
+## Build.23 authoring catch-up
+
+The native skin page now opens the named Skins library beside the filename
+dropdown. Choose a compatible independent Warden skin, save the boss and reload
+saved settings for a loaded encounter. [The walkthrough](Skins-and-Face-Controls#choose-a-library-skin-in-native-build23)
+shows the steps.
+
+The published beta builder adds a shared model/equipment/effect scene, authored
+animation playback, typed asset metadata editors and private linked-sequence
+customization. Read [Previewing models and effects](Previewing-Models-and-Effects)
+and [the save scopes](Moves-and-Sequences#customize-a-linked-sequence-in-the-local-web-candidate)
+before editing shared content. The final local capture and 12-row upload/drop
+matrix are now verified. The standalone kit and bounded browser smoke are
+separate from authenticated server editing and gameplay. Publication does
+not complete the remaining owner, native, graphics or performance checks.
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
 
 The current native stage is **0.3.1-beta.4+build.1**: [surface layers and easing](Surface-Layers-and-Easing). It adds independently animated beams/rings and shared easing controls. Website publication remains separate.
 
@@ -137,3 +193,5 @@ walks through a tracking projectile-style Effect. [Effects and typed action fiel
 keeps the advanced controls and experimental API limits together. Development
 Workshop publication doesn't install a Minecraft jar or turn this into stable
 0.2.2. Older checkpoint results remain tied to their original artifacts.
+
+</details>

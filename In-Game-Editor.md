@@ -1,6 +1,192 @@
 # In-game editor
 
-## Current development editor: build.14
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+## Staged beta: saved-model animations and boss projects
+
+Start in **Templates** or **Presets**. Both use the shared library browser
+in this beta. **New** opens a detached draft so you can work on it before
+creating the saved entry. Once the move catalog is ready, choose **Save**. See [templates and presets](Templates-and-Presets#templates-and-presets-library-in-build7).
+
+Use **Attack animations…** to bind a saved clip to **Move start**, **Melee
+swing** or **Sonic charge** at the boss, phase or move level. **Apply** returns
+the choices to the parent draft. Save the boss to persist them. See
+[attack animation bindings](Saved-Models-and-Animations#attack-animation-bindings).
+
+In **Libraries → Animations**, choose **New → Animation for saved model…**,
+select a saved Warden setup or imported GLB and choose **Animate model**.
+Warden setups retain native bones and a private prop preview snapshot; imported
+GLBs retain their model-bound rig. **Apply animation** and the later library
+save are separate operations. Follow [the saved-model guide](Saved-Models-and-Animations).
+
+For a saved boss, the left index's **Boss project** separates conversion,
+portable export and import. Save pending edits first. The picker also has
+**Import boss project…**, followed by inspection, a new boss name and
+**Confirm import**. See [the project guide](Portable-Boss-Projects).
+Use matching JARs and review the saved encounter before opening it to players.
+
+## Visual emergence in build.7
+
+Want the boss to rise out of the ground or step through a portal? Open its
+**Emergence** editor and choose a preset as your starting point. Adjust
+**Boss arrival**, shapes and particles, then **Apply** and **Save**. Reload
+the saved settings if the boss is already loaded. Cancel leaves the parent
+draft as it was.
+
+| Preset | Starting effect |
+| --- | --- |
+| **Rise from ground** | Rise from below with a ground ring and dust. |
+| **Sky drop** | Descend from 30 blocks above and grow to full size. |
+| **Fade in** | Appear in place with a particle shimmer. |
+| **Portal arrival** | Move through a vertical clipping plane, with a portal surface on its own shape track. |
+
+**Boss arrival** controls the displayed root offset, scale, opacity, easing
+and portal clipping. The offset uses boss-local X right, Y up and Z forward.
+The animation finishes at the encounter position, at the boss's configured
+size and full opacity. **Emergence duration** is 1–1,200 ticks and gates when
+the encounter can attack. The shapes and particles are visual and the model's
+arrival motion stays around the fixed encounter origin.
+
+## Current controls and preview
+
+Open sections as you need them; they start collapsed to keep the editor
+manageable. To try a starting shape, look for **Start
+from preset** under **Add shape**. The first opening at effective GUI scale
+3× or above suggests 2× or lower. Resize or scroll the dock to reach controls
+that do not fit at the current scale.
+
+Short option lists cycle forward on left-click and backward on right-click.
+Five or more options open an anchored dropdown. Fields and axis controls use
+the displayed units. At normal tick speed, 20 ticks are one second.
+
+Attack scrubbing samples fractional times between ticks, making prop and
+shape motion easier to inspect. The **Path** heading remains available after
+movement finishes. Scrubbing, camera changes and preview speed are authoring
+tools; use the actual encounter to verify accepted damage and timing.
+
+**Apply** returns an edit to its parent draft. **Save** persists the selected
+boss or library item. **Reload saved** reapplies saved settings to loaded
+bosses. Keep these steps in mind when editing a shared move or animation used
+by several templates.
+
+## Shapes, particles and emitters
+
+Create a scripted move, then add a shape or choose a shape preset. Each shape
+has its own size, motion, appearance, layers and particle sources. Main-shape
+controls also own the shared move cues. Secondary shape editors offer a
+**Move controls & shared cues…** shortcut back to that shared context.
+
+New custom moves, blank shapes and added emitters start with **Native
+Minecraft dust**. Native particle providers are visual-only. Explicitly select
+a supported deterministic particle style if your design uses particle contact
+damage, and keep the shape's damage policy separate.
+
+Want sparks following the shape and another burst ahead of it? A shape has
+a main emitter and up to four additional sources. Use **Add
+source**, **Duplicate** or **Remove**, and check which source you've selected
+before editing. Each source can inherit the shape, follow it, or use its own
+point/shape and path. Emission windows, lifetime, speed, gravity, color and
+texture each control a different part of the effect.
+
+If it's hard to tell what a particle setting changed, use **Preview this source alone**.
+That holds the source still while you adjust its appearance and emission.
+Go back to the full preview afterward to check motion and timing together. Native types use their own supported provider options. Custom
+sprite sheets and deterministic textures have their own validation.
+
+The current bounds include 256 particles per source and a whole-move budget
+of 1,024 live damaging particles across overlapping shapes/sources. Count
+and preview density are not a performance certificate for your encounter.
+
+## Build.23 library selection and navigation
+
+For a custom Warden texture using Library storage, **Library…** beside the
+skin filename opens the named Skins browser. Choose a compatible independent
+skin and **Use skin**, then save the boss. A resumed draft gets fresh library
+catalogs while retaining unsaved fields and its conflict revision. Follow
+[the skin walkthrough](Skins-and-Face-Controls#choose-a-library-skin-in-native-build23).
+
+Moves and Warden animations use the common asset editor. A nested animation
+Apply returns to that asset draft; the parent **Save** persists the item and
+refreshes the catalog. The obsolete intermediary browsers were removed.
+Check Escape, Cancel and save/reopen on your exact client build.
+
+The [beta web preview](Previewing-Models-and-Effects) and its shared-library
+Save confirmations are a separate surface; don't infer its final button
+layout or acceptance from these native controls.
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
+## Development particle sources: beta.10 build.1
+
+In a Scripted Attack, open **Particles** and select an emission source. Each
+shape has a main source plus up to four more. **Add source**, **Duplicate** and
+**Remove** manage them; the main source can be disabled instead of removed.
+The controls below the selector edit only that source.
+
+- **Emit from**: inherit the move's source, follow its shape, use an independent
+  point, or emit from an independent invisible shape. Independent sources can
+  have their own local movement paths.
+- **Emission timing**: use shared particle cues or an independent window. Window
+  bars appear on the timeline; drag the bar to move it or its end to resize it.
+  Existing particles finish their lifetime after emission ends.
+- **Particle texture**: use a static mask, one of the animated Swirl/Flame/Smoke/
+  Spark choices, or an imported PNG sprite sheet. Sprite animation supports loop,
+  once, ping-pong and lifetime playback with frame-rate/random-start controls.
+- **Preview this source alone**: hold the source still and hide the boss and
+  attack shape. Particle speed, gravity, appearance and animation remain active.
+  Return to the full preview to check the complete attack and source path.
+- **Preview speed**: 0.25×–4×, with pause and scrubbing. This changes playback
+  only; it never changes the attack's saved timing.
+
+The Crescent cleave preset emits sparks throughout its moving swing. Saved
+moves retain their existing settings until edited. Each source is limited to
+256 particles; the whole move remains limited to 1,024 live damaging particles
+across all overlapping shapes/sources. Decorative and native sources use
+**Use particle contact damage: False**. Native particles remain visual-only.
+
+Use matching beta.10 full/companion jars. This development stage has basic
+headless checks, including source edits, save/reopen, Cancel isolation and
+timeline input. Those checks do not establish graphical or performance
+acceptance. The separate Workshop frontend is not updated by these jars.
+
+## Development preset polish: beta.8 build.5
+
+Scripted Moves now includes **Scatter Shot** (formerly Delayed particle spray),
+a growing cone breath, a sweeping Crescent cleave, a layered ice wall and a
+layered chest beam. Directed presets aim at a player by default; the arcane aura
+remains centered on the boss and maps its seal over the dome's crown.
+
+Use **Shape & placement → Swing across sweep** for a fan/ring strike's angle,
+timing, direction and acceleration. The full warning remains still until the
+swing starts. **Emission origin** offers Surface, Mouth and Chest; attached
+heights scale with the boss. Layer controls remain editable, including the ice
+wall's dark cracks and the beam's independently flowing patterns.
+
+New defaults apply when creating or replacing a preset. Saved moves stay as
+authored. These changes have basic automated geometry, trajectory, saved-data,
+editor-controller and packaging checks; graphical playtesting is separate.
+No performance claim or Workshop deployment is implied. See
+[Moves and sequences](Moves-and-Sequences#start-from-a-shape-preset).
+
+## Development move browser: beta.8 build.4
+
+**Moves → New move → Scripted Moves** contains the attack presets formerly
+found only on the Scripted Attack wizard's first page. Select one to preview it,
+then **Create selected move** opens its customization steps. Built-in and Addons
+remain separate; phase move selection also offers Saved moves.
+
+The chooser and saved Moves page have a compact animated 3D preview. Drag to
+rotate and scroll to zoom; Pause, Restart and Reset view are available without
+the full timeline. These previews are silent. Opening the move editor restores
+its timeline, sound and complete editing controls. Browsing never starts an
+attack or saves a document. See [Moves and sequences](Moves-and-Sequences).
+
+This change is checked with basic headless controller, preset and packaging
+tests. Visual playtesting and broader testing are separate; the Workshop site
+is not changed by installing these jars.
+
+## Earlier development editor: build.14
 
 For **0.3.1-beta.2+build.14**, open an active template with
 `/boss template edit <template>`. The left index's **Moves** page creates and edits
@@ -235,3 +421,114 @@ Template empty retains the old voice-folder scan. An upload does not enroll a
 clip automatically. Save/reload uses the selected source without fallback.
 See [sound sources and voice pools](Sounds-and-Music#beta12-candidate-shared-event-and-voice-clips).
 This replacement full/client pair compiled; native Save/audio acceptance is pending.
+
+
+## Beta.9 candidate: recovering unfinished moves
+
+The client keeps a local recovery draft every ten seconds while creating or editing
+a scripted move, and captures the current draft when a disconnect removes the
+editor. It keeps wizard answers, partial number/text input, selected shapes and
+staged PNGs. After reconnecting, open **Moves → Recovery drafts**, choose a draft,
+review it, then Apply and Save. Restoration does not automatically write to the server.
+A newer server revision still causes a normal save conflict instead of being overwritten.
+
+The instance's `clockwork-recovery/` folder is isolated by account and server/world.
+It holds at most ten drafts and 64 MiB total, with atomic replacement so a failed
+write retains the previous complete snapshot. The editor reports recovery-write
+errors. A successful shared-move Save removes that recovery entry; unwanted entries
+can be explicitly discarded in the recovery list. Drafts from a boss-only editor
+restore as a new shared move rather than silently changing an existing shared move.
+A sudden process/power failure can lose changes since the last completed snapshot.
+
+This candidate has a native recovery path; it does not add browser autosave or claim
+hosted Workshop deployment. Headless recovery checks do not establish graphical
+or unreliable-network gameplay acceptance.
+
+
+## Cylinders and tapered columns (0.3.1-beta.9+build.2 candidate)
+
+**Moves → Scripted Moves** includes **Searing Light** and **Whirlwind**. Searing
+Light warns, then sends white/gold light down onto the selected player. Whirlwind
+uses two translucent gray layers and dust circling its tapered outer wall. Both
+are editable starting points, target the current eligible player, and use a
+three-second warning before repeating damage. Normal damage immunity applies.
+
+Choose **Cylinder** on the Shapes page. **Start radius** and **Length** define
+the body; **Cylinder taper → Use separate end radius** exposes **End radius**.
+Equal radii make a cylinder; a zero end radius makes a point. **Radius over cast**
+scales both ends together. Pitch/yaw/roll rotate the geometry and its surface
+emitter, without rotating the movement path. Local +Z is the cylinder's axis;
+pitch +90 points it upward. Up to four independently animated surface layers
+use the same tapered body, including its flat end caps.
+
+**Movement → Above player (downward)** places a stationary column above the
+selected aim point and points it straight down. Drop height and Length are
+independently editable. Continuous tracking can follow the player at a bounded
+**Follow speed** in blocks/second; zero retains instant tracking. It retains the
+same player until an explicit target cue changes selection. Invalid or teleported
+targets retain the last valid position. **Rotate around boss** remains available
+for an orbiting column instead. Above-player placement ignores local offsets and
+uses the surface emitter so a hidden mouth offset cannot displace it.
+
+Particles can use **Emission surface → Sides** for cylinder walls without caps.
+**Attachment → Follow**, zero Speed/Gravity, and **Travel along shape** make them
+circle the column. Outward emission follows each sloping wall's normal. Changing
+the shape retains saved cylinder choices but uses the other shape's surface.
+
+
+
+## Editor recovery and preview controls (0.3.1-beta.9+build.3 candidate)
+
+Local move recovery now takes a final snapshot when the editor connection closes,
+in addition to the ten-second autosave. It retains incomplete text and wizard
+answers even when preview validation fails. Cancelling a child editor keeps its
+recovery draft; an unchanged parent form cannot immediately replace it with an
+older copy. Reconnect with the same account, server address and game instance,
+then open **Moves → Recovery drafts**. Recovery is local and still needs Apply
+and Save to publish a move. A client crash can lose changes after the last
+completed snapshot. Unreadable draft files remain on disk and produce an explicit
+error instead of an empty-list message.
+
+Preview requests omit declared defaults on the wire; the server restores those
+defaults through its normal settings parser. This reduces large layered preset
+requests without raising the existing packet limit or stripping the saved move.
+Local recovery does not depend on a successful server preview request.
+
+**Visible effect** shows the available appearance choices and explains disabled
+ones. **Outlined** applies to discs and fans. **Particles only** is unavailable
+while the hidden shape would deal damage: select particle damage or no damage
+first. It hides the shape and its surface layers while retaining particles.
+Whirlwind now honors the selected **Emission origin** instead of resetting it
+to Surface. Above-player placement hides the origin and offset controls it does
+not use; its column remains anchored above the target.
+
+Opening **Texture placement & distortion** displays flat **Original / Edited**
+texture tiles beside the 3D preview (under it in a narrow window). The panel stays
+visible while scrolling the controls, uses the selected surface/layer or explosion
+texture, and follows preview play/pause/scrubbing. It shares the native texture
+cache and UV transforms for zoom, rotation, offsets, waviness, twist, slant,
+fish-eye and repeat/clamp. The flat tile isolates texture editing; the 3D preview
+shows geometric mapping, lighting, layer feathering and cast visibility.
+
+The inspector uses a bounded native Minecraft GUI mesh and existing textures.
+Its state belongs to the editor; it adds no server tick work, entities, uploads
+or background timers. Recovery remains local; only Apply/Save publish changes.
+This candidate is covered by basic headless checks; graphical and unreliable-
+network playtesting remain separate acceptance steps.
+
+
+### Elemental style gallery (0.3.1-beta.9+build.4 candidate)
+
+**Elemental style** is a collapsible gallery of labeled texture tiles. Click the
+image or its name to choose it directly; the selected tile has a copper border
+and rail. **None** keeps flat colors and masks. This picker is shared by the full
+settings editor and wizard, including each surface layer and explosion appearance.
+Changing the style preserves masks, colors, gradients and distortion. An imported
+PNG remains selected until the image controls switch back to the elemental image.
+
+The editor owns the native button widgets. Thumbnails load only when their tiles
+are visible and reuse the existing bounded texture cache and disconnect cleanup.
+Style selection uses the existing preview update; no server code or tick work is added. Basic headless interaction and
+save/reopen checks cover the picker; in-game visual acceptance remains separate.
+
+</details>

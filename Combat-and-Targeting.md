@@ -1,5 +1,19 @@
 # Combat and targeting
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+Changing an attack animation's speed or duration changes how it looks.
+Ordinary melee and sonic attacks still use their existing server timing,
+reach and damage settings. To make a prop hit something, opt into a controlled
+prop cue. That cue uses server-owned capsule collision, damage windows,
+repeat-hit rules and matching-client readiness. The controller suppresses
+native melee during the cue's damage interval. [Models and animations](Saved-Models-and-Animations)
+covers this separate workflow.
+
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 ## Development move targeting and damage
 
 Build.14 custom Effects have their own Target/Aim point/Tracking choices, movement
@@ -170,3 +184,5 @@ and encounter balance still need playtesting. Other combat integrations without
 a reliable request/impact identity must not discard hits by guessing duplicates.
 The exact optional adapter is verified against Better Combat 3.2.2; a changed
 implementation needs fresh compatibility checks.
+
+</details>

@@ -1,5 +1,17 @@
 # Client graphics settings
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+Start with your installed client's graphics settings and preview controls
+when adjusting how the effects look. Photon is unsupported for this beta.
+Focused Wardigo checks passed with shader mods absent, shaders off and
+Complementary. Those results apply to the tested build and model. [Compatibility and testing](Compatibility-and-Testing)
+records the supported evidence.
+
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 This development feature starts in **0.3.1-beta.3+build.1**. It does not apply
 to public 0.2.2. The hosted development wiki remains pinned to its separately
 published snapshot until the next website update.
@@ -41,8 +53,21 @@ On Minecraft 26.3, use Fabric API **0.161.0+26.3**, Mod Menu **21.0.0**, and Tex
 Placeholder API **3.2.0+26.3**. The official Mod Menu jar includes Text Placeholder
 API. The companion declares these client dependencies. The full mod supports the
 same screen but keeps the client libraries optional for dedicated-server loading.
-No extra configuration-screen library is needed. Shader-pack integration is a
-future feature, not part of this graphics-settings release.
+No extra configuration-screen library is needed.
+
+Development **0.3.1-beta.4+build.8** adds an optional **Shader packs (Iris)** button
+and status row on the Graphics tab. It opens Iris's own settings when Iris is
+installed. Returning keeps your unsaved Clockwork settings draft. Without Iris,
+normal effect rendering still works and the button is disabled. Iris is not
+bundled or a required dependency. A disabled or failed shader pack falls back
+through Iris's normal rendering path.
+
+This is an integration foundation, not a set of per-move shader effects. Glow,
+refraction and other shader enhancements depend on separate implementations and
+the selected pack. The addon client API can map addon-owned pipelines to public
+Iris passes; it creates no server work or downloaded shader code. The API shape
+was checked against Iris 1.11.7 for Minecraft 26.3. Headless adapter checks do not
+establish actual shader-pack rendering compatibility.
 
 This checkpoint passed native settings checks in the packaged full and companion
 clients, including Save/Cancel/reopen, mouse dragging, scrolling and Mod Menu.
@@ -53,3 +78,26 @@ performance benchmark or shader-compatibility claim.
 
 See [Installation and quick start](Installation-and-Quick-Start),
 [the in-game editor](In-Game-Editor), and [effects](Effects-API).
+
+Development **0.3.1-beta.8+build.3** reduces repeated calculations and temporary
+objects when preparing layered effects for the world and native preview. It keeps
+the same shapes, particles, layer count and quality limits. Each frame owns its
+finished mesh; sampling the next frame cannot overwrite it. No new graphics
+setting or server work is required. Correctness checks and mesh comparisons do
+not by themselves establish an FPS gain; native client profiling is separate.
+
+The build.3 full and companion jars passed focused native rendering checks for
+world effects, preview camera/scrubbing, terrain projection, ordinary and masked
+particles, and cleanup. A full-client check also passed with Iris 1.11.7, Sodium
+0.9.2 and Complementary Reimagined r5.9.3 active.
+
+In two fresh old/new client run pairs on an RTX 2070 SUPER, the same five spheres
+and 25 layers rendered 12,800 quads with zero drops. At Balanced quality without
+Iris, average frame times fell from 13.8 to 5.4 ms with Clockwork shader effects
+disabled, and from 17.1 to 8.3 ms with them enabled. Render-thread allocations per
+frame fell 18–24% on average; the 50% allocation target was not reached. Individual
+runs varied, and uncapped rendering produced more frames per second, so these
+numbers do not promise lower allocation per second or the same gain in every
+scene. They measure client frames, not GPU time or server tick performance.
+
+</details>

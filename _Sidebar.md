@@ -1,52 +1,41 @@
-**Clockwork Bosses**
+**Clockwork Bosses beta**
 
-- [Development home](Home)
-- [Public release: 0.2.2](Public-Release-0.2.2)
+- [Home](Home)
 - [Versions and release status](Versions-and-Release-Status)
-- [Installation and quick start](Installation-and-Quick-Start)
-- [Surface layers and easing (beta.4)](Surface-Layers-and-Easing)
-- [Client graphics settings (beta.3)](Client-Graphics-Settings)
+- [Install and make a boss](Installation-and-Quick-Start)
+- [Libraries and assets](Libraries-and-Assets)
 - [Templates and presets](Templates-and-Presets)
 - [In-game editor](In-Game-Editor)
-- [Hosted workshop](Workshop)
-- [Workshop troubleshooting](Workshop-Troubleshooting)
-- [Commands](Commands)
-
-**Current development: build.14**
-
 - [Moves and sequences](Moves-and-Sequences)
-- [Tutorial: tracking fireball](Making-a-Tracking-Fireball)
-- [Effect wizard and advanced controls](Effects-API)
-
-**Build the fight**
-
+- [Tracking fireball tutorial](Making-a-Tracking-Fireball)
+- [Models, animations and props](Saved-Models-and-Animations)
+- [Preview models and effects](Previewing-Models-and-Effects)
+- [Shared library HTTP API](Shared-Library-HTTP-API)
+- [Portable boss projects](Portable-Boss-Projects)
 - [Phases and subphases](Phases-and-Subphases)
 - [Combat and targeting](Combat-and-Targeting)
 - [Arenas and activation](Arenas-and-Activation)
 - [Player support](Player-Support)
 - [Skins and face controls](Skins-and-Face-Controls)
 - [Sounds and music](Sounds-and-Music)
-- [Darkness and visual effects](Darkness-and-Visual-Effects)
+- [Phase music and appearance](Phase-Music-and-Shader-Appearance)
+- [Layers and easing](Surface-Layers-and-Easing)
+- [Effects reference](Effects-API)
+- [Darkness and visuals](Darkness-and-Visual-Effects)
+- [Client graphics](Client-Graphics-Settings)
 - [Loot](Loot)
-
-**Reference and help**
-
-- [Permissions and LuckPerms](Permissions-and-LuckPerms)
-- [Configuration reference](Configuration-Reference)
+- [Commands](Commands)
+- [Permissions](Permissions-and-LuckPerms)
+- [Configuration](Configuration-Reference)
+- [Hosted builder](Workshop)
+- [Builder troubleshooting](Workshop-Troubleshooting)
 - [Troubleshooting](Troubleshooting)
 - [Compatibility and testing](Compatibility-and-Testing)
-- [In-game playtest checklist](Playtest-Checklist)
-
-**Experimental addon development**
-
+- [Playtest checklist](Playtest-Checklist)
+- [Addon guide](Attack-Addons)
+- [Addon settings](Attack-Addon-Settings)
 - [Addon API](Addon-API)
-- [Lightning addon walkthrough](Lightning-Addon-Walkthrough)
-- [Optional attack addons](Attack-Addons)
-- [Attack addon settings](Attack-Addon-Settings)
+- [Lightning walkthrough](Lightning-Addon-Walkthrough)
 - [API reference](API-Reference)
-
-**Development testing tools**
-
-- [Boss Observatory and Test Mod](Boss-Observatory-and-Test-Mod)
-
-- [Effects and typed action fields (0.3.1 development)](Effects-API)
+- [Observatory and Test Mod](Boss-Observatory-and-Test-Mod)
+- [Public release 0.2.2](Public-Release-0.2.2)

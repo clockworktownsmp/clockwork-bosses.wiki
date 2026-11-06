@@ -1,5 +1,87 @@
 # Configuration reference
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+## Staged beta: select the existing live format
+
+Legacy bosses use `boss-templates/<name>/template.json`; a live project uses
+`boss-templates/<name>/project/boss.json` plus `project/manifest.json` under the
+same configuration root. Shared media remains owned by the boss folder.
+An existing invalid project produces an error instead of selecting stale JSON.
+
+Conversion is explicit and retains an exact legacy backup. Normal Save does
+not silently migrate or privatize shared dependencies. The portable `.cwboss`
+archive is import/export, not the live editable JSON. See
+[portable boss projects](Portable-Boss-Projects). This staged beta behavior does
+not change the public 0.2.2 file instructions below.
+
+## Attack animation fields
+
+In this beta, `attack_animations` is available on the boss root, a phase or an
+active entry under the phase's `subphases`. A shared sequence stores it in
+each entry's `settings`. The supported trigger keys are `start`, `melee`
+and `sonic`. Missing or null slots inherit the parent binding. An empty
+`asset` explicitly selects native/default presentation for that trigger.
+
+This fragment sets a Move start clip, inherits the Melee swing choice and
+resets Sonic charge to native/default. Replace the example asset ID with
+the ID of a saved clip matching the boss's model.
+
+```json
+{
+  "attack_animations": {
+    "start": {
+      "asset": "clockwork:00000000-0000-4000-8000-000000000001",
+      "duration_ticks": 0,
+      "speed": 1
+    },
+    "melee": null,
+    "sonic": { "asset": "" }
+  }
+}
+```
+
+A binding object supports `asset`, `duration_ticks` and `speed`. Duration
+is a whole number from 0 to 12,000, and speed is finite from 0.05 to 8.
+Duration 0 and speed 1 are defaults. Auto duration is the ceiling of clip
+length divided by speed and must fit within 12,000 ticks. The template
+compiler accepts up to 64 distinct attack animation clips per boss.
+
+Boss-specific shared sequence overrides are keyed by sequence asset ID
+and stable entry ID under `custom_sequence_overrides`. This example clears
+that entry's shared Sonic choice so it can inherit the phase or boss, while
+leaving the entry's other trigger choices in place. Replace the sample IDs
+with the sequence and entry IDs you are customizing.
+
+```json
+{
+  "custom_sequence_overrides": {
+    "clockwork:00000000-0000-4000-8000-000000000002": {
+      "entry_example": {
+        "attack_animations": {
+          "sonic": null
+        }
+      }
+    }
+  }
+}
+```
+
+## Build.23 skin references and unchanged definitions
+
+The named native picker stores the selected PNG reference under `skin.file`
+with custom type and library source. It does not embed image bytes or convert
+the boss's file format. A generated managed alias identifies the exact saved
+library asset; keep that identity intact rather than renaming it manually.
+
+Parsed build.23 schema definitions equal build.22; different generated JSON
+object ordering is not a new setting. Sequence customization still uses
+`custom_sequence_overrides` keyed by sequence/entry identity. See
+[the sequence workflow](Moves-and-Sequences#customize-a-linked-sequence-in-the-local-web-candidate).
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 ## Current development settings: build.14
 
 For **0.3.1-beta.2+build.14**, the delivered server schema owns the current types,
@@ -305,3 +387,5 @@ beta.6 at its earlier checkpoint. Hosted rc.7 now declares beta.6 and beta.9 sup
 Announcement cooldown is normalized from the supplied literal 10 to its
 existing native effective 20-tick minimum. The native rule and actual encounter
 timing stay unchanged; this makes the files satisfy the existing editor schema.
+
+</details>

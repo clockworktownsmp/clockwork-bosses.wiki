@@ -1,8 +1,16 @@
 # Commands
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+
+
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 Stable 0.2.0 and beta.6 use individual [permission nodes for LuckPerms and other Fabric Permission API v1 providers](Permissions-and-LuckPerms), with native game-master permission (normally operator level 2) as the fallback when the provider does not answer. Commands, editor operations and selector clicks check their own nodes. Minecraft's separate vanilla command is `/bossbar`.
 
-For the commands below, `<value>` means required and `[value]` means optional. Replace the placeholder with your own value and leave out the brackets.
+In these commands, `<value>` is required and `[value]` is optional. Put your own value in its place and leave out the brackets.
 
 ## Templates
 
@@ -17,6 +25,9 @@ For the commands below, `<value>` means required and `[value]` means optional. R
 | `/boss template edit preset <preset>` | Opens a reusable preset. |
 | `/boss template delete <template>` | Removes an active template from the list and retains its folder under `deleted-templates/`. Remove encounter instances first. |
 | `/boss reload` | Reloads template/media files and reapplies saved settings to loaded bosses. |
+| `/boss template update <template>` | **Beta.9:** update one active template, with a verified version-labelled original backup. Does not reload fights. |
+| `/boss template update all` | **Beta.9:** update eligible active templates in a bounded bulk operation; not presets. |
+| `/boss template update "all"` | **Beta.9:** update only the template literally named `all`. |
 
 ## Encounter instances
 
@@ -45,6 +56,7 @@ Development **0.3.1-beta.4+build.2** separates activation and arena selection. O
 | --- | --- |
 | `/boss activation <template>` | Selects only the activation area or redstone block; leaves the arena unchanged. |
 | `/boss arena <template>` | Selects the box for boss-bar visibility and configured player effects after activation. |
+| `/boss arena <template> radius <number>` | **Beta.9 build.4:** saves a boss-following radius arena (1–256 blocks). Use `/boss reload` for existing bosses. |
 | `/boss cancel` | Ends the selector session. |
 
 Left-click sets corner one; right-click sets corner two. In activation selection, sneak + right-click switches AREA/REDSTONE modes. Arena selection always stays in AREA mode. See [Arenas and activation](Arenas-and-Activation).
@@ -81,10 +93,16 @@ This clears encounter music requests until arena re-entry or `/boss reload`. Oth
 | `/boss workshop logout` | Revoke your sessions/links, including during outages. |
 | `/boss workshop reload` | Apply connection settings asynchronously. |
 
-Native owner permission (normally operator level four) and online-mode are
-required. `/bossworkshop open/logout/reload` are temporary aliases with the same
-checks. `/boss reload` applies gameplay/templates, separately from the connection.
-Core file commands now report actual completion in later chat, not their immediate
-admission result. See [Workshop](Workshop) for upgrade/storage/authentication.
+You'll need native owner permission, normally operator level four, and online-mode. `/bossworkshop open/logout/reload` are temporary aliases with the same checks. Use `/boss reload` for gameplay/templates; Workshop connection settings are separate. File commands report completion in a later chat message, so wait for that message before assuming the work is done. See [Workshop](Workshop) for upgrading, storage and login.
 
 Testing commands beginning with `/cwtest` belong to the separate development [Test Mod](Boss-Observatory-and-Test-Mod#commands). Installing the stable core alone does not add them.
+
+## Development source: failed reloads
+
+Template settings, including `music.source`, are compiled before an existing action or configuration is replaced. If compilation fails, the old combat settings, arena membership, pending attack, and action stay in place. Correct the reported template error and retry `/boss reload`. This local source fix has not been published.
+
+### Development source: a busy restoration worker
+
+A saved boss waiting for a full template-file queue stays paused and retries admission automatically. The existing ten-tick watcher tries at most four waiting boss identities per interval and stops when the worker is still full. No template is read on the tick thread. Unload or shutdown cancels ownership and restores the prior AI flag. A genuinely invalid template still logs its error once; correct that file and use `/boss reload` to retry it. This change is not published.
+
+</details>

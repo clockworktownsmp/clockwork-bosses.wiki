@@ -1,5 +1,128 @@
 # Compatibility and testing
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+## Current beta evidence
+
+The current native test packet is **0.3.1-beta.13+build.23**. The documentation review
+verified its source archive, all **832 source files**, both individual JARs
+and the schema embedded in the full JAR. It did not build or launch Minecraft.
+
+| Recorded check | Result and boundary |
+| --- | --- |
+| Native skin selection and parked-draft restoration | 42 headless assertions; the same work checked from the exact full and companion JARs with 45 assertions each. |
+| Other focused native contracts | 25 sound-picker, 160 recovery/transport and 41 skin-document assertions. These are not rendered gameplay results. |
+| Shared-library HTTP | 904 source and 907 exact-JAR assertions. The full server hosts the API; the companion does not. |
+| Distribution and definitions | 646 matching full/companion shared classes; 799 server classes equal to build.22; parsed schema definitions equal to build.22 despite different raw JSON ordering. |
+| Combined local website source review | 273 tests: 272 passed, zero failed and one historical optional case skipped. The separate appearance helper review passed 38 checks. |
+| Web review inputs | The exact 57-path payload and 194 sealed inputs were verified. The checks used CPU, simulated DOM, actual Three objects, native build.21 fixtures and renderer spies. |
+
+Those are recorded receipts, not tests rerun by this wiki pass. They are not
+an actual browser Canvas2D/WebGL session, authenticated owner round trip, GPU
+check or current Minecraft fight. Native build.21 fixture comparisons retain
+their fixture version; running them in a newer web candidate doesn't turn
+them into native build.23 gameplay acceptance.
+
+## Verified final local site capture
+
+Sam independently verified the frozen final editor/assets/relay/staging
+capture. It contains **223 assets**, including **64 private inputs**. The
+integrated source covers **58 unique reviewed paths**: the original 57 plus
+two bounded test-harness fixes, one overlapping an existing path. Its **29
+runtime files** remain byte-identical to the approved R3 source.
+
+| Final recorded check | Result and boundary |
+| --- | --- |
+| Editor | 1,173 tests: 1,155 passed, zero failed and 18 historical optional native/probe cases skipped. |
+| Exact-asset relay | 115 tests: 114 passed, zero failed and one optional case skipped. |
+| Input stability | 403 source and 61 external inputs unchanged through editor/parser/preparation; the relay run records 285 external inputs unchanged. |
+| Loopback asset serving | All 223 asset hashes served with HTTP 200; disabled API status, method refusal, traversal rejection and owned-child cleanup checked. |
+| Native binding | Exact build.23 JARs, source archive, raw schema and authoring contract match the frozen packet. Parsed definitions remain equal to build.22. |
+
+Initial setup failures and the bounded harness corrections are retained with
+their records. No current feature case was silently skipped. These test and
+loopback results are not authenticated editing, server-backed GLB access,
+gameplay or GPU/performance acceptance. The subsequent hosted publication
+is recorded separately below.
+
+## Bounded local browser observation
+
+Sam separately ran a hidden local-browser visual smoke on the standalone kit.
+It showed the default Warden and shared emergence canvas, with the portal
+transition sampled at **0, 30, 36 and 60 ticks**. Camera zoom/front-view
+controls retained the current tick; Cancel left the parent JSON byte-for-byte
+equal. The recorded console had zero warnings/errors.
+
+That is one bounded local visual path. It did not test authenticated library,
+GLB or owner workflows, Minecraft gameplay, shader packs, context loss,
+multiplayer or performance. Keep broader browser Canvas2D/WebGL pixel and
+context-recovery checks separate from that observed result.
+
+An earlier review setup used the wrong project root; its preserved failure
+was classified as test setup, followed by the corrected run above. Keep that
+history with the evidence. A source-only observation that a connected parent
+preview may continue behind a nested modal still needs runtime measurement;
+it is not a measured GPU or performance result.
+
+## Graphics and client choices
+
+Photon remains **unsupported for this beta**. Earlier focused Wardigo checks
+with shader mods absent, shaders off and Complementary retain their tested
+build/model scope. They don't certify current build.23, every GLB material,
+all shader packs or every driver.
+
+Use matching full or companion clients for current tests. Controlled damaging
+prop moves retain their presentation-readiness requirements. Imported GLBs
+keep their own materials. Built-in Warden animation cues and imported rigs
+are distinct; no automatic Warden-to-GLB retargeting is promised.
+
+## Preview and gameplay
+
+The published beta web scene combines the selected body, equipment, authored
+attachments, detached throws and cosmetic effects. Camera changes and preview
+controls remain private state. A preview doesn't run native AI, accepted
+collision/damage, world lighting or Minecraft sound events.
+
+Textured Minecraft JSON prop rendering is **in-game-required for this beta**.
+Its metadata remains editable; a notice in the web preview is not a rendered
+resource-pack result. Browser context loss/recovery, real media, owner-session
+save/reopen and performance need their own results.
+
+Earlier broad regression and native-batch records below keep their original
+build scope, including combined-run failures and later isolated fixture
+repairs. No new full build.23 regression is supplied by this handoff. Real
+two-player multiplayer remains deferred by Tyson. Use
+[the checklist](Playtest-Checklist), and record unrun checks as unrun.
+
+## Published beta website
+
+Workshop **0.3.1-rc.2** is deployed at [the beta host](https://beta.clockworkboss.com/)
+and admits exact native **0.3.1-beta.13+build.23**. The release records all
+**223 assets**, five Worker sources, 64 private preview inputs and zero wiki
+assets in its builder capture. All 222 non-metadata assets equal the reviewed
+local kit; all 163 public captured inputs match committed source.
+
+The final release checks recorded **1,155 editor passes / 18 known skips**,
+**117 relay passes / one optional skip**, and **14 focused release/wiki passes**,
+with zero failures. Hosted anonymous checks covered 446 root/scoped asset
+responses, metadata, server entry, disconnected errors, cross-origin login
+rejection and unauthorized WebSocket proof rejection. Negotiated HTML adds a
+known Cloudflare Insights module; raw asset hashes are checked separately.
+
+Website source is committed in [clockwork-workshop](https://github.com/clockworktownsmp/clockwork-workshop/commit/bb83c2b4db7a93a1a27738c198c11f23192b4f6e).
+The beta documentation has its own committed snapshot and static `/wiki`
+capture; its [source record](https://beta.clockworkboss.com/wiki/source.json)
+identifies those inputs. Stable wiki and builder remain separate.
+
+Publication is authorized, but authenticated owner library/GLB/media,
+Save/reopen/Publish, native gameplay, GPU/shaders, context loss, multiplayer
+and measured performance still need their own acceptance results. No native
+JAR install, server config or relay identity change follows from publishing
+the website or wiki.
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 ## Current build.14 evidence and practical limits
 
 The current test delivery is **0.3.1-beta.2+build.14**. Its full core, companion,
@@ -500,7 +623,7 @@ Local `dev` commit `cdba80576826ab63331e6b90719f0508c3e3cd04` was rebuilt offlin
 
 Linux/software-rendered evidence does not establish Windows graphics, real player login, connected multiplayer, full modpacks, Better Combat combos, binary-addon compatibility, balance or performance. A website deployment does not install a Minecraft jar. Frozen rc.3/0.3.0 and Observatory batches against them remain separate evidence; they do not validate beta.9's new features.
 
-The separate rc.7 website receipt records 78 editor tests, 45 relay tests, 11 actual beta.9 jar API/app checks, 10 legacy 0.2.0 SDK flow groups and a hosted public browser preview smoke without warnings/errors. Its sealed artifact identities are retained with local evidence. This does not establish real-owner authenticated browser Save/Publish, a licensed Minecraft login or gameplay acceptance. See [the Workshop deployment record](Workshop#verified-beta-deployment-030-rc7).
+The separate rc.7 website receipt records 78 editor tests, 45 relay tests, 11 actual beta.9 jar API/app checks, 10 legacy 0.2.0 SDK flow groups and a hosted public browser preview smoke without warnings/errors. Its sealed artifact identities are retained with local evidence. This does not establish real-owner authenticated browser Save/Publish, an authenticated Minecraft login or gameplay acceptance. See [the Workshop deployment record](Workshop#verified-beta-deployment-030-rc7).
 
 The template-update guide now reflects the beta.9 build and recorded checks. Keep static review, isolated validation and human playtesting separate; older source-only notes do not describe this committed rebuild.
 
@@ -572,3 +695,5 @@ publication and byte-identical published voice media. File prompts were approved
 for that follow-up. Real hosted-owner authentication, native editor/client
 delivery, spatial audibility and human listening remain open. All reviewed fixtures report
 clean teardown; hosted asset/metadata verification is separate from an owner test.
+
+</details>

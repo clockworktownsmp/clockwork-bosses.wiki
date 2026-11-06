@@ -1,5 +1,17 @@
 # Attack addon settings
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+Select the installed addon through the move picker and edit its declared
+fields. Required settings and compatibility come from that server's action
+catalog. Use the exact-core addon build and restart after a JAR change.
+The retained tables below describe the action behavior with their own version
+labels. [Attack addons](Attack-Addons) covers installation and selection.
+
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 ## Build.14 settings and authoring
 
 The four current delivered addons pin **0.3.1-beta.2+build.14** exactly and expose
@@ -196,3 +208,5 @@ The cue uses the existing validated audio cache, native volume controls and boun
 Automatic **Roar between** controls and interludes are removed in beta.12. Add an explicit **Roar** subphase wherever it belongs in the sequence, then set **Action settings -> Sound filename**, volume, pitch and range. A blank roar filename keeps the native roar. Legacy `roar_between_subphases` and separate `roars` data are preserved on save/export but ignored by this beta; they are not silently converted or deleted. Existing 0.2.2 behavior is unchanged.
 
 Native editor definitions and the exported schema include these fields. The separately hosted beta Workshop needs the matching schema, controls and compatibility metadata before it can be claimed ready for beta.12; its handoff is prepared separately. No website deployment is part of this source update.
+
+</details>

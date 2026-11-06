@@ -1,5 +1,44 @@
 # Templates and presets
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+## Templates and Presets library in build.7
+
+Open **Templates** or **Presets** to browse 3D previews, organize your bosses
+and work with portable projects. Choose **New**, give it an unused ID, and
+you'll get a detached draft. IDs use 1–64 lowercase letters, digits,
+underscores, hyphens or internal dots; reserved Windows device names aren't
+allowed. Cancel closes the unsaved edit. When the initial move catalog has
+finished loading, **Save** creates the entry.
+
+| Action | Result |
+| --- | --- |
+| **Organize** | Updates the browser metadata. **Hide** and **Show** control browser visibility while the saved entry remains available to commands. |
+| **Duplicate** in Templates | Creates a boss under a fresh ID with independent copies of its portable dependencies. |
+| **Create boss** in Presets | Copies the selected preset into a new boss with independent portable dependencies. |
+| **Export** / **Import…** | Packages a saved selection as `.cwboss` or reviews a portable project for import. See [portable boss projects](Portable-Boss-Projects). |
+
+For a one-off spawn at your location, add `here` to the spawn command.
+See [encounter commands](Commands#encounter-instances).
+
+## Staged beta: live projects and portable copies
+
+The older `template.json` layout below remains the legacy format. In the staged
+beta, **Boss project → Convert to project · keep legacy backup** explicitly
+creates `project/boss.json` and `project/manifest.json`, retaining the original
+bytes at `project/legacy-template.json`. Ordinary Save preserves the existing
+live format and shared-library links.
+
+**Export boss project…** makes a portable `.cwboss` dependency snapshot.
+Import reviews that package and creates a fresh boss name with copied/remapped
+dependencies. It does not replace an existing boss. See
+[portable boss projects](Portable-Boss-Projects) before treating a JSON-only
+copy as a complete transferable encounter. These are unreleased staged workflows.
+
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 ## Current development templates and shared moves
 
 In **0.3.1-beta.2+build.14**, a boss template owns its phase **Move sequence** and
@@ -300,3 +339,5 @@ See [the voice-library refresh](Sounds-and-Music#031-development-refreshed-voice
 for the 14 new recordings, three retained phase clips and the backed-up replacement
 needed to change an existing `death.ogg`. Missing-only seeding does not overwrite
 it or delete retired files.
+
+</details>

@@ -1,5 +1,84 @@
 # Troubleshooting
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+## Staged beta: animation and project problems
+
+If the animation won't open, check which model you're using: a saved Warden
+setup or an imported GLB. Use its matching route and let the preview assets
+finish loading. For a rig mismatch, check joint IDs, hierarchy, rest pose and
+bind matrices. Renaming the file won't make those match. See
+[saved models and animations](Saved-Models-and-Animations).
+
+Save before conversion/export. Reopen a stale boss revision, reinspect a changed
+package and choose an unused name for import. Do not borrow missing dependencies
+from a similarly named destination asset or delete project metadata to force a
+legacy fallback. See [portable boss projects](Portable-Boss-Projects).
+These draft instructions have source/isolated evidence, not final client acceptance.
+
+## Staged beta fixes for import recovery and effect editors
+
+- If **Save** is disabled in a new boss draft, wait for the initial move
+  catalog before trying the first save.
+- An automatic attack animation duration above 12,000 ticks is rejected.
+  Increase the playback speed or choose an explicit duration within the limit.
+- If a clip fails model validation, select an animation for the boss's current
+  body and revision. The boss-owned picker filters available clips.
+- Photon is unsupported for this beta. Use a supported shader setup and compare with shaders off.
+
+- If startup reports a boss import recovery conflict, keep the project files
+  and journal together and record the error. Recovery checks file hashes and
+  stops when it finds a later edit or a conflicting receipt.
+- If export, inspect or import reports **Busy**, wait for capacity before
+  retrying. Workshop returns HTTP `429` with a five-second retry hint.
+- The dormant visual default particle size of `0.08` previously failed shared
+  effect validation. The staged fix validates a separate harmless copy and
+  preserves saved values that dormant visuals ignore.
+- Secondary shape editors show controls for their own cues. To edit shared
+  cues, use **Move controls & shared cues…** to return to the main shape.
+
+## Skin library choices or resumed drafts look stale
+
+On native build.23, the named picker appears when the texture is custom and
+PNG storage is Library. Use **Library…** beside the filename. Another model's
+skin, an owned part, an unavailable/deleted asset or an invalid filename is
+not a usable Warden choice. Edit a managed skin through its asset workflow,
+not by overwriting its generated PNG alias.
+
+Resuming keeps your unsaved fields and original conflict revision but refreshes
+server catalog hints. If the boss changed elsewhere, a fresh catalog doesn't
+make the old boss draft safe to overwrite. Review the saved version first.
+
+## Local web previews or Apply fail
+
+Let the model/equipment media finish loading. If a refresh fails, the reviewed
+scene waits for a new source notification instead of retrying forever. A
+successful repair restores the retained tick and playback intent. A changed
+owner/model/revision still needs its own review; don't bypass it.
+
+Invalid typed metadata blocks Apply. A sequence's changed shared revision,
+link or parent also rejects stale Apply; retry a transient lookup or reopen
+the current document. Camera or playback controls do not save assets. JSON
+prop texture rendering requires Minecraft for this beta. See
+[the preview guide](Previewing-Models-and-Effects) and [save scopes](Moves-and-Sequences#customize-a-linked-sequence-in-the-local-web-candidate).
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
+## Template update fails before reading a template
+
+In development builds through **0.3.1-beta.4+build.6**, the expanded effect
+schema can make `/boss template update` report **Could not prepare template
+update: JSON is too deeply nested or complex**. The schema exceeds an older
+value-count allowance; this does not mean your template is corrupt. Removing
+template comments does not fix it because preparation has not read them yet.
+
+**0.3.1-beta.4+build.7** gives the server-generated schema its own bounded byte
+and value-count allowance. Update the server jar, use matching client/addon
+builds, restart and retry the update command. Existing template/control limits
+and backup behavior remain unchanged. Nested and overly complex JSON now
+produce distinct errors. This is a development fix, separate from public 0.2.2.
+
 ## Build.14 moves: start with scope and timing
 
 If a change appears on every linked boss, check whether you edited the shared
@@ -191,3 +270,5 @@ Use [Workshop troubleshooting](Workshop-Troubleshooting) for unsupported version
 ## Testing-tool results or GUI are missing
 
 The [Test Mod and Boss Observatory](Boss-Observatory-and-Test-Mod) are separate development work. Core installation alone does not add `/cwtest`, a testing profile or a finished GUI. Keep incomplete/unsupported tests labelled separately from passed scenarios.
+
+</details>

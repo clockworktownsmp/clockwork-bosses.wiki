@@ -1,5 +1,18 @@
 # Arenas and activation
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+Set up the arena and activation before you spawn the boss. The arena decides
+who participates and sees the boss bar; activation decides what starts the
+encounter. New command-created bosses and library drafts start in **Radius**
+mode with **32 blocks** of radius. Older files without an explicit arena shape
+keep their box behavior. Radius arena distance is 3D from the Warden, while a
+radius activation trigger measures from the saved emergence position. See [Commands](Commands#region-selection) and [the quick start](Installation-and-Quick-Start).
+
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 Activation is **what starts the fight**. The arena controls **who sees the boss bar and gets the player support you've enabled**. You can use the same box for both, or give them separate areas.
 
 ## Select a box
@@ -32,7 +45,7 @@ Each box axis is limited to **256 blocks**. Invalid or oversized boxes in hand-e
 
 Spawning while players are already inside does not activate the boss. Reloading changed triggers resets which players count as already inside.
 
-Dormant activation is checked every **10 game ticks**, about half a second at normal speed. Keep redstone pulses on for at least **10 ticks** so the check can observe the rising edge.
+The boss checks for activation every **10 game ticks**, about half a second at normal speed. Keep a redstone pulse on for at least **10 ticks** so the boss can catch the change from off to on.
 
 ## Radius regions
 
@@ -58,7 +71,7 @@ Both radii are full 3D distances, including height, bounded to **1–256 blocks*
 
 - The activation sphere stays centered on the emergence position.
 - A radius boss-bar arena follows the Warden and shares membership with player buffs.
-- The selection arrow saves box mode. Use the editor or configuration for radius mode.
+- The selection arrow saves box mode. In **beta.9 build.4**, use `/boss arena my_boss radius 64` for radius mode (1–256 blocks). Activation, saved corners and any dimension restriction are preserved. Use `/boss reload` for existing bosses.
 
 Save file changes and run `/boss reload` to apply them.
 
@@ -74,4 +87,6 @@ Once you activate the boss, players in the arena receive the support you enabled
 
 Your boss-bar area also sets the boundaries for player support and encounter music. It helps determine who the boss can target, with [follow range and beam range](Combat-and-Targeting) adding their own limits.
 
-Test the edges and height of your region, not just its outline on the floor. With a sphere, a player high above the fight can be outside even if their map position looks right.
+Walk around the edges and test the height too. With a sphere, someone standing high above the fight can be outside the arena even when they look close enough on the map.
+
+</details>

@@ -1,5 +1,19 @@
 # Workshop troubleshooting
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+The reference below retains earlier version-specific details. For this beta's
+current editor and transferable assets, start with [Libraries](Libraries-and-Assets),
+[the editor](In-Game-Editor) and [portable boss projects](Portable-Boss-Projects).
+Use the installed build's schema, action catalog and permission checks when
+authoring or integrating an addon. The action API remains experimental and
+requires exact-core compatibility. [Testing](Compatibility-and-Testing)
+records the current beta evidence and its limits.
+
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 ## Development build.14 checks
 
 - Confirm your exact full server build, one matching full/companion client,
@@ -79,7 +93,7 @@ For stable core, the separate 0.2.4 publication receipt records production suppo
 
 Unsupported writes/autosave stay paused. Login/logout and permitted authenticated downloads/previews remain available for recovery. Beta/dev missing or invalid metadata does not fall back to a production host. See [Versions and release status](Versions-and-Release-Status).
 
-Website support doesn't install or restart a Minecraft jar. The beta.9 core has its own committed rebuild and isolated checks; website deployment doesn't install it on your server. API and compatibility checks don't replace real-owner live browser Save/Publish, a licensed Minecraft login or a multiplayer test.
+Website support doesn't install or restart a Minecraft jar. The beta.9 core has its own committed rebuild and isolated checks; website deployment doesn't install it on your server. API and compatibility checks don't replace real-owner live browser Save/Publish, an authenticated Minecraft login or a multiplayer test.
 
 ## Save succeeded, but the boss has not changed
 
@@ -129,3 +143,5 @@ Testing origins use separate identities. Use a separate test server/world/config
 ## What to include in a report
 
 Include your mod version, website version/build, selected channel, roughly when it happened, what you were doing, and the exact error. Tell us whether the saved draft or Active version changed. Logs help, but remove private login links, keys, cookies, and tokens before sharing them. If you tested locally, say so; a local test doesn't confirm the same thing works through a signed-in cloud session.
+
+</details>

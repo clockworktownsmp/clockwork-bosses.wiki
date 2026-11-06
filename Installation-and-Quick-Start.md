@@ -1,5 +1,89 @@
 # Installation and quick start
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+## Install build.23
+
+Use Minecraft **26.3**, Java **25**, Fabric Loader **0.19.5 or newer** and
+compatible Fabric API. The frozen baseline uses Fabric API **0.161.0+26.3**.
+
+| Where | Install |
+| --- | --- |
+| Dedicated server or single-player host | `clockwork_bosses-0.3.1-beta.13+build.23.jar` |
+| Multiplayer client | The matching full JAR **or** `clockwork_bosses-client-0.3.1-beta.13+build.23.jar`. Choose one distribution. |
+
+The companion's declared dependencies include Mod Menu **21.0.0+** and
+Placeholder API **3.2.0+26.3**. Use the exact supplied dependency setup.
+Optional addon JARs must match the full core they run with. See
+[Attack addons](Attack-Addons) before carrying an older addon into this beta.
+Restart the server and clients after replacing JARs.
+
+## Make a first boss
+
+Let's make a small encounter first. Open `/boss template edit`, choose
+**Templates → New**, and give it an unused lowercase template ID, like
+`gatekeeper`. Wait for the move catalog to load, then use **Save** to create
+the template. If you'd rather start with commands:
+
+```text
+/boss create new gatekeeper
+/boss template edit gatekeeper
+```
+
+New templates start with a 32-block Radius arena. Before spawning, check the
+arena, activation, health phases and player support. Want a starting point
+instead? Use **Presets → Create boss**, then change the copied spawn and arena
+to fit your world.
+
+Add a simple [saved move](Moves-and-Sequences), save the boss, then place an
+instance at your command location:
+
+```text
+/boss spawn gatekeeper gatekeeper_test here
+/boss activate gatekeeper_test
+```
+
+That optional `here` places this instance at your location. To save a spawn
+location on the template, use `/boss setspawn gatekeeper`. Keep the last two
+editor steps in mind: **Save** writes the boss settings, then **Reload saved**
+applies saved changes to encounters that are already loaded.
+
+When finished with the test instance:
+
+```text
+/boss remove gatekeeper_test
+```
+
+## Navigate the editor
+
+There's a lot you can edit here, so sections start collapsed. Open the group
+you need as you go. At GUI scale 3× or higher, the first opening suggests
+2× or lower to give the controls more room. Left-click cycles a short option
+list forward; right-click goes backward. Five or more choices use a dropdown.
+
+Use [the editor guide](In-Game-Editor) for previews and saving, and
+[Libraries](Libraries-and-Assets) for reusable assets. Start with a disposable
+encounter and work through [the checklist](Playtest-Checklist).
+
+## Match the beta server and website
+
+Use the delivered build.23 full server and an exact matching full or companion
+client. The full server supplies HTTP authoring; the client companion doesn't
+serve that API. Optional addon packages still need an exact-core compatibility
+check before use with this beta.
+
+The [published beta builder](https://beta.clockworkboss.com/) is Workshop
+**0.3.1-rc.2**, admitting exact **0.3.1-beta.13+build.23**. Build.23's packaged
+development channel still defaults to dev. On an already enabled test server,
+set `testing_channel=beta`, keep `use_build_channel=true`, reload with
+`/boss workshop reload`, then obtain a fresh `/boss workshop open` link.
+[The connection walkthrough](Workshop#connect-your-build23-server) explains
+the settings, owner checks and channel identities. Keep public 0.2.2 on its
+[stable guide](https://workshop.clockworkboss.com/wiki/).
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 ## Installing development build.14
 
 Choose your channel before installing. The stable instructions below are for
@@ -194,3 +278,5 @@ version label alone does not establish compatibility with every older private
 build. Existing 0.2.2 installation instructions above remain for that release.
 Compilation and package inspection passed; native client/server/editor/audio
 acceptance of this split is pending. See [compatibility and testing](Compatibility-and-Testing#beta12-client-companion-candidate).
+
+</details>

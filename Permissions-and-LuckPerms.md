@@ -1,5 +1,19 @@
 # Permissions and LuckPerms
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+The reference below retains earlier version-specific details. For this beta's
+current editor and transferable assets, start with [Libraries](Libraries-and-Assets),
+[the editor](In-Game-Editor) and [portable boss projects](Portable-Boss-Projects).
+Use the installed build's schema, action catalog and permission checks when
+authoring or integrating an addon. The action API remains experimental and
+requires exact-core compatibility. [Testing](Compatibility-and-Testing)
+records the current beta evidence and its limits.
+
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 ## Status
 
 Permission nodes are included in **stable 0.2.0** and the local **beta.6** checkpoint. They use Fabric Permission API v1. Earlier 0.1 jars retain operator-only checks.
@@ -8,11 +22,7 @@ The core's automated checks don't replace testing with your particular LuckPerms
 
 ## How access works
 
-Clockwork Bosses asks **Fabric Permission API v1**, included in the required
-Fabric API. LuckPerms builds that implement that API, and other providers of the
-same API, can grant or deny the nodes below. LuckPerms is optional: there is no
-LuckPerms-specific library or separate integration jar to install in this mod.
-Providers that implement only the older Fabric permissions API v0 are not covered.
+Clockwork Bosses uses **Fabric Permission API v1**, which comes with the required Fabric API. A LuckPerms build that supports that API can grant or deny the nodes below, as can another provider using the same API. LuckPerms is optional, and you don't need a separate LuckPerms library or integration jar for this mod. Providers that only support the older Fabric permissions API v0 aren't covered.
 
 Without a provider answer, administrative operations require Minecraft's native
 game-master permission, normally operator level 2. An explicit provider grant
@@ -20,10 +30,7 @@ allows a non-operator; an explicit denial overrides operator fallback. Minecraft
 still owns console, command-block and operator permissions. The installed provider
 owns groups, wildcards, inheritance and contextual grants.
 
-A grant for one child command makes `/boss` available without granting its other
-operations. Playing in an encounter, receiving its rewards and using its configured
-fight potion do not require an administrative node. These grants apply across
-templates; this version does not provide per-template ownership restrictions.
+Giving someone permission for one child command makes `/boss` available without giving them its other operations. Players don't need an administrative node to fight the boss, collect rewards or use its fight potion. These grants apply across templates; this version doesn't let you assign ownership of individual templates.
 
 ## Permission nodes
 
@@ -50,10 +57,7 @@ the first dot with `:` and later dots with `/`; for example,
 | `clockwork_bosses.command.reload` | `/boss reload` and the editor's **Reload saved** button |
 | `clockwork_bosses.command.debug` | All `/boss debug` operations, including capture export |
 
-The template and preset edit grants each open the picker; it lists only the file
-kind the player may edit. Saving does not require reload permission. If that
-permission is absent, **Reload saved** reports a denial instead of applying edits.
-Each selection command needs only its own permission node. The existing `command.select.activation` and `command.select.arena` node names are retained so existing grants keep working.
+Either edit grant opens the picker, which only shows the kind of file that player can edit. They can save without reload permission, but **Reload saved** will be denied if they don't have it. Each selection command needs only its own permission node. The existing `command.select.activation` and `command.select.arena` node names are retained so existing grants keep working.
 
 Removing one boss and removing all bosses are independent operations. Granting
 `clockwork_bosses.command.remove` alone does not grant `remove.all`. A provider's
@@ -147,3 +151,11 @@ owner permission, normally operator level four, and require online-mode. Grantin
 boss editing/hosting nodes does not grant workshop ownership. The main command
 is `/boss workshop open`; temporary aliases use the same handlers and checks.
 Logout revokes during a disconnected relay as well as while connected.
+
+## Beta.9: template-update permissions
+
+`clockwork_bosses.command.template.update` permits `/boss template update <template>`. `clockwork_bosses.command.template.update.all` permits the unquoted bulk `all` operation. They are independent, with native game-master permission (normally operator level 2) as fallback when the provider doesn't answer.
+
+Quoted `"all"` refers to one template literally named `all`, so it uses the named-template permission. These grants don't reload running encounters or update presets. See [Templates and presets](Templates-and-Presets#beta9-update-older-template-documents) for backups and preservation rules.
+
+</details>

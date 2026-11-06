@@ -1,5 +1,64 @@
 # Versions and release status
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+## Current official beta
+
+The official native beta is **0.3.1-beta.13+build.23**, still on the 0.3.1 line.
+Use matching server and client builds for these tests. The full server JAR
+hosts the shared-library HTTP contract; the client companion is an alternative
+client distribution and does not host that API.
+
+| Surface | Current scope |
+| --- | --- |
+| Native build.23 | Frozen test JARs with the named skin-library picker, safe skin references and refreshed library catalogs on resumed drafts. |
+| Published beta website | [Workshop 0.3.1-rc.2](https://beta.clockworkboss.com/) admits exact native 0.3.1-beta.13+build.23. Its immutable builder capture contains 223 assets and the reviewed 12-row library Browse/drop matrix. |
+| Public 0.2.2 | Published separately on [the stable Workshop wiki](https://workshop.clockworkboss.com/wiki/) and [GitHub](https://github.com/clockworktownsmp/clockwork-bosses/wiki). Both remain separate from this beta. |
+
+Build.23 keeps build.22's parsed schema definitions and server API. The raw
+generated schema bytes differ because object ordering changed; that is not
+a new settings contract. The GLB import cap remains **8 MiB**, and newly
+created bosses still start with a **32-block Radius arena**.
+
+## What's ready to test
+
+The native skin page can open the named Skins library beside its filename
+dropdown. It selects compatible independent Warden skins while keeping the
+boss's saved value as a PNG reference. See [the skin walkthrough](Skins-and-Face-Controls#choose-a-library-skin-in-native-build23).
+
+The published beta builder puts the selected Warden setup or GLB and its
+equipment into the Boss Sheet, setup/skin and library previews. Its shared
+scene combines body, equipment, authored clips and cosmetic effects.
+[Previewing models and effects](Previewing-Models-and-Effects) explains the
+preview controls and what still needs Minecraft.
+
+Linked sequences keep private per-boss patches separate from a separately
+confirmed shared-library Save. Model/prop metadata uses nested Apply into a
+private asset draft before that shared Save. These authoring workflows are available
+on the beta website; server-backed operations require the matching owner session.
+
+## Test evidence and release gate
+
+The build.23 receipt records focused native/headless, exact-JAR, recovery,
+skin-document and HTTP checks. The local web review records source, CPU,
+simulated-DOM, actual Three objects/native fixtures and renderer-spy checks.
+None establishes current browser Canvas2D/WebGL, authenticated owner, GPU,
+gameplay, multiplayer or performance acceptance.
+
+The final local editor run records 1,155 passes with 18 historical optional
+skips; the relay records 114 passes with one optional skip, both with zero
+failures. A separate bounded browser smoke covers the default Warden,
+emergence/portal timeline, camera and Cancel. It does not accept authenticated
+library/GLB/owner workflows or game, shader, context-loss and performance paths.
+
+Tyson has designated this the official beta and authorized its wiki publication.
+The builder and documentation have separate immutable captures. Stable 0.2.2
+remains separate. See [Compatibility and testing](Compatibility-and-Testing)
+for the publication evidence, bounded browser observation and unrun checks.
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 This update is on the wiki's **dev branch**. [Public release 0.2.2](Public-Release-0.2.2)
 has a separate page; the public wiki's `master` branch is unchanged by this
 development documentation update. Read each historical checkpoint in its own scope.
@@ -73,7 +132,7 @@ Declared mod support and required capabilities are unchanged. The publisher repo
 
 The historical rc.4 beta build is recorded separately, with no required capabilities in its public declaration. The release receipt reports all 25 hosted asset hashes matching the capture, a schema matching the exact beta.6 jar export, and that jar's Java HTTPS client returning `writable=true`.
 
-The receipt also records 41 editor and 40 relay checks, plus disposable real-HTTPS login-link exchange, save/upload/publish, permissions, isolation and recovery checks. These are API/relay/SDK results, not a new licensed Minecraft login, combat playtest or real speaker-output test. No Minecraft jar was installed or server restarted.
+The receipt also records 41 editor and 40 relay checks, plus disposable real-HTTPS login-link exchange, save/upload/publish, permissions, isolation and recovery checks. These are API/relay/SDK results, not a new authenticated Minecraft login, combat playtest or real speaker-output test. No Minecraft jar was installed or server restarted.
 
 The October 13 **rc.3** checkpoint remains historical: it excluded beta.6 and lacked those face controls. The website update resolves that declared support gap; it does not deploy the beta.6 mod or finish Observatory.
 
@@ -197,3 +256,5 @@ fixtures passed. The subsequent rendered file-picker/upload checks also passed.
 A genuine hosted owner session and native Minecraft/audio acceptance remain pending. This is a beta playtest
 handoff, with no new core release or installed-server update. See
 [the qualification scope](Compatibility-and-Testing#subsequent-shared-sound-workshop-qualification).
+
+</details>

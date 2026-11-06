@@ -1,5 +1,57 @@
 # Skins and face controls
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+Open Skins or Textures in the common library browser to find the image you
+want. For a Warden, use a 128 × 128 PNG atlas. Imported models need an image
+with the matching UV layout. If the model faces the wrong way, its facing
+adjustment applies to the body, sockets and weapon frames together. Check
+model and prop materials with the supported shader setup you intend to use.
+See [Libraries](Libraries-and-Assets) and [models and animation](Saved-Models-and-Animations).
+
+## Choose a library skin in native build.23
+
+Let's put a saved Warden skin on a boss without hunting through filenames.
+
+1. Open the boss's **Skin preview / eyes** page and choose the custom texture
+   type. Set **PNG storage** to **Library**.
+2. Beside the **Library skin** filename dropdown, choose **Library…**. This
+   opens the named Skins library with previews.
+3. Select an active, independent skin for the Warden layout, then choose
+   **Use skin**. The picker refuses another model's layout, an owned model
+   part, a deleted/unavailable entry or an unsafe filename.
+4. Back on the boss, check the selected skin and save the boss. Selection
+   changes its draft reference; it does not publish the boss by itself.
+5. Use **Reload saved** when an already loaded encounter should use it.
+
+The boss stores a safe PNG reference. A managed skin's generated filename is
+an alias for its saved library asset, not a file to overwrite or rename by
+hand. Use the asset's Save and Trash/Restore workflow to manage it. The old
+filename-based PNG controls refuse generated-name overwrites/deletions.
+
+## Resume a draft after editing a library item
+
+Parked drafts keep your unsaved fields and their original conflict revision.
+When resumed, they receive the latest server library catalog. That makes a
+newly saved skin available without erasing the boss edit. A fresh catalog does
+not waive a stale-boss revision conflict; reopen and reconcile the saved boss
+if another editor changed it.
+
+## Imported models and the local web preview
+
+The published beta Skin-page saved-model preview uses the selected Warden
+setup or imported GLB, with equipment visible by default. A Warden skin alias
+doesn't make an image compatible with an imported rig or UV layout. Imported
+GLBs retain their embedded materials. The specialized Warden face editor is
+separate from the saved-model preview.
+
+The new native route has focused headless/exact-JAR checks. Actual rendering,
+owner save/reopen, GPU and gameplay still need their own results; see
+[Testing](Compatibility-and-Testing).
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 ## Current development skin handling
 
 Build.14 retains the shared skin source, missing-only original artist atlas and
@@ -321,3 +373,5 @@ See [Compatibility and testing](Compatibility-and-Testing) for checkpoint limits
 When you edit Melee, Sonic Boom, Roar, Hurt or Target change, the 3D preview follows that rule's expression and separate left/right angles. Inherit uses the corresponding base value. Random uses a still sample. The edited rule can be previewed with events disabled; enabling playback is a separate encounter choice.
 
 Load/Refresh Skin sits below the model in both editors. Body/Head framing and expression/rotation changes have isolated native/local-browser evidence, not Windows or multiplayer acceptance. The preview doesn't run event timing, and local pose/sample selectors never become saved template fields. See [In-game editor](In-Game-Editor#beta9-preview-the-expression-youre-editing) and [the beta.9 validation limits](Compatibility-and-Testing#local-tested-candidate-030-beta9).
+
+</details>

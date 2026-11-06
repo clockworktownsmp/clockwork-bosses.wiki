@@ -1,5 +1,19 @@
 # Boss Observatory and Test Mod
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+The reference below retains earlier version-specific details. For this beta's
+current editor and transferable assets, start with [Libraries](Libraries-and-Assets),
+[the editor](In-Game-Editor) and [portable boss projects](Portable-Boss-Projects).
+Use the installed build's schema, action catalog and permission checks when
+authoring or integrating an addon. The action API remains experimental and
+requires exact-core compatibility. [Testing](Compatibility-and-Testing)
+records the current beta evidence and its limits.
+
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 Boss Observatory is a separate testing tool for Clockwork Bosses. The Test Mod runs real encounters on the server, and the browser lets you see their progress and results. The basic selected-template combat workflow is verified in **0.4.1-dev** for a local disposable profile. It's still a development tool, isn't part of the stable core, and hasn't been installed on the live server or published as an application.
 
 ## Status and compatibility
@@ -17,7 +31,7 @@ The browser's basic selected-template workflow is verified against the server-si
 
 ## Keep encounters and tests separate
 
-A **boss template** is the fight you're making: phases, attacks, player support, visuals, and loot. A **test preset/scenario** is how you want to test it: which encounter, how many players, their gear and bot behavior, how many runs, the time limit, and what should happen.
+A **boss template** describes the fight you're making: phases, attacks, player support, visuals and loot. A **test preset/scenario** describes the test you want to run: which encounter, how many players, their gear and bot behavior, the number of runs, the time limit and what should happen. You can change the test conditions without treating them as part of the boss template.
 
 The server owns presets, validation, execution and results. Runs capture their starting preset, and revision checks protect concurrent edits. The browser now uses that testing service for the verified basic workflow. The native GUI uses the same definitions in source, but its complete in-game flow remains unverified.
 
@@ -38,7 +52,7 @@ The real-template dropdown includes bundled `1_player` through `6_players`. Your
 
 The verified loadouts use damageable diamond armor with Protection IV/Unbreaking III and a netherite sword or axe with maximum compatible enchantments. Arena HP defaults to 100. Normal combat wears equipment; a separately labelled one-durability fixture checks item breakage. Don't treat that break fixture as normal balance conditions.
 
-The native runner repeats the selected encounter and stores its results. **PASS means the measurement/cleanup suite worked, not that the players won.** A valid suite can include wipes or timeouts; read each encounter outcome separately.
+The native runner repeats the selected encounter and saves the results. **PASS means the measurement and cleanup checks worked. It doesn't mean the players won!** Read each encounter's outcome too; a valid test run can include wipes or timeouts.
 
 ## What the first stability suite checks
 
@@ -78,7 +92,7 @@ Acceleration changes real server tick rate on a designated disposable dedicated 
 
 ## Verified local checkpoint: 0.4.1-dev
 
-The final Test Mod jar has SHA-256 `92f1889e06c54758aee9004cd758680999379fdb0fb9d5ae43be39159becc4d3` and an exact **0.3.0-beta.5** core dependency. The final source fingerprint is `1f48b82d5667b437ed995e448fb9a253e7ff27ba7c3dfa16baf64ef10b001f98`. These identifiers describe this tested development build; they don't declare beta.6 or stable compatibility.
+The final Test Mod jar has SHA-256 the recorded historical artifact and an exact **0.3.0-beta.5** core dependency. The final source fingerprint is the recorded historical artifact. These identifiers describe this tested development build; they don't declare beta.6 or stable compatibility.
 
 The reported final runs include two sword timeouts at 20 seconds, two two-bot axe victories using the `1_player` template, and three lifecycle cleanup cycles. All three aggregate UUIDs were still saved after a fresh-profile restart. Loadouts, normal wear, the separate break fixture and cancellation cleanup were verified for the local workflow.
 
@@ -86,10 +100,12 @@ This readiness is limited to the browser and disposable profile. The native F8 G
 
 ## Evidence and remaining coverage
 
-Individual fights export JSON, JSONL, sampled CSV and readable text under `clockwork-test-reports`. Stability jobs retain reports, forced checkpoint journals and independently captured console output. Exact settings/artifact fingerprints help distinguish changed inputs. A crash can leave the disposable world dirty; an exit is not proof of cleanup.
+Individual fights export JSON, JSONL, sampled CSV and readable text under `clockwork-test-reports`. Stability jobs keep reports, forced checkpoint journals and independently captured console output. Keep the exact settings and artifact fingerprints with them so you can tell when the inputs changed. A crash can leave the disposable world dirty; the process exiting doesn't prove cleanup finished.
 
 Tick measurements include native execution and the test callbacks; asynchronous work and other exclusions are documented separately. More heap usage or entities can be worth investigating, but that alone doesn't prove a leak. A short successful run doesn't prove long-term stability either.
 
 Subphases, simultaneous encounters, comprehensive entry/exit/death/disconnect/reconnect cases, duplicate rewards, long soak/leak investigation and empty-server pause/rejoin need additional coverage. Fixture rewards are disabled. Carpet bots do not prove real login, networking, rendering, resource packs, poor connections or human balance.
 
 Basic selected-template browser combat controls are now verified locally. Expanded behavior controls, overhealing and attack-level reporting, and complete native GUI/browser acceptance still need further evidence. Use the Observatory repository's `STABILITY.md`, `SCENARIOS.md`, `TELEMETRY.md` and `TEST_EVIDENCE.md` for exact implementation limits. Keep these development results separate from [core release evidence](Compatibility-and-Testing) and [manual playtests](Playtest-Checklist).
+
+</details>

@@ -1,5 +1,111 @@
 # Optional hosted workshop
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+## Published beta authoring
+
+[Workshop 0.3.1-rc.2](https://beta.clockworkboss.com/) is the published beta
+builder for exact native **0.3.1-beta.13+build.23**. The full server supplies
+the shared-library HTTP API. A client companion supports native editing but
+does not host that API. Connected editing uses the server-issued owner login,
+schema, permissions, capabilities and revision checks.
+
+The beta wiki is served separately at [beta.clockworkboss.com/wiki/](https://beta.clockworkboss.com/wiki/).
+Reading it needs no owner session. Publication does not establish a completed
+authenticated-owner or Minecraft gameplay test.
+
+## Author the boss without changing shared assets by accident
+
+Choose a boss, then use the common libraries for moves, animations, sounds,
+textures, visuals, props, models and skins. The Boss Sheet, setup/skin and
+model-library previews use the selected Warden setup or imported GLB with
+equipment visible by default. Play/Pause, scrub, camera and Show equipment
+controls are private preview choices.
+
+Use **Customize for this boss** for a linked sequence's private settings.
+**Apply to boss draft** writes sparse patches on that boss, and **Cancel**
+writes nothing. **Edit shared sequence (all bosses)** opens a separate shared
+edit with a confirmation before **Save shared asset**. See
+[Moves and sequences](Moves-and-Sequences#customize-a-linked-sequence-in-the-local-web-candidate).
+
+Model/prop metadata works the same way: the child editor's Apply changes
+the parent asset draft. Saving that shared asset is a separate confirmed
+operation. A boss draft Save, server publication and reloading a loaded
+encounter are also separate steps. Read each result before moving on.
+
+## Preview and import boundaries
+
+[Previewing models and effects](Previewing-Models-and-Effects) covers the
+shared scene, authored clips, framing and cleanup. Imported GLBs retain their
+own materials; built-in Warden cues are not automatically retargeted to them.
+JSON prop texture rendering requires Minecraft in this beta.
+
+The server's [shared-library contract](Shared-Library-HTTP-API) supplies
+defaults, compatibility, inspected imports, detached sequence-entry preview
+and packed-image writes. The final [12-row intake matrix](Libraries-and-Assets#library-import-and-drop-coverage)
+records formats and confirmation flows. Shared-library Browse/drop transfers
+file bytes for server inspection; it doesn't install copies until reviewed
+Import confirmation. Legacy raw-file panels stage locally until Upload or
+Inspect. Authenticated browser editing remains an acceptance step.
+
+## Stable wiki and builder
+
+The released 0.2.2 builder and its [stable wiki](https://workshop.clockworkboss.com/wiki/)
+remain separate from this published beta. The
+[GitHub wiki](https://github.com/clockworktownsmp/clockwork-bosses/wiki) also
+remains the reviewed public-release documentation. The beta wiki branch and
+static mirror do not replace either stable surface or alter the builder's
+authentication/relay behavior.
+
+## Use the standalone local kit
+
+The frozen R2 kit is a standalone visual editor. The human starts **Start
+local Workshop.cmd**, then manually opens the supplied loopback URL. It
+doesn't auto-open a browser, proxy a companion, invent an owner session,
+write through APIs, contact a server or install a persistent service.
+
+For the default Warden path, import `default_warden_visual.json` from the kit,
+or choose **Skin & glowing face → Texture source → Type = Default**. The two
+supplied presets intentionally reference custom server PNGs that are absent
+offline. Shared-library imports, server GLB resources and authenticated
+save/reopen/publish/media workflows need the separate owner/server playtest.
+
+Sam's bounded local browser smoke observed the default Warden, emergence/
+portal transitions, camera controls and byte-preserving Cancel with no console
+warnings/errors. It doesn't replace the remaining browser, GLB, GPU or game
+checks. [Testing](Compatibility-and-Testing#bounded-local-browser-observation)
+records that exact boundary.
+
+## Connect your build.23 server
+
+Let's connect the server you actually want to edit. Use the matching build.23
+full/server JAR and matching full or companion client. Website rc.2 admits
+that exact native build; an older beta is not automatically compatible.
+
+1. On an already Workshop-enabled test server, open the server-owned
+   `config/clockwork-bosses/workshop.properties`. Keep its other settings.
+2. Set `use_build_channel=true` and `testing_channel=beta`. Keep
+   `enabled=true` and `template_access_enabled=true` for connected editing.
+3. Run `/boss workshop reload` as owner or from the server console.
+4. In Minecraft, run `/boss workshop open` for a fresh one-use owner link.
+   It should open under `https://beta.clockworkboss.com/s/`.
+5. Check the selected server and compatibility status before editing. Save
+   a draft before Publish, then reload saved encounters separately when needed.
+
+Build.23 is packaged as development, so its default build channel points to
+dev. The explicit testing override selects beta ahead of an old `relay_url`;
+it does not change the JAR's packaged identity. A channel reload can invalidate
+sessions, so use the fresh link rather than a dev link or an old fragment.
+Keep channel identities separate; don't copy or overwrite dev/live relay keys.
+
+To leave the testing override, clear `testing_channel`, review the remaining
+build-channel/explicit URL settings, reload Workshop and obtain another fresh
+link. Opening the standalone website alone does not sign you into a server.
+These are owner instructions, not a report that a live server was changed.
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 ## Build.14 development Workshop
 
 The current development editor at [dev.clockworkboss.com](https://dev.clockworkboss.com/)
@@ -303,7 +409,7 @@ At the earlier October 14 checkpoint, beta metadata was checked for **0.3.0-rc.4
 
 The release receipt verifies all 25 hosted asset hashes, a schema matching the exact beta.6 jar export and that jar's Java HTTPS compatibility check returning `writable=true`. The face controls are now deployed to beta. Exact origins, ownership, schema, capability, CSRF and revision checks still apply.
 
-The receipt records 41 editor and 40 relay checks and disposable real-HTTPS API/relay/SDK runs, including one-use link exchange, validated uploads, saved-draft publication, cross-server isolation, permission denial and disconnect recovery. No existing Minecraft server was touched and no jar was installed or restarted. A fresh licensed Minecraft login, real multiplayer/runtime checks and real speaker output remain separate.
+The receipt records 41 editor and 40 relay checks and disposable real-HTTPS API/relay/SDK runs, including one-use link exchange, validated uploads, saved-draft publication, cross-server isolation, permission denial and disconnect recovery. No existing Minecraft server was touched and no jar was installed or restarted. A fresh authenticated Minecraft login, real multiplayer/runtime checks and real speaker output remain separate.
 
 Production remains reported unchanged at website **0.2.2** in that receipt; this wiki update did not independently refetch it. Website deployment does not deploy the beta.6 Minecraft artifact or make Observatory acceptance-ready.
 
@@ -364,3 +470,5 @@ Owner fixtures were synthetic. Subsequent rendered file-chooser checks passed
 for both shared-library and template-draft uploads after the file prompts were
 approved, including media preservation through Save/Publish. A real hosted owner
 session, native Minecraft editor/audio delivery and listening remain pending.
+
+</details>

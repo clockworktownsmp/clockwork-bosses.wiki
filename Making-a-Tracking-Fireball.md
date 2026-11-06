@@ -1,8 +1,34 @@
 # Make a tracking fireball
 
-Let's make a fireball that follows a player, then explodes on player or wall
-impact—or after three seconds if neither happens first. You'll save it as a
-reusable move and add it to a boss's phase.
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+Use **Moves → New → Scripted Moves** and the travelling elemental sphere
+pattern to build a reusable tracking effect. Saved moves can be customized per
+boss and assigned to a phase sequence. New blank shapes and emitters start with
+Native Minecraft dust; explicitly select the particle style used in an example.
+The built-in Effect supplies moving collision and detonation. The Returnable
+Fireball addon has its own native-projectile behavior. The worked settings below
+are an earlier build.14 recipe and remain a useful starting point; verify the
+saved result in build.23 with [the current editor guide](In-Game-Editor).
+
+## Build.23 check of the saved example
+
+The unchanged move JSON below also passes bounded structural checks against
+the schema embedded in the build.23 full JAR. That checks the settings
+structure, not current wizard click paths or in-game collision and damage.
+The recipe's original UI instructions keep their earlier version label.
+
+For the current native route, open the move through the common library,
+apply its child settings back to the asset draft, then use the parent **Save**.
+[The current editor guide](In-Game-Editor#build23-library-selection-and-navigation)
+explains the navigation cleanup. Test the saved move in the actual encounter.
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
+Let's make a fireball that actually follows the player. It'll explode when
+it hits a player or wall, with a three-second fuse if neither happens first.
+We'll save it as a reusable move, then put it in a boss's phase.
 
 This uses the **built-in Effect** in **0.3.1-beta.4+build.2**, not the external
 Returnable fireball addon. It creates a travelling effect and server-tested
@@ -12,8 +38,9 @@ The matching Workshop is on the development channel; this isn't stable 0.2.2.
 
 ## 1. Prepare a small test encounter
 
-Use a disposable world and an open, loaded arena. Give the sphere clear space
-around its starting point so it doesn't immediately touch a wall or ceiling.
+Give yourself an open, loaded arena in a disposable world for this first
+try. Leave space around the sphere's starting point; otherwise it can hit a
+wall or ceiling before you get to see it travel.
 
 ```text
 /boss create new fireball_boss
@@ -56,19 +83,21 @@ Set these fields:
 | Default boss behavior | Hold |
 | Effect follows | Cast |
 
-Nearest chooses one eligible encounter player at cast start, within **64 blocks**.
-Body uses that player's hitbox center. Continuous follows the same player's
-changing aim point; it doesn't keep choosing whoever is nearest. Head follows
-the eye point, Feet the foot position, and Auto uses body aiming for this directed
-attack. Use Body for this example.
+Here's what those choices do together. Nearest picks one eligible encounter
+player within **64 blocks** when the cast starts. Body aims at the center of
+that player's hitbox, and Continuous keeps following that same player's
+changing aim point. It won't jump to someone else because they moved closer.
+Head uses the eye point, Feet uses the foot position, and Auto uses body
+aiming for this directed attack. We'll use Body here.
 
-For Aim at player, the runtime calculates the directed endpoint from the target;
-don't treat the default End position as a fixed 16-block shot. **Travel time**
-controls how quickly it reaches the aim point. This is a timed path, not an
-unlimited constant-speed homing projectile. Target movement changes the path
-without restarting its clock. If the selected target becomes invalid or teleports
-out of the allowed tracking bounds, the cast freezes its last valid aim rather
-than switching players. No eligible player at cast start skips this cast.
+With Aim at player, the runtime gets the directed endpoint from the target.
+The default End position doesn't make this a fixed 16-block shot.
+**Travel time** decides how quickly it reaches that aim point. The path has a
+clock: following a moving player changes the path without restarting it.
+It won't chase forever at a constant speed. If the selected player becomes
+invalid or teleports outside the allowed tracking bounds, the cast holds its
+last valid aim instead of switching players. If nobody is eligible when the
+cast starts, that cast is skipped.
 
 ## 4. Choose travel and explosion timing
 
@@ -93,14 +122,15 @@ speed **20 ticks = one second**, and 0.05 seconds is one tick.
 | Explosion duration | 0.5 seconds / 10 ticks |
 | Explosion growth | 0 seconds / 0 ticks |
 
-The collider is an independent sphere, **0.05–2 blocks**, swept along the moving
-origin. Matching it to Radius avoids a misleading visible/contact size. It is
-not automatically shaped by a texture mask or by the decorative particles.
+Match the collider to Radius so the visible size and contact size make
+sense together. The collider is its own sphere, **0.05–2 blocks**, swept
+along the moving origin. Texture masks and decorative particles don't
+reshape it.
 
-The **first enabled trigger wins**, producing one explosion. The server checks
-player/wall contact up to the fuse deadline; an impact at or before that deadline
-takes the contact position. Otherwise the timer detonates at its scheduled
-position. Later triggers cannot start a second blast.
+The **first enabled trigger wins**, so we get one explosion. If the server
+finds player/wall contact at or before the fuse deadline, it uses that contact
+position. Otherwise the timer detonates at its scheduled position. The other
+triggers can't come along afterward and create another blast.
 
 ## 5. Keep travel damage separate from blast damage
 
@@ -118,11 +148,11 @@ On **Damage**, open **Travel damage** and **Explosion area damage**:
 | Explosion shape | Attempts 8 HP once per eligible player touched during its 10-tick window. Armor, shields, resistance, immunity and mod vetoes still apply. |
 | Explosion particles | Visual-only for damage. They do not multiply blast damage or create extra damage per spark. An explicit custom push-only policy is separate. |
 
-Normal damage immunity is never cleared. If you later enable travel damage, that
-hit can prevent the immediately following explosion hit from being accepted.
-Impact triggering and damage acceptance are separate: a shielded or recently
-hurt participant can still intercept the collider. Other eligible arena players
-can intercept it too; only the selected player is tracked.
+Keep damage immunity in mind if you add travel damage later. It is never
+cleared, so a travel hit can prevent the explosion hit immediately after it
+from being accepted. Contact can still trigger the blast when the participant
+is shielded or recently hurt. Another eligible arena player can intercept the
+collider too; the selected player is simply the one it tracks.
 
 ## 6. Make the fire and trail readable
 
@@ -142,11 +172,11 @@ On **Particles**, travel and explosion have independent controls. Start with:
 | Attachment | Release |
 | Particle color | FFB13B |
 
-Release keeps each particle's birth trajectory while the sphere moves on,
-giving it a short trail. Keep spread/gravity modest. Expand Advanced controls
-for the attachment/program fields if they're folded away. A native Minecraft
-particle type would also be presentation-only; the supplied Flame billboard
-style is enough here.
+Release leaves the particles travelling from where they were born while the
+sphere moves on. That's how we get the short trail. Keep spread/gravity
+modest to start. If the attachment/program fields are folded away, expand
+Advanced controls. The supplied Flame billboard style is enough for this
+example; a native Minecraft particle type would also be presentation-only.
 
 For the explosion use **Maximum particles = 48**, Flame style, lifetime **10
 ticks**, **Explosion particle speed = 6**, **Explosion particle size = 0.15**
@@ -158,15 +188,16 @@ explode sound. Optional voice/animation cues don't add damage.
 
 ## 7. Save and put it in the fight
 
-On **Review**, inspect Travel contact damage and Explosion values. The preview's
-**Preview targets** can rehearse moving reference players, but player/wall
-collisions aren't simulated: it shows the planned fuse time. Scrubbing is not a
-live collision test.
+Before saving, open **Review** and check Travel contact damage and Explosion
+values together. **Preview targets** lets you rehearse the motion with
+reference players. The preview shows the planned fuse time; it doesn't
+simulate player/wall collisions. We'll check those in the actual encounter.
 
-Choose **Apply to move**, then **Save shared move**. Return to the template's
-first phase, open **Move sequence → + Add move → Saved**, choose Tracking fireball
-and **Use selected move**. For the first trial, keep the sequence simple so
-another move doesn't obscure what you're testing. You can add Recovery afterward.
+Now choose **Apply to move**, then **Save shared move**. Back in the template's
+first phase, open **Move sequence → + Add move → Saved**, pick Tracking fireball
+and choose **Use selected move**. Keep the first test simple: let this move
+run without another attack getting in the way. Add Recovery afterward if you
+want a pause.
 
 **Save** the boss. **Reload saved** applies saved settings to an already loaded
 encounter. If you're spawning a fresh test instance:
@@ -181,10 +212,11 @@ finished with `/boss remove fireball_test`.
 
 ## Timer-only and impact-with-timeout variations
 
-For **timer-only**, leave Explode on timer enabled and turn both impact switches
-off. With Fuse starts at Launch and Fuse delay 3 seconds, it detonates three
-seconds after launch regardless of contact. Disabling wall impact allows the
-visual to pass through blocks; it doesn't make the path find a way around them.
+Want it to explode only on the clock? For **timer-only**, keep Explode on timer
+enabled and turn both impact switches off. With Fuse starts at Launch and
+Fuse delay 3 seconds, it detonates three seconds after launch regardless of
+contact. Turning wall impact off lets the visual pass through blocks. It
+still won't find a path around them.
 
 For **impact with a timeout**, keep player/wall impact and timer enabled. The
 example above is this version. **Arrival + 0** instead means explode at the
@@ -200,11 +232,12 @@ cancel the cast before its fuse completes.
 
 ## Copyable move document
 
-This is a complete library move document for the values above, not a whole boss
-template. Prefer the wizard and `.cwmove` import/export flow. An administrator
-using the file form stores it as `config/clockwork-bosses/custom-moves/tracking_fireball.json`,
-with backups and normal reload/reopen steps. Don't paste it into a template's
-`phases` object or overwrite another admin's saved move.
+If you want to see the saved form, here's the complete library move document
+for those settings. It isn't a whole boss template. Start with the wizard
+and `.cwmove` import/export flow when possible. For file editing, an
+administrator stores it as `config/clockwork-bosses/custom-moves/tracking_fireball.json`
+with backups and the normal reload/reopen steps. Don't paste it into the
+template's `phases` object or overwrite another admin's saved move.
 
 <details>
 <summary>Show the move JSON</summary>
@@ -316,3 +349,5 @@ that isn't an in-game fight result. Move packages are described in
 
 Windows/shaders, real multiplayer/latency and performance need your own results.
 The authoring preview cannot establish any of those.
+
+</details>

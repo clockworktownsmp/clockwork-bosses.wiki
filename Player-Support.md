@@ -1,6 +1,20 @@
 # Player support
 
-Open **Arena effects** in the editor to choose **Beacon effects**, **Fight health**, and **Reusable potion**. You can turn each one on or off separately.
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+The reference below retains earlier version-specific details. For this beta's
+current editor and transferable assets, start with [Libraries](Libraries-and-Assets),
+[the editor](In-Game-Editor) and [portable boss projects](Portable-Boss-Projects).
+Use the installed build's schema, action catalog and permission checks when
+authoring or integrating an addon. The action API remains experimental and
+requires exact-core compatibility. [Testing](Compatibility-and-Testing)
+records the current beta evidence and its limits.
+
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
+Want to balance a fight around 100 HP without working out how to give everyone 100 HP yourself? Open **Arena effects** and set up **Fight health**. You can also give players **Beacon effects** and a **Reusable potion**, with a separate switch for each.
 
 Once the boss activates, players inside its boss-bar arena get the support you've enabled. That includes players there during emergence and anyone who joins the fight late.
 
@@ -13,7 +27,7 @@ The supported effects are **Speed, Jump Boost, Regeneration, Strength, and Resis
 - **Fresh default templates:** the master switch is off; individual effect entries are enabled at level I. Turn on the master switch and adjust the individual entries for your encounter.
 - **Six player-count presets:** the master switch is on, with only Regeneration I enabled.
 
-Set `boss_bar.area_effects.enabled` to `true`, then enable the effects you want with a human-readable `level` from **1–5**. Level 1 means I. Resistance V prevents all damage that native Resistance can reduce.
+Set `boss_bar.area_effects.enabled` to `true`, then choose the effects you want. Use a `level` from **1–5**: level 1 is I. Resistance V prevents all damage that Minecraft's Resistance can reduce, so keep that in mind when tuning the fight.
 
 This partial template enables Regeneration I only:
 
@@ -32,7 +46,7 @@ This partial template enables Regeneration I only:
 }
 ```
 
-Eligible players receive native infinite-duration effects with icons and no particle cloud. Leaving clears only this mod's grants, normally within the existing **10-tick** arena check. Grants also end on player death/disconnect/respawn and boss death/removal/unload/shutdown.
+Eligible players get Minecraft's infinite-duration effects, with icons and no particle cloud. When they leave, the mod removes only the effects it granted, normally on the existing **10-tick** arena check. Those grants also end on player death/disconnect/respawn and boss death/removal/unload/shutdown.
 
 If arenas overlap, players get the strongest configured level. Leaving one arena won't remove support they're still getting from another.
 
@@ -40,7 +54,7 @@ Effects from potions, beacons, and other mods take priority over the arena's eff
 
 ## Fight health
 
-`boss_bar.player_health.minimum_max_health` accepts **1–1,000 HP** and defaults to **100 HP**. This sets a floor for maximum health; it doesn't add an extra 100 HP. If equipment already gives a player 100 or more maximum HP, that value still applies.
+`boss_bar.player_health.minimum_max_health` accepts **1–1,000 HP** and defaults to **100 HP**. It raises a player's maximum to at least that amount. It doesn't add another 100 HP on top, and it won't lower a maximum that equipment already raised to 100 or more.
 
 This partial template enables the default health floor and first-entry heal:
 
@@ -58,7 +72,7 @@ This partial template enables the default health floor and first-entry heal:
 
 `heal_on_first_entry` defaults to `true`: full heal once per player per encounter, including late arrivals. Re-entry, reconnect, and reload do not grant another first-entry heal.
 
-The boss saves a ledger of up to **4,096 player UUIDs**. If it fills, additional players still receive the health floor and potion but no initial heal.
+The boss remembers up to **4,096 player UUIDs** for first-entry healing. If that record fills up, additional players still get the health floor and potion, but no initial heal.
 
 Players keep the same health percentage when the floor changes later or they leave and re-enter the arena. A player leaving with **50/100 HP** returns to **10/20 HP** if their normal maximum is 20. Cleanup removes only this mod's named modifier, leaving base, armor, and other modifiers intact.
 
@@ -76,7 +90,7 @@ Settings live under `boss_bar.reusable_potion`:
 | `hunger_restored` | Integer 0–20 | 20 |
 | `saturation_restored` | 0–20 | 20 |
 
-This partial template uses the default potion policy:
+This partial template uses the default potion settings:
 
 ```json
 {
@@ -94,7 +108,7 @@ This partial template uses the default potion policy:
 
 The potion heals up to the player's maximum HP, restores hunger up to 20, and restores saturation up to the resulting hunger. Normal potion drinking time applies.
 
-The cooldown starts on **successful completion**, uses game time, is shared by copies and overlapping encounters, and survives re-entry, reconnect, and respawn. The server checks the exact current arena both when drinking starts and when it finishes. Leaving before completion does not bypass that check.
+The cooldown starts when you **finish drinking successfully** and uses game time. Bottle copies and overlapping encounters share it, and leaving/re-entering, reconnecting or respawning won't reset it. The server checks the current arena when you start drinking and again when you finish, so leaving halfway through doesn't bypass the arena requirement.
 
 If encounters overlap, the mod uses the potion settings from the boss with the highest healing amount. Ties are resolved consistently by boss UUID. You don't get stacked doses or a super-potion made from the best settings of every boss.
 
@@ -107,6 +121,18 @@ If encounters overlap, the mod uses the potion settings from the boss with the h
 Better Combat's two-handed weapons can report an empty offhand while a shield is still stored there. Placement and cleanup read actual backing inventory, and one optional weapon lookup also avoids empty-but-unusable hands. No personal-item restoration snapshot is needed because equipment stays in place. This replaces the released 0.2.0 displacement behavior; it is not deployed yet.
 
 Owned bottles are removed on arena exit, death, disconnect, and encounter cleanup. Dropped bottles are discarded. Copies stored in containers are not found by a global scan; they remain owner-locked and unusable outside an active arena.
+
+### Beta.12 companion: bottle after drinking
+
+The matching current beta.12 client companion now keeps a marked reusable fight
+potion after a completed drink in either hand, matching the full client. The
+server still approves healing, hunger and cooldowns; client handling does not
+grant doses. The server also sends its actual inventory after completion so
+vanilla/older clients can correct a predicted glass bottle. It does not recreate
+items after an encounter has ended. Ordinary potions retain normal consumption.
+
+This is a local build correction. No new native/multiplayer tests were run;
+check main/offhand drinking, cooldown reuse, interruption and arena exit in game.
 
 When testing a pack with equipment or inventory mods, check a full inventory, moved/changed offhand items, death, reconnect, and overlapping arenas. Those cases check whether items and support are handled correctly through the fight, beyond whether the potion heals.
 
@@ -191,3 +217,15 @@ client configuration channel. See [current testing and limits](Compatibility-and
 ## Current checkpoint and test limits
 
 The beta.6 native fixtures cover backing inventory, two-handed equipment, full inventories, both-hand cooldowns, interruption, death, exit and removal. They do not prove actual gravestone-mod recovery, real client animations or poor-connection behavior with Better Combat. Earlier grave-mod tests used an earlier build. See [Compatibility and testing](Compatibility-and-Testing#local-tested-checkpoint-030-beta6).
+
+## Development source: effect callback cleanup
+
+Arena buffs recheck their owning encounter after native effect callbacks finish. If another mod removes the boss during effect application, the abandoned grant is removed by identity and its recovery tag is cleared. Other encounters’ grants and external potion effects remain owned separately. Native removal vetoes are still respected, with recovery metadata retained. This local source fix is not published.
+
+### Development source: encounter teardown ownership
+
+Death, removal, unload, and shutdown share one guarded cleanup owner for music, the boss bar, and player support. Repeated cleanup is harmless; incomplete release still has a fallback. Each support service indexes its player UUIDs by encounter, so ending one fight visits only that fight’s participants and keeps overlapping encounters’ effects, health, and potion ownership. No global per-tick scan is added. This local source change is not published.
+
+Cleanup retires a participant’s index entry only after native effect, health, or inventory reconciliation succeeds. A runtime exception from another mod’s callback keeps that participant retryable while cleanup still attempts the other participants; the original exception remains visible. Reentrant contributions stay indexed, and the manager’s existing fallback can finish a one-shot failure without claiming an incomplete release succeeded. No timer or automatic unbounded retry is added.
+
+</details>

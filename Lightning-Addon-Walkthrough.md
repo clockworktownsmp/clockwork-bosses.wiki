@@ -1,24 +1,55 @@
 # Lightning addon walkthrough
 
-Let's walk through the standalone lightning addon, from registering the action to cleaning up after it. If interfaces, factories, or callbacks are new to you, start with [Addon API](Addon-API).
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
 
-**Experimental revision 1:** stable 0.2.0 and beta.6 include the API; the older 0.1 jar does not. Build this separate addon against the exact core version you will install. Current example source is 0.1.8 with a core-version pin; that source inspection is not a new packaging/runtime result. The example is not bundled or automatically installed with the core. Addon-specific playtests remain necessary.
+The reference below retains earlier version-specific details. For this beta's
+current editor and transferable assets, start with [Libraries](Libraries-and-Assets),
+[the editor](In-Game-Editor) and [portable boss projects](Portable-Boss-Projects).
+Use the installed build's schema, action catalog and permission checks when
+authoring or integrating an addon. The action API remains experimental and
+requires exact-core compatibility. [Testing](Compatibility-and-Testing)
+records the current beta evidence and its limits.
+
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
+Let's walk through a complete addon. We'll register the lightning action,
+give selected players a warning, strike their marks, then clean up. If
+interfaces, factories or callbacks are new to you, [Addon API](Addon-API)
+explains those pieces first.
+
+**Experimental revision 1:** the API is included from stable 0.2.0 onward. This separate lightning candidate is **0.3.0**, targeting exact core **0.2.2** or **0.3.0-beta.12**. **Private candidates:** these source changes have not had native Minecraft/editor acceptance. Prior addon results apply to the previous versions. Compilation and packaging status is recorded with the new delivery artifacts; it is not gameplay evidence. It is not bundled or automatically installed with the core.
 
 ## What the attack does
 
-The action pauses native attacks and navigation, chooses an eligible player, shows a short particle warning, then displays one visual-only lightning bolt and attempts damage. It creates no fire. It waits five ticks after the strike before completing.
+First, here's the attack we're building. Each round selects up to
+`target_count` distinct eligible players. Random mode draws a fresh group
+every round, and a player can be picked again later. Each new group gets the
+full `warning_ticks` to react, so `strike_interval_ticks` is a minimum.
+Current mode keeps its original group and repeat cadence. `strike_count`
+sets the number of rounds.
 
-| Setting | Default | Allowed values |
-| --- | --- | --- |
-| `warning_ticks` | 40 ticks, about 2 seconds | Whole number 1–200 |
-| `damage` | 8 HP before native adjustments | Number 0–100 |
-| `target_mode` | `current` | `current` or `random` |
+Each mark attempts damage on its assigned player only. Overlapping marks
+won't give that player extra hits. Follow target follows the players within
+the selected group.
 
-Eight HP is four normal hearts before armor and other damage handling. Damage is attempted through Minecraft; an eligible target can still block or reject it through native rules or another mod.
+| Setting | Default | Allowed values | Meaning |
+| --- | --- | --- | --- |
+| `warning_ticks` | `40` | Whole number 1-200 | Time to react before the strike; 20 ticks = one second. |
+| `damage` | `8` | Number 0-100 | Native damage amount, before armor and other mods adjust it. |
+| `target_mode` | `"current"` | `current`, `random` | Current includes the boss's target first; remaining targets are random and distinct. |
+| `target_count` | `1` | Whole number 1-8 | Maximum distinct players in a group; random mode draws a fresh group each round. |
+| `strike_radius` | `2` | Number .5-8 | The marked player dodges by leaving this radius in blocks. |
+| `track_target` | `false` | true / false | False keeps the original mark; true follows the selected player until each strike. |
+| `strike_count` | `1` | Whole number 1-8 | Rounds of strikes at every selected mark. Up to eight targets times eight rounds. |
+| `strike_interval_ticks` | `10` | Whole number 1-200 | Time between strikes after the first warning; 20 ticks = one second. |
+| `recovery_ticks` | `5` | Whole number 5-200 | Pause after the last strike; at least five ticks keeps its owned bolt visible. |
 
 ## The project files
 
-The example lives under `examples/lightning-addon/` in the core source checkout. Open that folder as a separate Gradle project in IntelliJ and use Java 25.
+Open `examples/lightning-addon/` from the core source checkout as a separate
+Gradle project in IntelliJ, using Java 25. Here's what each file is for.
 
 | File | Purpose |
 | --- | --- |
@@ -42,11 +73,14 @@ The metadata contains this entry inside `entrypoints`:
 }
 ```
 
-That class implements `BossAddon`. Clockwork Bosses calls its `register(...)` method once during startup, before loading templates. This makes the action available. It doesn't run an attack yet.
+That class implements `BossAddon`. At startup, Clockwork Bosses calls
+`register(...)` once, before it loads templates. We're making the action
+available here; the attack itself hasn't started yet.
 
 ## The existing implementation
 
-The following is the current example source. The explanations after it follow the same order.
+Here's the example source for this version. Read it through if you like,
+then we'll go through the important pieces in the same order.
 
 ```java
 package clockwork.example;
@@ -56,9 +90,11 @@ import clockwork.bosses.api.BossActionContext;
 import clockwork.bosses.api.BossActionRegistry;
 import clockwork.bosses.api.BossActionType;
 import clockwork.bosses.api.BossAddon;
-import clockwork.bosses.api.BossEncounterEvents;
 import clockwork.bosses.api.BossSetting;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
@@ -66,7 +102,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
-import org.slf4j.LoggerFactory;
+import net.minecraft.world.phys.Vec3;
 
 /** No mixins, core implementation imports or client entrypoint. The server
  * advertises this schema to the editor; every execution receives a fresh action. */
@@ -74,126 +110,200 @@ public final class LightningAddon implements BossAddon {
     @Override public void register(BossActionRegistry.Registrar actions) {
         actions.register(new BossActionType(
                 Identifier.fromNamespaceAndPath("clockwork_lightning_example", "lightning"),
-                "Example lightning", "Warn one eligible participant, then strike once without setting fires.",
+                "Example lightning", "Mark distinct participants, then strike each mark. Move away to dodge it.",
                 List.of(
                         BossSetting.number("warning_ticks", "Warning ticks", "Time to react before the strike; 20 ticks = one second.", 40, 1, 200, true),
                         BossSetting.number("damage", "Damage HP", "Native damage amount, before armor and other mods adjust it.", 8, 0, 100, false),
-                        BossSetting.text("target_mode", "Target choice", "Use the current target or pick a random arena participant.", "current", List.of("current", "random"), 16)),
+                        BossSetting.text("target_mode", "Target choice", "Current includes the boss's target first; remaining targets are random and distinct.", "current", List.of("current", "random"), 16),
+                        BossSetting.number("target_count", "Target count", "Maximum distinct players in a group; random mode draws a fresh group each round.", 1, 1, 8, true),
+                        BossSetting.number("strike_radius", "Strike radius", "The marked player dodges by leaving this radius in blocks.", 2, .5, 8, false),
+                        BossSetting.bool("track_target", "Follow target", "False keeps the original mark; true follows the selected player until each strike.", false),
+                        BossSetting.number("strike_count", "Strikes per target", "Rounds of strikes at every selected mark. Up to eight targets times eight rounds.", 1, 1, 8, true),
+                        BossSetting.number("strike_interval_ticks", "Strike interval (ticks)", "Time between strikes after the first warning; 20 ticks = one second.", 10, 1, 200, true),
+                        BossSetting.number("recovery_ticks", "Recovery (ticks)", "Pause after the last strike; at least five ticks keeps its owned bolt visible.", 5, 5, 200, true)),
                 Set.of(), Lightning::new)); // No Warden-specific capability is required.
 
-        // Event snapshots can be logged without retaining players/worlds.
-        BossEncounterEvents.STARTED.register(encounter -> LoggerFactory.getLogger("clockwork_lightning_example")
-                .info("Encounter activated: {} ({})", encounter.name(), encounter.bossId()));
     }
 
-    /** Holds only a participant UUID and timing state. Native damage is routed
-     * through the core so its eligibility, hit notifications and rotation apply. */
+    /** One bounded UUID/mark map per execution. All targets share the warning,
+     * repeat cadence and recovery; each gets one native damage attempt per round. */
     private static final class Lightning implements BossAction {
-        private UUID target;
-        private long struckAt = -1;
+        private final Map<UUID, Vec3> targets = new LinkedHashMap<>();
+        private boolean active = true;
+        private long lastStrikeAt = -1;
+        private int strikesFired;
+        private boolean selectNextRound;
+        private long selectedAt;
         @Override public void start(BossActionContext context) {
-            if (context.settings().text("target_mode").equals("current"))
-                context.target().filter(ServerPlayer.class::isInstance).map(ServerPlayer.class::cast)
-                        .ifPresent(player -> target = player.getUUID());
-            if (target == null) {
-                var players = context.participants();
-                if (!players.isEmpty()) target = players.get(context.controller().mob().getRandom().nextInt(players.size())).getUUID();
+            selectTargets(context);
+        }
+
+        private void selectTargets(BossActionContext context) {
+            // Within one group, UUIDs are distinct. Random mode can choose a
+            // different group for a later round, including previous players.
+            targets.clear();
+            var pool = new ArrayList<>(context.participants());
+            ServerPlayer primary = context.settings().text("target_mode").equals("current")
+                    ? context.target().filter(ServerPlayer.class::isInstance).map(ServerPlayer.class::cast).orElse(null) : null;
+            if (primary != null) {
+                targets.put(primary.getUUID(), primary.position());
+                pool.removeIf(player -> player.getUUID().equals(primary.getUUID()));
+            }
+            var random = context.controller().mob().getRandom();
+            int count = context.settings().integer("target_count");
+            while (!pool.isEmpty() && targets.size() < count) {
+                ServerPlayer player = pool.remove(random.nextInt(pool.size()));
+                targets.putIfAbsent(player.getUUID(), player.position());
             }
         }
+
+        @Override public void stop(BossActionContext context, StopReason reason) {
+            active = false;
+            targets.clear();
+            // The core closes every owned entity, even if start/tick failed.
+        }
+
         @Override public Result tick(BossActionContext context) {
             long elapsed = context.elapsedTicks();
-            if (struckAt >= 0) return elapsed - struckAt >= 5 ? Result.COMPLETE : Result.RUNNING;
-            ServerPlayer player = target == null ? null : context.level().getServer().getPlayerList().getPlayer(target);
-            if (player == null || !context.isParticipant(player)) return Result.COMPLETE;
-            if (elapsed < context.settings().integer("warning_ticks")) {
-                // A few native particles from the existing action callback; no
-                // additional watcher, task queue, packet protocol or assets.
-                if (elapsed % 5 == 0) context.level().sendParticles(ParticleTypes.ELECTRIC_SPARK,
-                        player.getX(), player.getY() + 1, player.getZ(), 6, .35, .6, .35, .03);
+            if (strikesFired >= context.settings().integer("strike_count"))
+                return elapsed - lastStrikeAt >= context.settings().integer("recovery_ticks") ? Result.COMPLETE : Result.RUNNING;
+            boolean random = context.settings().text("target_mode").equals("random");
+            if (selectNextRound) {
+                selectTargets(context);
+                selectedAt = elapsed;
+                selectNextRound = false;
+            }
+            var level = context.level();
+            var players = level.getServer().getPlayerList();
+            var iterator = targets.entrySet().iterator();
+            while (iterator.hasNext()) {
+                var target = iterator.next();
+                ServerPlayer player = players.getPlayer(target.getKey());
+                if (player == null || !context.isParticipant(player)) iterator.remove();
+                else if (context.settings().bool("track_target")) target.setValue(player.position());
+            }
+            if (targets.isEmpty()) return Result.COMPLETE;
+            long due = lastStrikeAt < 0 ? context.settings().integer("warning_ticks")
+                    : lastStrikeAt + context.settings().integer("strike_interval_ticks");
+            // A fresh random group gets its own full warning. The configured
+            // strike interval is a minimum, not permission for an unmarked hit.
+            if (random) due = Math.max(due, selectedAt + context.settings().integer("warning_ticks"));
+            if (elapsed < due) {
+                if (elapsed % 5 == 0) for (Vec3 mark : targets.values())
+                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK,
+                            mark.x, mark.y + .15, mark.z, 12, .6, .1, .6, .02);
                 return Result.RUNNING;
             }
-            var bolt = EntityTypes.LIGHTNING_BOLT.create(context.level(), EntitySpawnReason.COMMAND);
-            if (bolt == null) return Result.COMPLETE;
-            bolt.setVisualOnly(true); // No fire or duplicate native lightning damage.
-            bolt.snapTo(player.getX(), player.getY(), player.getZ(), 0, 0);
-            context.ownEntity(bolt); // Acquire cleanup before publishing the entity.
-            context.level().addFreshEntity(bolt);
-            struckAt = elapsed;
-            context.damage(player, context.controller().mob().damageSources().mobAttack(context.controller().mob()),
-                    (float) context.settings().number("damage"));
+            // One round per callback. No catch-up strikes after a delayed tick.
+            lastStrikeAt = elapsed;
+            strikesFired++;
+            var boss = context.controller().mob();
+            double radius = context.settings().number("strike_radius");
+            for (var target : targets.entrySet()) {
+                ServerPlayer player = players.getPlayer(target.getKey());
+                if (player == null || !context.isParticipant(player)) continue;
+                Vec3 mark = target.getValue();
+                if (!level.hasChunkAt(net.minecraft.core.BlockPos.containing(mark))) continue;
+                var bolt = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.COMMAND);
+                if (bolt == null) continue;
+                bolt.setVisualOnly(true); // No fire or duplicate native lightning damage.
+                bolt.snapTo(mark.x, mark.y, mark.z, 0, 0);
+                context.ownEntity(bolt);
+                if (!level.addFreshEntity(bolt) || !active) {
+                    bolt.discard();
+                    if (!active) return Result.RUNNING;
+                    continue;
+                }
+                // Another target's mark never adds a second hit to this player.
+                if (player.position().distanceToSqr(mark) <= radius * radius)
+                    context.damage(player, boss.damageSources().mobAttack(boss), (float) context.settings().number("damage"));
+                if (!active) return Result.RUNNING; // Damage may interrupt this scope.
+            }
+            if (random && strikesFired < context.settings().integer("strike_count")) selectNextRound = true;
             return Result.RUNNING;
         }
-        // Scope cleanup discards the owned bolt on completion/interruption even
-        // if a later callback fails. No custom stop method is needed here.
+        // At most 8 targets * 8 rounds = the core's 64 owned-resource limit.
     }
 }
 ```
 
 ## Registration describes the mechanic
 
-`new BossActionType(...)` supplies the unique action ID, editor label, description, setting definitions, required capabilities and factory.
+Start with `new BossActionType(...)`. This is where you give the action its
+unique ID, editor label, description, setting definitions, required
+capabilities and factory.
 
-`BossSetting.number("warning_ticks", ..., 40, 1, 200, true)` means default 40, minimum 1, maximum 200, whole numbers only. Its label and help become editor text and generated comments. `target_mode` supplies a list of choices, so its control becomes a dropdown.
+Take `BossSetting.number("warning_ticks", ..., 40, 1, 200, true)` as an
+example. It starts at 40, accepts whole numbers from 1 to 200, and uses its
+label and help in the editor and generated comments. For `target_mode`, we
+supply a list of choices, so the editor gives it a dropdown.
 
 `Set.of()` declares no Warden-specific animation requirement. The action uses generic boss and participant operations, although today's core backend still controls Wardens only.
 
-`Lightning::new` is the factory: create a fresh `Lightning` instance for every execution. It must not return a shared object containing another boss's target or timer.
+The factory is `Lightning::new`. Every run gets a fresh `Lightning`
+instance, with its own target and timer. Two bosses can use the same action
+without borrowing each other's state.
 
-## The two fields belong to one execution
+## One execution owns its targets and timing
 
-`target` stores a player UUID. `struckAt` starts at `-1`, meaning no strike has happened. After striking, it stores the elapsed action tick at the strike.
+Keep the selected players and their marks in `targets`, a bounded,
+insertion-ordered UUID-to-mark map. Current mode picks its group once.
+Random mode picks a fresh distinct group before each round's full warning;
+the same player can appear again in a later round. `selectedAt` tracks the
+group's warning deadline, and `lastStrikeAt` keeps the minimum spacing
+between rounds.
 
-Each instance has its own fields, so two bosses can run independent lightning executions. The class's `private static` declaration does not make its instances or fields shared; it avoids implicitly retaining an enclosing addon object.
+On each `tick()`, resolve those UUIDs through the current player list and
+remove anyone who left or is no longer eligible. Follow target updates the
+remaining marks. Random selection waits until the next round to change the
+group; it won't swap players during a warning. Each round creates a
+visual-only bolt at each mark and attempts damage on that mark's player
+only. Overlapping marks don't add extra hits.
 
-## Start chooses a player
+For a concrete example, two targets and three rounds produce up to six
+bolts: `strike_count` counts rounds per target. The maximum of eight targets
+and eight rounds uses the core's 64 owned resources. If a callback is late,
+attempt one round and record the actual elapsed tick. Don't fire a burst
+of missed rounds to catch up.
 
-`start(context)` first attempts the current native target when `target_mode` is `current`. It accepts only a player from the context's validated target result.
-
-If no player was selected, it picks a random eligible arena participant. That fallback also provides random mode. It stores the UUID and lets `tick()` handle an empty target pool.
-
-The warning follows the selected player for this execution. The action doesn't pick someone new on every update.
-
-## Update checks eligibility and timing
-
-`tick(context)` reads elapsed game time. If a strike already happened, it waits until five ticks have elapsed since that strike, then returns `COMPLETE`.
-
-Otherwise it resolves the stored UUID through the server's current player list. If the player is missing or no longer eligible, the action ends without a strike. `isParticipant(player)` rechecks life, dimension, connection, arena position and target eligibility at use time.
-
-While the warning is running, six native electric-spark particles appear every five ticks. `RUNNING` keeps the execution alive. This uses the existing boss AI callback; it starts no extra watcher, scheduled task or custom particle network protocol.
-
-## The bolt is a visual
-
-After the warning, the code creates a native lightning entity and marks it visual-only. That avoids normal lightning fire and a second native lightning damage hit.
-
-It places the bolt at the player's current position, not the position captured when warning began. The UUID is resolved again each update, so disconnecting or leaving the arena can cancel the strike.
+Visual-only native bolts do not create fire or native lightning damage. The selected player can dodge a fixed mark by leaving `strike_radius`. Native defenses and damage vetoes still apply.
 
 ## Ownership comes before publication
 
-`context.ownEntity(bolt)` registers the temporary bolt before `addFreshEntity(bolt)` exposes it to the world. If a later step fails or the boss is interrupted, ownership is already established.
+Register the temporary bolt with `context.ownEntity(bolt)` before calling
+`addFreshEntity(bolt)`. That way the core already owns it when it enters the
+world. If the next step fails or the boss gets interrupted, cleanup can still
+find the bolt.
 
-The scope excludes the bolt from native persistence and discards the exact loaded entity during cleanup. It does not search unloaded chunks. Use this ownership for temporary entities. It isn't a system for persistent summoned minions.
+The scope keeps the bolt out of native persistence and discards that exact
+loaded entity during cleanup. It won't search unloaded chunks. Use this for
+temporary entities like our bolt; persistent summoned minions need a
+different lifecycle.
 
 ## Damage uses the core helper
 
-`context.damage(...)` rechecks participant eligibility and calls native server damage using a mob-attack damage source. Armor, invulnerability and another mod's damage veto remain relevant.
+Use `context.damage(...)` for the hit. It checks participant eligibility
+again, then calls native server damage with a mob-attack source. Armor,
+invulnerability and another mod's damage veto still apply.
 
 The helper emits an accepted-hit notification when applicable and reuses existing voice/target-rotation handling. The action decides when it's complete, without needing access to `ClockworkBossManager` or private encounter state.
 
-The return value from `tick()` after the attempt is still `RUNNING`; the five-tick visual hold handles completion. If damage triggers an interruption, the runtime's ownership check prevents this old execution from advancing a new subphase.
+The return value after a strike remains `RUNNING`. It may schedule the next strike, or finish after the configured recovery, whose minimum is five ticks. If damage triggers an interruption, the runtime's ownership check prevents this old execution from advancing a new subphase.
 
 ## Stop and cleanup
 
-This example doesn't need to override `stop()`. The interface supplies an empty default, and the scope already owns its only temporary world resource: the bolt.
+In `stop()`, mark this execution inactive and clear its target map. The core
+still handles world cleanup for up to 64 bolts. The inactive flag matters in
+the multi-target loop: if a damage callback interrupts the action, stop that
+loop immediately.
 
-During warning, interruption means the strike never happens. After bolt creation, closing the action runs entity cleanup. A phase change, reload, death, removal, unload or shutdown closes the same scope. Runtime failures also attempt cleanup and leave that execution stopped until a transition or reload.
+If the action is interrupted during the warning, that strike never
+happens. If the bolt already exists, closing the action cleans it up.
+Phase change, reload, death, removal, unload and shutdown all close the
+same scope. A runtime failure also attempts cleanup and leaves that
+execution stopped until a transition or reload.
 
 An addon changing another temporary resource would register restoration with `onCleanup(...)` before making the change. Crash recovery for persistent world mutations requires more than a callback; see [API reference](API-Reference).
-
-## The activation listener is separate
-
-The `BossEncounterEvents.STARTED.register(...)` line observes encounter activation and logs its name and UUID. It does not run the lightning action or select a subphase.
-
-The supplied snapshot contains values and IDs rather than retaining a world or player. Events are short synchronous notifications, not permission/veto hooks. An unload-ending notification must not be treated as boss death or awarded as a death reward.
 
 ## Build and install the example
 
@@ -213,15 +323,21 @@ bash ./gradlew jar sourcesJar
 bash ./gradlew -p examples/lightning-addon jar sourcesJar
 ```
 
-These commands compile/package without running tests. The example reads the core's `mod_version` and `archives_base_name` from its `gradle.properties`, then selects that exact jar under `../../build/libs/`. A missing matching jar stops the build rather than selecting an older one. The addon is written under `examples/lightning-addon/build/libs/` and never bundles the core.
+These commands compile/package the example without running tests. The
+shared build script uses the core jar named by `gradle.properties`, or the
+exact jar you supply through `clockworkCoreJar`, and checks its API metadata.
+If that matching jar is missing, the build stops. It won't pick an older one
+for you. Find the addon under `examples/lightning-addon/build/libs/`; the
+core isn't bundled inside it.
 
 Install the latest development core and example addon on the server. Install the matching core client where you want the editor and enhanced boss presentation; this example needs no addon client installation. With the latest optional-client server source, players without the core client can also see its native particle warning and lightning. Mixed-client gameplay remains untested. Restart, edit a template from a modded client, add a subphase and select **Example lightning**, then Save and Reload saved.
 
-Current source identifies addon **0.1.8** and pins its runtime dependency to the core version used to compile it, currently **`0.3.0-beta.6`**. Build the matching core first, then the addon, and inspect the actual jar metadata. Earlier addon 0.1.3 packaging against core 0.2.0 on 2026-10-12 is historical evidence, not verification of this later source. Run [the lightning playtest](Playtest-Checklist#lightning-example-addon) for the pair you install.
+Current source identifies addon **0.3.0**. The shared build reads the selected core jar's metadata and pins its exact version. Keep the core 0.2.2 and 0.3.0-beta.12 sets separate. **Private candidates:** these source changes have not had native Minecraft/editor acceptance. Prior addon results apply to the previous versions. Compilation and packaging status is recorded with the new delivery artifacts; it is not gameplay evidence. See [all settings](Attack-Addon-Settings) and [the other optional attacks](Attack-Addons).
 
 ## Configure it in a phase
 
-This is a partial object to merge into an existing template, not a complete replacement:
+Add this partial object to an existing template. It shows the phase settings
+for our action; don't replace the whole template with it:
 
 ```json
 {
@@ -233,7 +349,13 @@ This is a partial object to merge into an existing template, not a complete repl
           "action_settings": {
             "warning_ticks": 40,
             "damage": 8,
-            "target_mode": "current"
+            "target_mode": "current",
+            "strike_radius": 2,
+            "track_target": false,
+            "strike_count": 1,
+            "strike_interval_ticks": 10,
+            "recovery_ticks": 5,
+            "target_count": 1
           }
         }
       }
@@ -254,6 +376,33 @@ Existing sequential/random order and optional roar interludes still apply. Retur
 6. Compile/package against the matching development core.
 7. Use an isolated instance to check both successful execution and interruptions before distribution.
 
-Runtime checks should include two bosses at once, no eligible player, target exit/death/disconnect, phase change during warning, reload, removal, chunk unload/restart and another mod rejecting damage. Confirm editor fields and invalid-save behavior with the addon installed only on the server. These checks remain pending for the current example.
+Then test what happens when the fight doesn't go as planned. Try two bosses
+at once, no eligible player, target exit/death/disconnect, a phase change
+during warning, reload, removal, chunk unload/restart and another mod
+rejecting damage. With the addon installed only on the server, check the
+editor fields and rejection of invalid saves too. These checks remain
+pending for this example.
 
 For exact signatures, stop reasons, capabilities and field limits, continue to [API reference](API-Reference).
+
+## Beta.12: voice lines and explicit roars
+
+These core features require **0.3.0-beta.12 on server and modded clients**. They are not added to the released 0.2.2 core. The 0.2.2 addon pack contains the combat changes only.
+
+Every subphase has an optional `voice_line` object next to `type` and `action_settings`. Its file is a lowercase OGG Vorbis basename in that template's `sounds/` folder, separate from the random hit `sounds/voice-lines/` catalog. The cue is attempted once when the action starts, not once per target/strike/volley. Blank `file` disables it. `volume` is 0-4 (default 1), `pitch` 0.5-2 (default 1), and `range` 0-512 (default 0, automatic arena sound distance). Missing/null values use these declared defaults, not parent-phase values.
+
+```json
+{
+  "type": "clockwork_lightning_example:lightning",
+  "voice_line": {"file": "lightning.ogg", "volume": 1, "pitch": 1, "range": 0},
+  "action_settings": {"target_mode": "random", "target_count": 2, "strike_count": 3}
+}
+```
+
+The cue uses the existing validated audio cache, native volume controls and bounded media delivery. It shares the boss's one-voice gate: a boss already speaking skips a new cue rather than overlapping. Pending file/delivery work is cancelled when its action closes; a clip already playing may finish. No filesystem read or directory scan runs in the action's tick.
+
+Automatic **Roar between** controls and interludes are removed in beta.12. Add an explicit **Roar** subphase wherever it belongs in the sequence, then set **Action settings -> Sound filename**, volume, pitch and range. A blank roar filename keeps the native roar. Legacy `roar_between_subphases` and separate `roars` data are preserved on save/export but ignored by this beta; they are not silently converted or deleted. Existing 0.2.2 behavior is unchanged.
+
+Native editor definitions and the exported schema include these fields. The separately hosted beta Workshop needs the matching schema, controls and compatibility metadata before it can be claimed ready for beta.12; its handoff is prepared separately. No website deployment is part of this source update.
+
+</details>

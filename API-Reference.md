@@ -1,6 +1,32 @@
 # API reference
 
-Start with [Addon API](Addon-API) for the basics, or follow the [Lightning addon walkthrough](Lightning-Addon-Walkthrough) to see a complete example. This page is the reference for the current development API.
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+The reference below retains earlier version-specific details. For this beta's
+current editor and transferable assets, start with [Libraries](Libraries-and-Assets),
+[the editor](In-Game-Editor) and [portable boss projects](Portable-Boss-Projects).
+Use the installed build's schema, action catalog and permission checks when
+authoring or integrating an addon. The action API remains experimental and
+requires exact-core compatibility. [Testing](Compatibility-and-Testing)
+records the current beta evidence and its limits.
+
+## Build.23 shared-library authoring boundary
+
+The full server JAR exposes the versioned
+[shared-library HTTP API](Shared-Library-HTTP-API). The client companion
+contains editor metadata/defaults but does not serve HTTP. Advertised
+`shared_libraries` version 1 and its authoring version 1 are separate from
+the experimental Java action API revision.
+
+Build.23 changes the native skin picker, not build.22's route or setting
+definitions. Managed Warden skin aliases retain strict identity/revision
+checks and asset-owned Save/Trash semantics. Detached preview compilation
+does not start an action, change world state or save a template.
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
+Use this page when you need an exact method, setting or limit in the current development API. Start with [Addon API](Addon-API) if you're new to it, or follow the [Lightning addon walkthrough](Lightning-Addon-Walkthrough) to see the pieces working together.
 
 ## Status and scope
 
@@ -118,10 +144,7 @@ pending.
 The server rebuilds and validates action changes against its own catalog; a
 client cannot replace descriptors. Virtual catalog fields are never saved.
 
-Generated file comments group setting descriptions above `action_settings`,
-including defaults and limits. An addon that opens files or accepts identifiers
-must implement its own domain validation; a bounded text field alone does not
-validate a filesystem path or authorize access to it.
+Generated comments put setting descriptions, defaults and limits above `action_settings`. If your addon opens files or accepts identifiers, add the checks that operation needs. A text field with a length limit doesn't tell you whether a filesystem path is valid or whether the addon should access it.
 
 ### Development source: template schema export
 
@@ -282,8 +305,8 @@ dropdown fields, uses native warning particles and a visual-only lightning bolt,
 and routes damage through the encounter context. It has no mixins or client
 entrypoint and is not bundled or automatically installed with the core.
 
-Current example source identifies addon **0.1.8** and reads the core build's configured version/archive name. Its runtime dependency pins that exact version, currently **0.3.0-beta.6**. This is not a new addon packaging/runtime result. Rebuild the addon after changing core
-versions. See [the lightning checks](Playtest-Checklist#lightning-example-addon)
-for registration, editor integration, execution and cleanup.
+The current lightning example is **0.2.1**, with fireball/skull/baby-zombie addons **0.1.1**. The shared build pins the selected core jar's exact version, targeting **0.2.2** or private **0.3.0-beta.10**. Compilation and packaging passed for both exact-core build sets. Gameplay, native editor, reflection, interruption and mixed-client checks remain pending. See [Attack addons](Attack-Addons), [their settings](Attack-Addon-Settings) and [the lightning checklist](Playtest-Checklist#lightning-example-addon).
 
-Earlier verification recorded core/client and independent addon compilation in the Java 25 / Minecraft 26.3 environment. The later beta.6 core checkpoint has native lifecycle checks, but does not establish a newly built addon 0.1.8, server-only addon editor interaction, real multiplayer or a second mob adapter. Inspect the actual installed pair and run the addon checklist. Earlier 0.1 release results do not cover this API.
+Earlier compilation results belong to the earlier addon revision. The current configurable sources and generated documentation are a separate candidate. Native beta.6 lifecycle results remain historical core evidence and do not verify these addon revisions, real multiplayer or a second mob adapter.
+
+</details>

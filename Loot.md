@@ -1,6 +1,20 @@
 # Loot
 
-You can set rewards for templates and presets on the **Loot** page in version 0.1. Choose **Entry editor** for built-in item rewards, or **Datapack table** for a server loot-table ID.
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+The reference below retains earlier version-specific details. For this beta's
+current editor and transferable assets, start with [Libraries](Libraries-and-Assets),
+[the editor](In-Game-Editor) and [portable boss projects](Portable-Boss-Projects).
+Use the installed build's schema, action catalog and permission checks when
+authoring or integrating an addon. The action API remains experimental and
+requires exact-core compatibility. [Testing](Compatibility-and-Testing)
+records the current beta evidence and its limits.
+
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
+Want the boss to drop a few diamonds, or use a loot table you've already made? Version 0.1's **Loot** page lets you set rewards on templates and presets. Choose **Entry editor** for built-in item rewards or **Datapack table** for a server loot-table ID.
 
 Enable loot, choose the reward source, and decide whether to keep or replace vanilla table drops. Missing loot sections stay disabled.
 
@@ -20,7 +34,7 @@ Basic entries give players **default items**. You can't edit advanced enchantmen
 
 ## Use a datapack table
 
-Choose **Datapack table** and enter the server loot-table ID in the Loot page. Configure enabled state and the keep/replace-vanilla-drops option, then Save and Reload saved as appropriate.
+Choose **Datapack table** on the Loot page and enter your server loot-table ID. Enable it, choose whether to keep or replace vanilla drops, then Save. Use Reload saved when you want those saved settings applied to a loaded boss.
 
 You can switch sources without deleting your existing datapack IDs, entries, or unrelated extension data. That lets you try the other setup and keep what you already have.
 
@@ -73,7 +87,7 @@ Use `"vanilla_drops": "keep"` if you want to retain the vanilla table drops as w
 
 ## When rewards run
 
-Native rewards run once when the boss's death is committed. An empty reward list skips native table/context construction. Invalid saves retain the previous file.
+Rewards roll once when the boss actually dies. If the reward list is empty, the mod skips building the native table and context. An invalid save leaves the previous file intact.
 
 Changing a preset only affects templates you copy from it afterward. To test loot, save and reload your active template, then actually kill its boss.
 
@@ -82,3 +96,5 @@ Changing a preset only affects templates you copy from it afterward. To test loo
 Use the field limits shown by the editor and its validation feedback. Version 0.1 bounds numeric text, precision, and exponents before formatting or arithmetic. Extreme imported percentages still appear in compact form, but invalid edits aren't saved.
 
 The searchable entry editor is available in 0.1. You do not need a datapack just to add ordinary item quantities and chances.
+
+</details>

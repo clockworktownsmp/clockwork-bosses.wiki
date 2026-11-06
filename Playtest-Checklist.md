@@ -1,4 +1,106 @@
-# Clockwork Bosses playtest checklist
+# Beta playtest checklist
+
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+Use matching build.23 JARs and a disposable encounter. Record the installed
+client/server build, selected template, model and shader setup with the results.
+
+## Create and save
+
+- [ ] Create a template from **Templates → New**, wait for the initial catalog,
+  Save once, close and reopen. Cancel a separate unsaved draft.
+- [ ] Duplicate a template and create a boss from a preset. Confirm independent
+  moves/assets and the intended copied settings.
+- [ ] Verify a new boss uses Radius 32 and a sparse legacy arena retains Box.
+- [ ] Compare saved spawn with the optional `here` suffix. Quote a name that
+  literally ends in `here`.
+
+## Build the encounter
+
+- [ ] Save/reopen a move and a boss-specific sequence entry override, reorder
+  the shared sequence and check the same entry keeps its customization.
+- [ ] Check attack animation Inherit/None and all three triggers on the selected
+  rig. Compare charge timing, reach, damage and attack counts with the intended
+  ordinary attack settings.
+- [ ] Save an animation name, equipment, prop position and rotation keys.
+  Confirm the saved hand, joint or model-root frame after reopen.
+- [ ] Apply and cancel each emergence preset, including Portal clipping,
+  then save/reopen the template.
+- [ ] Check Native dust on a new move, blank shape and added emitter. Select
+  the intended deterministic style explicitly when testing particle contact.
+- [ ] Check late joins, reload, phase/target change, removal, chunk unload and
+  disconnect for stale animation, props, particles and audio.
+
+## Models and controlled props
+
+- [ ] Check model facing, body, sockets and attached props together. Preview
+  props with the visibility toggle.
+- [ ] For an opt-in damaging prop cue, check readiness, damage windows,
+  repeat-hit rules, low-sweep jump clearance and captured throw release.
+- [ ] Check supported continuous motion and rejection messages for STEP jumps,
+  open loops, problematic quaternion blends and excessive motion.
+- [ ] Check trail cuts on missing/changed/teleported anchors and released
+  particle birth frames in preview and the live encounter.
+
+## Media, transfer and graphics
+
+- [ ] Preview sound in the library and effect editor, pause/replay, cancel and
+  reopen. Confirm the expected music/voice category.
+- [ ] Export, inspect and import a `.cwboss` under a fresh name. Check exact
+  media references, shared animation copies and sequence sound overrides.
+- [ ] Exercise a stale revision, a changed package and an in-use asset error
+  without discarding another administrator's edit.
+- [ ] Use a supported shader setup. Compare the model's materials, fade,
+  emergence, outline and transparency with the expected appearance.
+
+The documented two-player multiplayer pass remains deferred. Broader pack,
+latency and performance results require their own recorded runs. See
+[Compatibility and testing](Compatibility-and-Testing).
+
+## Native build.23 skin-library round trip
+
+- [ ] On custom texture/Library storage, open **Library…**, inspect named
+  previews, choose a compatible independent Warden skin and **Use skin**.
+- [ ] Save/reopen the boss and reload a loaded encounter. Confirm the saved
+  PNG reference resolves to the selected asset; a missing library image must
+  not silently borrow a template-local PNG.
+- [ ] Check blocked wrong-model, owned, deleted/unavailable and invalid-name
+  choices without changing the boss draft.
+- [ ] Park an unsaved boss draft, save a new library skin elsewhere and resume.
+  Confirm the catalog refreshes while the draft fields and stale-revision
+  protection remain intact.
+- [ ] Edit a native move/animation through the shared asset editor. Check
+  child Apply, parent Save, Escape/Cancel and catalog refresh on reopen.
+
+## Reviewed local web candidate
+
+- [ ] On Boss Sheet, setup/skin and library model previews, check the selected
+  GLB/Warden setup and default-visible props. Camera/playback/Show equipment
+  controls must leave the template unchanged.
+- [ ] Preview an authored clip with equipment/effects, scrub fractional times,
+  pause and seek backward. Change owner/model/media and close the preview;
+  check cleanup, late responses and context recovery in an actual browser.
+- [ ] Apply/Cancel GLB/JSON prop metadata into a private parent draft. Test
+  invalid fields and parent/revision changes. Confirm shared Save is separate.
+- [ ] Customize a linked sequence, Cancel and compare unchanged bytes; then
+  Apply, save/reopen, reorder stable IDs, Inherit and Reset. Confirm the shared
+  library document stays unchanged unless its own confirmed Save is used.
+- [ ] Use [the 12-row intake matrix](Libraries-and-Assets#library-import-and-drop-coverage).
+  Check that shared-library Browse/drop sends bytes for server inspection,
+  then requires reviewed independent-copy confirmation to install. Check
+  legacy raw-file staging separately: Upload for Music/Sound/Skin and Inspect
+  for Move. Exercise rejected types/limits, cancellation and stale revisions.
+- [ ] Check JSON prop textures in Minecraft; the web notice is the approved
+  beta boundary. Keep GLB materials and Warden native cues separate.
+
+These are **checks to perform**, not recorded passes. The final local capture
+and its bounded default-Warden browser observation are recorded in
+[Testing](Compatibility-and-Testing). Authenticated library/GLB/owner workflows,
+broader Canvas2D/WebGL pixels, context loss, GPU/shader, Minecraft gameplay,
+deferred multiplayer and measured performance remain separate acceptance work.
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
 
 ## Current development: build.14 move checks
 
@@ -617,3 +719,5 @@ Use matching beta.9 jars and a disposable world. These are human acceptance chec
 - [ ] **Failure paths.** Use disposable copies for stale revisions, denied permissions and a failed backup. **Pass:** the file isn't silently replaced or repaired; the error identifies the failed update.
 
 Connected Save/Publish clicked through a real authenticated browser remains separate from API checks. Don't mark Windows, full modpack, multiplayer or addon compatibility passed from the isolated candidate report.
+
+</details>

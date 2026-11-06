@@ -1,5 +1,18 @@
 # Phases and subphases
 
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+Open **Phase moves** to decide what the boss does during that phase, using
+sequential or passive actions. Shared sequences expand into stable entries,
+so a boss-specific patch keeps following its entry. Attack animations inherit
+from the boss, then the phase, then the active move or resolved sequence entry. [Moves and sequences](Moves-and-Sequences)
+covers the current workflow and [attack bindings](Saved-Models-and-Animations#attack-animation-bindings)
+explains presentation choices.
+
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
 ## Build.14: author with Move sequence
 
 In current development, **Move sequence** is the editor name for a phase's
@@ -239,3 +252,5 @@ Automatic **Roar between** controls and interludes are removed in beta.12. Add a
 Native editor definitions and the exported schema include these fields. The separately hosted beta Workshop needs the matching schema, controls and compatibility metadata before it can be claimed ready for beta.12; its handoff is prepared separately. No website deployment is part of this source update.
 
 This section describes an uncommitted beta.12 candidate. Earlier published-version behavior and historical checks elsewhere on this page apply to their original versions. Current compilation/package evidence and unrun native acceptance are recorded with the candidate.
+
+</details>

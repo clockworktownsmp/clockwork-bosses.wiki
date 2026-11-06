@@ -1,4 +1,55 @@
-# Effects and typed action fields — development build.14
+# Effects and typed action fields
+
+**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+
+## Staged beta: animation authoring is separate from effect motion
+
+The build.14 statement below that custom animations are future work describes
+that older checkpoint. Staged source now has a Warden animation workbench,
+shared clips and a saved-model route. Warden setup props are preview context;
+imported GLBs use a matching rig and separate model-bound editor.
+See [saved models and animations](Saved-Models-and-Animations).
+
+## Staged animated attachments and trails
+
+Animated attachments let cosmetic effects follow a sampled body frame or prop
+socket. The attachment settings reject contact damage. A damaging weapon uses
+the explicit damage window on its prop cue.
+
+Trails draw from sampled anchor history. They start a new segment when the
+prop, rig or anchor changes, when the anchor disappears or teleports, or
+when a late-joining client lacks the earlier samples. Released particles keep
+the frame captured at birth. The timeline preview supports scrubbing through
+the sampled history.
+
+Focused headless checks cover attachments, props and sockets, cylinders, and
+the wider particle, movement, timeline and shape contracts. Native presentation,
+multiplayer and GPU acceptance are pending. Live imported GLB bodies and
+their adapter for controlled prop damage and throws are staged. Imported
+contact requires exact rig and revision checks and bounded continuous motion.
+See [staged weapon hits and visual props](Saved-Models-and-Animations#staged-weapon-hits-and-visual-props).
+
+## Reviewed local combined preview
+
+The beta web scene composes the selected body, persistent equipment,
+authored attachments, detached throws and cosmetic effects in one retained
+scene. Camera-only redraw does not advance time or resample the animation.
+That preview doesn't run native AI, world lighting, collision, accepted
+damage or Minecraft sound events. Read
+[Previewing models and effects](Previewing-Models-and-Effects) before treating
+the local source/fixture result as a game result.
+
+<details>
+<summary>Earlier version reference and checkpoint notes</summary>
+
+For the **beta.10 build.1 development particle overhaul**, see
+[the native particle source guide](In-Game-Editor#development-particle-sources-beta10-build1).
+Sources compile once into ordinary particle nodes; the existing action scope
+owns interruption cleanup. Sprite sheets reuse the client texture cache and
+per-particle UVs. Sources create no server entities. The five-source-per-shape,
+256-particle-per-source and 1024-live-damaging-particle whole-move bounds apply.
+API/catalog readers need the matching beta.10 decoder for field-local references.
+This is not a public 0.2.2 or hosted Workshop update.
 
 For the newer native stage, see [Surface layers and easing (beta.4)](Surface-Layers-and-Easing). The build.14 reference below remains historical.
 
@@ -650,3 +701,5 @@ Keep the full/companion build and addon set matched. The dev site admits builds
 12/13/14; a compatible website doesn't install jars. Existing stable 0.2.2 and
 beta 0.3.0 guidance stays separate. Windows/NVIDIA/Iris/shader behavior, human
 listening, hosted-owner edits and performance require their own results.
+
+</details>
