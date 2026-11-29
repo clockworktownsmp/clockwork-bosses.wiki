@@ -1,6 +1,15 @@
 # Workshop troubleshooting
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current development is not yet admitted by the builder
+
+The supplied native beta.17 build.5 is newer than both hosted declarations.
+Dev admits beta.8 build.2; beta Workshop rc.3 admits beta.13 builds 23/24.
+An unsupported-version message is expected for beta.17. This documentation
+publication does not change it. Use the native editor and keep the installed
+server's state intact; don't change identities or bypass the gate to force it.
+Older recovery/login steps below keep their original admitted-version scope.
 
 The reference below retains earlier version-specific details. For this beta's
 current editor and transferable assets, start with [Libraries](Libraries-and-Assets),

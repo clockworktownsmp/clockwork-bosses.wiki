@@ -1,6 +1,56 @@
-# Beta playtest checklist
+# Development playtest checklist
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+These are checks to perform for your encounter, not a list of fresh passes.
+Keep the server/client versions and installed addons in the record.
+
+## Create and save
+
+- [ ] Use the matching beta.17 build.5 full server and full/companion client.
+- [ ] Open Templates → New; try the starter, a preset and a selected default.
+- [ ] Check spawn/trigger/arena dimensions and placement. A trigger is not
+  automatically the player-support arena.
+- [ ] Reset one wizard settings page and confirm other-page inputs remain.
+- [ ] Review, Create boss, Open template editor, edit and Save; reopen/reload.
+- [ ] Check source-revision conflicts and invalid media without losing drafts.
+
+## Libraries and audio
+
+- [ ] Exercise the vertical category rail, action rows, search, views,
+  Location, Drafts and Refresh at the GUI scale you intend to use.
+- [ ] Select Voice/Music before Browse/review, Confirm, then reopen exact saved
+  audio. Verify .OGG and folder navigation. Test cancel before confirmation.
+- [ ] Check finite byte/duration limits and corrupt/non-Vorbis rejection.
+- [ ] Select the saved reference on the boss, Save and Reload saved separately.
+- [ ] Exercise shared Apply/Save, per-boss overrides, missing references and
+  portable export/import without rewriting the original shared assets.
+
+## Animation and effects
+
+- [ ] Trim versus move an object bar; check keys, bounds, Show hidden and reopen.
+- [ ] Key opacity, layer blending and full/zero/fractional appearance on native
+  parts, Root, props and imported mesh groups. Check the next ordinary actor.
+- [ ] Verify that hidden surfaces do not silently change explicit move damage.
+- [ ] Check animation on an older/high-world-age world with the intended rig.
+- [ ] Set Randomness ranges, disable/re-enable, preserve legacy variation and
+  inspect additional emitter/explosion settings independently.
+- [ ] Enable Ground collision; test stone/slabs/walls/water, moving/released
+  emitters, cold seeks, contact/expiry and unloaded-chunk boundaries.
+- [ ] Edit a secondary shape with animation cues, Apply/Cancel, Save and reopen.
+- [ ] Test painted glow with the intended eyes/brows/pupils and resource packs.
+
+## Acceptance remains versioned
+
+The recorded build.5 native import/wizard smoke and adapter/parity checks are
+focused results. They do not replace a full regression, actual multiplayer,
+GPU/shader/context-loss or measured performance pass. Multiplayer requiring
+other players remains deferred. Earlier compatibility results keep their
+original builds. Hosted builders still do not admit beta.17; don't synthesize
+owner acceptance from a documentation deployment.
+
+<details>
+<summary>Published beta.13 build.23 reference and earlier history</summary>
 
 Use matching build.23 JARs and a disposable encounter. Record the installed
 client/server build, selected template, model and shader setup with the results.
@@ -719,5 +769,7 @@ Use matching beta.9 jars and a disposable world. These are human acceptance chec
 - [ ] **Failure paths.** Use disposable copies for stale revisions, denied permissions and a failed backup. **Pass:** the file isn't silently replaced or repaired; the error identifies the failed update.
 
 Connected Save/Publish clicked through a real authenticated browser remains separate from API checks. Don't mark Windows, full modpack, multiplayer or addon compatibility passed from the isolated candidate report.
+
+</details>
 
 </details>

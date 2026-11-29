@@ -1,6 +1,58 @@
-# Clockwork Bosses beta
+# Clockwork Bosses development
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+Let's build a boss. Start with the native creation wizard, get a small fight
+working, then add your models, moves, music and rewards. This wiki follows the
+supplied **0.3.1-beta.17+build.5** development build. Its version name contains
+beta, but promotion to the official beta is still waiting on Modrinth.
+
+1. [Install matching server and client JARs](Installation-and-Quick-Start).
+2. [Create a boss](Creating-a-Boss) from the starter, a preset or your server default.
+3. Give it [phases and moves](Moves-and-Sequences), then try the encounter.
+4. Add [animation visibility and opacity](Animation-Visibility-and-Opacity)
+   and [particle randomness or ground collision](Particle-Randomness-and-Ground-Collision).
+5. [Import the right audio category](Sounds-and-Music#current-development-audio-import),
+   save your boss, reload saved settings and [playtest it](Playtest-Checklist).
+
+The libraries now run down the left side. New/Import/Export and Organize sit
+above the browser. Reusable assets offer Duplicate and Trash/Restore;
+template libraries use Hide/Show, and Presets offer Create boss. Search, Drafts and Refresh
+share their own row. [Libraries and assets](Libraries-and-Assets#current-native-library-layout)
+shows where things moved.
+
+## Native version and hosted builder are separate
+
+Reading this [development wiki](https://dev.clockworkboss.com/wiki/) does not
+make the hosted builder compatible with the new core. Dev currently admits
+only **0.3.1-beta.8+build.2**. Beta Workshop **0.3.1-rc.3** admits
+**0.3.1-beta.13+build.23** and **build.24**. Neither declaration admits
+beta.17 build.5. Use the matching native editor for this development build;
+don't bypass an unsupported-version message. [Workshop](Workshop) explains
+the boundary and [Versions](Versions-and-Release-Status) lists the surfaces.
+
+Public [0.2.2](https://workshop.clockworkboss.com/wiki/) and the
+[published beta wiki](https://beta.clockworkboss.com/wiki/) remain separate.
+Existing presets keep their saved values. The ready-to-fight starter uses a
+16-block proximity trigger; the boss-bar/player-support arena is a separate
+setting, normally a 32-block Radius for a new template.
+
+## What's new since the earlier wiki
+
+- Native creation wizard, per-page resets, a selected server default and a
+  direct route into the full editor after creating the boss.
+- Vertical library navigation, revised actions/search/drafts and an OGG-only
+  audio Browse list. Music review and Confirm now use the same chosen category.
+- Per-object animation windows and keyed opacity, including native EMF body parts.
+- Ground collision and per-property Randomness ranges for particles.
+- EMF/ETF coexistence, painted-glow face overlays, smoother custom animation
+  at high world ages, secondary-shape validation and bounded effects fixes.
+
+[Compatibility and testing](Compatibility-and-Testing) records what was checked
+and what still needs players, native graphics or performance testing.
+
+<details>
+<summary>Published beta.13 build.23 reference and earlier history</summary>
 
 Let's build a boss. Start with a template, give it a model and some moves,
 then place the encounter in your world. You can start small and build up the
@@ -193,5 +245,7 @@ walks through a tracking projectile-style Effect. [Effects and typed action fiel
 keeps the advanced controls and experimental API limits together. Development
 Workshop publication doesn't install a Minecraft jar or turn this into stable
 0.2.2. Older checkpoint results remain tied to their original artifacts.
+
+</details>
 
 </details>

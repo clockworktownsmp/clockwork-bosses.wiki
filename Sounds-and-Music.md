@@ -1,6 +1,37 @@
 # Sounds and music
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current development audio import
+
+Let's choose the category before choosing the file. Open **Sounds → Import…**,
+set **Category: music** for a long track or **voice** for a short clip, then
+Browse or drop one supported file into that armed import screen.
+
+1. Browse through folders and choose an `.ogg` file. Uppercase `.OGG` is shown
+   too; unrelated files are filtered from this sound/music Browse list.
+2. Wait for inspection and read the detected asset/category. Nothing is
+   installed merely by reviewing it.
+3. Choose **Confirm import**, wait for the result, then reopen the saved library item.
+4. Select that library reference on the boss and Save it. Reload saved settings
+   separately for an encounter that is already loaded.
+
+| Category | Existing compressed-byte ceiling | Existing duration ceiling |
+| --- | --- | --- |
+| Voice / short effects | 1 MiB minus 1 KiB protocol allowance | 30 seconds |
+| Music | 8 MiB minus 1 KiB protocol allowance | 600 seconds / 10 minutes |
+
+Use complete mono/stereo **OGG Vorbis**, not Opus renamed to `.ogg`. Build.5
+does not raise these limits. It fixes category handling in both inspection
+and confirmation, so a music track is not incorrectly checked as a short
+voice clip. Full decoding and final publication validation remain in the
+server's shared audio store.
+
+Changing the category discards the review; select and inspect the file again.
+If an upload's final state is uncertain, refresh/reopen the library before
+retrying. Update the **full/server JAR** as well as the client. A companion-only
+update cannot repair an old server's importer. Hosted web raw Upload and
+Import independent copies remain their older, separately admitted workflows.
 
 Start in **Sounds** when you want to hear a clip, voice list or music playlist.
 Preview, pause, replay or stop it there, then choose where it belongs on the

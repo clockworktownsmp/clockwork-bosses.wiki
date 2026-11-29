@@ -1,6 +1,18 @@
 # Make a tracking fireball
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Use the current native editor
+
+Use the supplied matching full/server and full-or-companion client. The
+current libraries are in the left rail. **Moves → New → Scripted Moves**
+opens the effect authoring route; apply the child move settings to its asset
+draft, then use parent Save. Reopen and test the saved encounter.
+
+The worked recipe and JSON below keep their original build labels and exact
+bytes. New particle Randomness and Ground collision are opt-in; they are not
+silently added to that recipe. The old hosted matching-version sentence is
+historical: neither current hosted builder admits beta.17 build.5.
 
 Use **Moves → New → Scripted Moves** and the travelling elemental sphere
 pattern to build a reusable tracking effect. Saved moves can be customized per

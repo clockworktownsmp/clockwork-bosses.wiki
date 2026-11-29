@@ -1,6 +1,6 @@
 # Player support
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
 
 The reference below retains earlier version-specific details. For this beta's
 current editor and transferable assets, start with [Libraries](Libraries-and-Assets),

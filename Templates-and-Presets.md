@@ -1,6 +1,19 @@
 # Templates and presets
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current creation and defaults
+
+**Templates → New** now opens [the guided creation flow](Creating-a-Boss).
+Choose the ready-to-fight starter, a preset or the selected server default.
+Selecting one active template exposes **Set as default**; **Clear default**
+removes that selection without deleting the template. Existing boss copies
+are not rewritten. Open drafts pin their starting revision and can require
+reopening if the source changes before creation.
+
+The current browser uses a left navigation rail. Template Hide/Show changes
+browser organization, not spawning or the underlying files. Drafts are separate
+from saved templates; Refresh reloads the catalog, not your unfinished work.
 
 ## Templates and Presets library in build.7
 

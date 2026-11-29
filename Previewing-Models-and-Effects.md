@@ -1,9 +1,24 @@
 # Previewing models and effects
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
 
-This walkthrough covers the **published Workshop 0.3.1-rc.2 beta builder**
-for exact native build.23. Its frozen builder capture contains 223 assets.
+## Choose the right preview for this development build
+
+Use the matching native creation wizard, animation workbench and move editor
+for current beta.17 features. The hosted builders do not yet admit that core.
+This page's earlier web walkthrough describes the separately published beta.13
+release, not browser support for the new wizard, object opacity or particle ranges.
+
+Native object visibility/opacity is [documented here](Animation-Visibility-and-Opacity).
+Native ground collision uses the display floor; actual loaded terrain and
+damage still need an encounter test. [Particle controls](Particle-Randomness-and-Ground-Collision)
+explains that boundary. Earlier bounded browser smoke remains evidence for its
+actual older kit, not a current GPU, owner-session or performance result.
+
+The web walkthrough below was recorded for **Workshop 0.3.1-rc.2** and
+native beta.13 build.23. The published rc.3 retains those features and admits
+builds 23/24; it does not admit beta.17. That earlier builder capture contains
+223 assets.
 Automated source/CPU/fixture checks, hosted anonymous checks and the separate
 bounded browser observation below have different scopes.
 

@@ -1,6 +1,20 @@
 # Moves and move sequences
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current native authoring
+
+The revised library uses the left category rail and top action rows. The
+move workbench's **Apply** still changes its parent asset draft; parent
+**Save** writes the shared move. Per-boss customization remains separate
+from changing the shared base.
+
+Additional shapes now validate only their declared local settings, preserving
+opaque existing shape data. Animation/sound/boss-motion/target cues remain
+move-wide. Use [object appearance](Animation-Visibility-and-Opacity) and
+[particle controls](Particle-Randomness-and-Ground-Collision) for the newer
+native settings. The older web customization section below is not beta.17
+hosted-builder admission.
 
 ## Staged beta: shared animations and portable dependencies
 

@@ -1,6 +1,37 @@
 # Libraries and assets
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current native library layout
+
+Choose the library in the **left vertical rail**. The browser is in the
+middle, with preview/details on the right. The top rows offer **New / Import… /
+Export** and **Organize / Duplicate / Trash**. Presets use **Create boss**;
+Templates/Presets use **Hide/Show** rather than deleting the boss files.
+
+Views and **Location** filter the catalog. **Search…**, **Drafts…** and
+**Refresh** share a row; narrow windows compact controls instead of restoring
+the old horizontal tab strip. Drafts offers the relevant library/template
+recovery choices. Parked template drafts are session-local. Refresh reloads
+the current catalog and keeps draft recovery distinct from a saved item.
+
+**Templates → New** opens [boss creation](Creating-a-Boss). Selecting an active
+template offers Set as default/Clear default. For existing reusable assets,
+child Apply still returns to a private parent draft, then parent Save writes
+the shared item. A boss Save and Reload saved are separate operations.
+
+Native **Import…** arms Browse/drop. Selecting a file sends bytes for server
+inspection; explicit **Confirm import** publishes admitted assets. Inspection does not
+install the copies. In Sounds, choose Voice or Music before Browse/review.
+Both review and confirmation use that category. Changing it clears the review
+and asks you to select the file again. Browse lists folders plus `.ogg` files,
+including uppercase `.OGG`; the extension alone does not prove valid Vorbis.
+[The audio walkthrough](Sounds-and-Music#current-development-audio-import)
+gives the limits and full-server requirement.
+
+The retained twelve-row web intake matrix describes the earlier admitted web
+release. Its **Import independent copies** confirmation is a web label; current
+native import uses **Confirm import**. Neither grants the hosted builder beta.17 support.
 
 Let's start with where everything goes. The libraries share the same browser,
 so you can search, use folders and groups, keep favorites, find recent items,

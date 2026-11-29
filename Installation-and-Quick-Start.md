@@ -1,6 +1,53 @@
 # Installation and quick start
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Install the supplied development build
+
+Use Minecraft **26.3**, Java **25**, Fabric Loader **0.19.5 or newer** and
+compatible Fabric API; the current baseline uses **0.161.0+26.3**.
+
+| Where | Install |
+| --- | --- |
+| Dedicated server or single-player host | `clockwork_bosses-0.3.1-beta.17+build.5.jar` |
+| Client | The matching full JAR **or** `clockwork_bosses-client-0.3.1-beta.17+build.5.jar`. Choose one client distribution. |
+
+The companion declares Mod Menu **21.0.0+** and Text Placeholder API
+**3.2.0+26.3**. Use the supplied matching dependency setup. Optional addons
+need exact-core compatibility checks. Replace JARs with the game/server stopped,
+then restart. A companion-only update does not repair an older full server's
+audio importer or server validation.
+
+## Make your first boss
+
+1. Run `/boss template edit`, open **Templates**, then choose **New**.
+2. Choose **Ready-to-fight starter**, a boss preset, or **Server default**
+   if one is configured. Give the boss an unused lowercase template ID,
+   such as `gatekeeper`.
+3. Work through the [creation wizard](Creating-a-Boss). Set spawn/activation
+   and arena deliberately; check the phases, sounds and rewards.
+4. On Review, resolve the listed issues, then choose **Create boss**.
+5. Choose **Open template editor** for more detail. Further changes need
+   **Save**. Use **Reload saved** for an encounter that is already loaded.
+
+For a disposable test, `/boss spawn gatekeeper gatekeeper_test here` places
+an instance at your command location. `/boss activate gatekeeper_test` wakes
+it; `/boss remove gatekeeper_test` removes that instance afterward. Saving a
+spawn on the template is separate from using `here` for one instance.
+The wizard's **Spawn test boss** action requires the relevant spawn permission.
+
+## Use the native editor for this version
+
+The hosted dev builder still declares only beta.8 build.2, and hosted beta
+declares beta.13 builds 23/24. Neither admits beta.17 build.5. This new wiki
+does not update their schema, compatibility, authentication or relay. Use the
+matching native editor and [playtest checklist](Playtest-Checklist).
+
+The full JAR hosts the server API. A client companion does not replace that
+server. Public [0.2.2](Public-Release-0.2.2) keeps its own instructions.
+
+<details>
+<summary>Published beta.13 build.23 reference and earlier history</summary>
 
 ## Install build.23
 
@@ -278,5 +325,7 @@ version label alone does not establish compatibility with every older private
 build. Existing 0.2.2 installation instructions above remain for that release.
 Compilation and package inspection passed; native client/server/editor/audio
 acceptance of this split is pending. See [compatibility and testing](Compatibility-and-Testing#beta12-client-companion-candidate).
+
+</details>
 
 </details>

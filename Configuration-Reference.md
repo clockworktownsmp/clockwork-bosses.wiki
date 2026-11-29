@@ -1,6 +1,20 @@
 # Configuration reference
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current development additions
+
+The native move editor's `particle_motion.ground_collision` defaults to false.
+Per-property `particle_motion.randomness` and matching emitter/explosion fields
+carry enabled/min/max ranges. Compiled effect nodes use `motion` instead;
+[the particle guide](Particle-Randomness-and-Ground-Collision) distinguishes them.
+
+Animation visibility uses format 2 windows; opacity uses format 3 tracks
+with saved normalized 0–1 values. The editor displays opacity percentages.
+[The animation guide](Animation-Visibility-and-Opacity) gives ownership and
+unchanged budgets. Use the installed full server's schema, not a stale hosted
+bundle, when authoring this development build. The build.23 definition
+comparison below is historical; it does not say later additions are absent.
 
 ## Staged beta: select the existing live format
 

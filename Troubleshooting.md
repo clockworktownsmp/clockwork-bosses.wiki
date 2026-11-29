@@ -1,6 +1,26 @@
 # Troubleshooting
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current development checks
+
+- **Long music is rejected as a voice clip:** choose Music before inspection,
+  update the full/server and client to build.5, reselect/review and Confirm.
+  The cap is still 8 MiB minus 1 KiB and 600 seconds; use OGG Vorbis.
+- **Browse shows only folders and OGG:** that is the new audio filter;
+  uppercase .OGG remains visible. An extension alone does not validate audio.
+- **The wizard reset changed a list:** Phases/move-list resets restore that
+  page's starting structure and related order/override data. Other pages stay.
+- **An object cannot be hidden separately:** a continuous imported skinned
+  mesh does not give every joint its own surface. Use separate mesh groups.
+- **A particle seek is still preparing:** cold ground-collision seeks may take
+  several bounded frames. The flat preview is not a loaded-world collision test.
+- **The hosted builder refuses beta.17:** its compatibility metadata still
+  admits older builds. Use the native editor; the wiki update does not lift it.
+
+See [audio import](Sounds-and-Music#current-development-audio-import),
+[creation](Creating-a-Boss), [animation](Animation-Visibility-and-Opacity) and
+[particles](Particle-Randomness-and-Ground-Collision).
 
 ## Staged beta: animation and project problems
 

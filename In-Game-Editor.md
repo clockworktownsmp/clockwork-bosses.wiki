@@ -1,6 +1,24 @@
 # In-game editor
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current native workflow
+
+New bosses use [the creation wizard](Creating-a-Boss); existing bosses use
+the full template editor. The wizard has **Reset to default** per settings
+page and **Open template editor** after Create. Its attack-animation picker
+was removed; use the full editor for that setting.
+
+The common library now has [vertical navigation and revised toolbars](Libraries-and-Assets#current-native-library-layout).
+Animation object bars can [hide/fade surfaces](Animation-Visibility-and-Opacity).
+Particle fields offer [Ground collision and Randomness](Particle-Randomness-and-Ground-Collision).
+Secondary shapes now validate only their declared shape settings, retaining
+existing opaque data instead of injecting move-wide defaults. Move-wide sound,
+animation, boss movement and target cues stay on the main timeline.
+
+These are native beta.17 build.5 instructions. The current hosted builders
+do not admit this core; see [Workshop compatibility](Workshop). Older dated
+sections below retain the feature history and their original evidence scope.
 
 ## Staged beta: saved-model animations and boss projects
 

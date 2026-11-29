@@ -1,6 +1,50 @@
 # Versions and release status
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current development source
+
+The current supplied core is **0.3.1-beta.17+build.5** for Minecraft 26.3/Fabric.
+Use that exact full/server build with the matching full or companion client.
+It is development work awaiting Modrinth before official beta promotion.
+This wiki publication does not publish native JARs or create a download release.
+
+| Surface | Current scope |
+| --- | --- |
+| Current native development | Supplied beta.17 build.5: creation wizard, revised libraries, animation appearance, particle controls and category-aware audio imports. |
+| Development wiki | This documentation follows the current native development source. |
+| Hosted development builder | Its metadata admits only 0.3.1-beta.8+build.2. Updating the wiki does not expand that declaration. |
+| Published beta builder | Workshop 0.3.1-rc.3 admits beta.13 build.23 and build.24. It does not admit beta.17 build.5. |
+| Published beta wiki | [The separate beta wiki](https://beta.clockworkboss.com/wiki/) retains its reviewed beta.13 build.23 snapshot. |
+| Stable release | [0.2.2](https://workshop.clockworkboss.com/wiki/) and Workshop 0.2.4 remain separate. Stable Workshop declares 0.2.0/0.2.1/0.2.2 support. |
+
+These hosted declarations were checked for this documentation update. A
+website version, native filename and wiki label are different identities.
+Read the installed server's status and the selected site's metadata before
+connected editing. The current source checkpoint is local development;
+this guide does not invent a public source/download link for it.
+
+## Development checkpoints since beta.13 build.23
+
+| Checkpoint | Change |
+| --- | --- |
+| beta.13 build.24 | Packaged Workshop links default to beta; this routing choice is not permission to edit through an incompatible builder. |
+| beta.13 build.25–27 | Optional EMF/ETF coexistence, painted-glow face overlays and fractional animation timing at high world ages. |
+| beta.14 build.1–3 | Per-object visibility windows, keyed opacity and EMF body-part opacity. |
+| beta.15 build.1 | Particle Ground collision, off by default. |
+| beta.16 build.1–2 | Per-property Randomness ranges and effects audit fixes. |
+| beta.17 build.1–2 | Guided boss creation, selected default template and vertical library navigation/toolbars. |
+| beta.17 build.3–4 | Secondary-shape animation validation, per-page wizard resets, clearer titles and Open template editor after creation. The wizard's attack-animation picker was removed; use the full editor. |
+| beta.17 build.5 | Audio review and confirmation both respect Voice/Music category; the audio Browse list shows folders and case-insensitive .ogg files. Existing finite limits and server decoding stay in force. |
+
+Use [Creating a boss](Creating-a-Boss), [animation appearance](Animation-Visibility-and-Opacity)
+and [particle controls](Particle-Randomness-and-Ground-Collision) for the steps.
+The current release identity and source hashes are retained in this wiki's
+[source record](https://dev.clockworkboss.com/wiki/source.json). Older results
+below keep their original version scope; they are not current acceptance.
+
+<details>
+<summary>Published beta.13 build.23 reference and earlier history</summary>
 
 ## Current official beta
 
@@ -256,5 +300,7 @@ fixtures passed. The subsequent rendered file-picker/upload checks also passed.
 A genuine hosted owner session and native Minecraft/audio acceptance remain pending. This is a beta playtest
 handoff, with no new core release or installed-server update. See
 [the qualification scope](Compatibility-and-Testing#subsequent-shared-sound-workshop-qualification).
+
+</details>
 
 </details>

@@ -1,4 +1,4 @@
-**Clockwork Bosses beta**
+**Clockwork Bosses development**
 
 - [Home](Home)
 - [Versions and release status](Versions-and-Release-Status)
@@ -39,3 +39,9 @@
 - [API reference](API-Reference)
 - [Observatory and Test Mod](Boss-Observatory-and-Test-Mod)
 - [Public release 0.2.2](Public-Release-0.2.2)
+
+**Current development walkthroughs**
+
+- [Create a boss](Creating-a-Boss)
+- [Visibility and opacity](Animation-Visibility-and-Opacity)
+- [Particle ranges and ground collision](Particle-Randomness-and-Ground-Collision)

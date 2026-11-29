@@ -1,6 +1,6 @@
 # Surface layers and easing — beta.6
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
 
 Think about the effect you want first: a bright core with a moving pattern
 around it, or a ring that leaves sparks behind. A scripted move can have

@@ -1,6 +1,59 @@
 # Compatibility and testing
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current development evidence
+
+This wiki follows the supplied **0.3.1-beta.17+build.5** source. It is local
+development awaiting official beta promotion, not a newly published Modrinth
+artifact. The current documentation pass reads source, artifacts and receipts;
+it does not run a new native regression or publish JARs.
+
+| Recorded build.5 check | Result and boundary |
+| --- | --- |
+| Library adapter checks | 58 assertions covering category/size/corruption/cancellation and existing adapter contracts. |
+| Native import flow | The OGG-only picker, uppercase .OGG and folder navigation; review without publication before Confirm; Music Confirm publication and byte-identical reopen on an isolated integrated server. |
+| Existing wizard smoke | Page resets, wizard/editor distinction, default selection, preview, audio audition and saved values; library layout/search/drafts/preview checked. |
+| Full/companion parity | 693 matching common classes, all 20 shared client mixins registered and four matching shader resources. |
+
+The reported long-track case was about 7 MiB and 6:08. It passed the full
+decoder, then the actual native Browse/review/Confirm flow with exact-byte
+reopen. No private filename is needed to describe that result. The limits
+remain finite: music 8 MiB minus 1 KiB / 600 seconds; voice/effects 1 MiB
+minus 1 KiB / 30 seconds. The full server still owns final validation.
+
+## Earlier development changes
+
+Source inspection confirms the EMF API 11 coexistence adapter, painted-glow
+face-overlay fix, high-world-age fractional animation clock, object visibility/
+opacity, particle ground stopping/ranges, effects fixes and creation/library
+workflows. Source confirmation is not a fresh runtime pass for every feature.
+Earlier focused/native fixtures retain their original checkpoint identities.
+The animation/ground-collision source docs describe their separate bounded
+tests; they do not establish current shader-pack or multiplayer acceptance.
+
+## Hosted compatibility remains separate
+
+Dev builder metadata admits only **0.3.1-beta.8+build.2**. Beta Workshop
+**0.3.1-rc.3** admits **beta.13 builds 23/24**. Neither admits beta.17 build.5.
+The new dev wiki is independently captured under `/wiki`; builder bytes,
+compatibility, APIs/relay and stable/beta services are protected.
+
+## Still needed
+
+A fresh broad regression, intended multiplayer sessions, GPU/shader/context-
+loss coverage and measured performance remain separate. Some multiplayer
+checks are deferred until players are available. Native focused checks and
+distribution parity do not certify those paths. Photon remains outside the
+accepted setup; earlier Wardigo/Complementary results do not certify every
+new mesh, opacity combination or driver.
+
+Use [the current checklist](Playtest-Checklist). The previous beta/web evidence
+below is retained with its exact older version rather than promoted to current
+native or authenticated-owner acceptance.
+
+<details>
+<summary>Published beta.13 build.23 reference and earlier history</summary>
 
 ## Current beta evidence
 
@@ -695,5 +748,7 @@ publication and byte-identical published voice media. File prompts were approved
 for that follow-up. Real hosted-owner authentication, native editor/client
 delivery, spatial audibility and human listening remain open. All reviewed fixtures report
 clean teardown; hosted asset/metadata verification is separate from an owner test.
+
+</details>
 
 </details>

@@ -1,6 +1,18 @@
 # Skins and face controls
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current painted glow and optional model mods
+
+Painted-glow skins retain configured eye, eyebrow and pupil overlays. The
+face-only path does not restore unrelated native body emissive pixels over
+your painted skin. Keep the regular/glow planes and authored `cwGl` data when
+saving; test the actual face and body in your resource-pack setup.
+
+The optional EMF API 11 coexistence adapter keeps Clockwork bosses and their
+previews on Clockwork's rig/pose while ordinary entities retain EMF/CEM rules.
+That is not a general CEM animation backend or a new shader support promise.
+The named native Library skin picker below remains available in this build.
 
 Open Skins or Textures in the common library browser to find the image you
 want. For a Warden, use a 128 × 128 PNG atlas. Imported models need an image

@@ -1,6 +1,20 @@
 # Client graphics settings
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current development rendering changes
+
+The optional EMF adapter is limited to the tested **API 11** generation.
+Clockwork owns its boss rigs and preview poses; ordinary entities keep their
+EMF/resource-pack behavior. Native per-part opacity covers EMF wrapper and
+original model parts, with state restored for the next ordinary actor.
+
+Painted-glow face overlays and high-world-age custom-animation timing have
+also been corrected. Imported GLB CPU preparation and native JSON texture
+inheritance received bounded fixes. These changes do not claim an FPS gain,
+all-modpack compatibility, or a new shader/GPU acceptance pass. Photon remains
+outside the accepted setup. Earlier Wardigo/Complementary results below keep
+their exact tested scope; they are not blanket beta.17 results.
 
 Start with your installed client's graphics settings and preview controls
 when adjusting how the effects look. Photon is unsupported for this beta.

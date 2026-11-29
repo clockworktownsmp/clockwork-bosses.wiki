@@ -1,6 +1,24 @@
 # Effects and typed action fields
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current particle and presentation contracts
+
+Particle recipes add optional `motion.ground_collision` and
+`motion.randomness`; the native move form exposes corresponding
+`particle_motion` and emitter/explosion fields. The addon API remains
+experimental revision 1. Existing constructors and recipes retain default
+free flight and their existing variation behavior unless changed deliberately.
+
+Ground stopping is shared by visual centers and server contacts, with owner-
+bounded seeking. Open-path wraps/reversals split sweeps rather than creating
+a hit across a teleport. The effects audit also bounded expanded geometry,
+corrected inherited Java-model textures and moved GLB decoding/preparation
+away from render submission. These are source changes, not a performance claim.
+
+Use [the particle guide](Particle-Randomness-and-Ground-Collision) and
+[animation appearance](Animation-Visibility-and-Opacity) for authoring and
+peer-capability limits. Older beta/web evidence below remains versioned.
 
 ## Staged beta: animation authoring is separate from effect motion
 

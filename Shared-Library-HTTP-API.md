@@ -1,6 +1,18 @@
 # Shared library HTTP API
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current native server versus hosted admission
+
+The current full/server build retains the versioned shared-library contract;
+the companion does not host it. Native audio import now sends its selected
+category through inspection and confirmation, with existing finite limits
+and final decoding/publication checks in the shared media store.
+
+API availability does not make a hosted editor compatible. Dev admits beta.8
+build.2 and beta admits beta.13 builds 23/24; neither admits native beta.17
+build.5. The route table below and older web evidence are contract/reference
+material, not an instruction to bypass compatibility or owner checks.
 
 This is the full server's **build.23 contract**, consumed by published beta
 Workshop **0.3.1-rc.2**. It is separate from the stable 0.2.2 API. The client companion contains editor defaults

@@ -1,6 +1,19 @@
 # Saved models and animations
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## Current animation appearance
+
+The native workbench now has per-object bars for visible windows and an
+Opacity channel for fading. [Animate visibility and opacity](Animation-Visibility-and-Opacity)
+covers trim versus move, percentage keys, imported mesh ownership and the
+unchanged key/byte budgets. Hiding geometry does not stop explicit move damage.
+
+The high-world-age clock fix preserves fractional animation ticks for custom
+clips, props and anchors. The optional EMF API 11 adapter keeps Clockwork rigs
+under their own animation ownership; it does not import CEM animations into
+the library. [Compatibility and testing](Compatibility-and-Testing) keeps the
+focused results separate from current shader/modpack acceptance.
 
 Let's give the boss something to do. We'll make an animation while looking
 at the model and props it actually belongs to. If you're using the regular

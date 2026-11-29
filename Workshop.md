@@ -1,6 +1,57 @@
-# Optional hosted workshop
+# Hosted Workshop and development compatibility
 
-**Beta 0.3.1-beta.13+build.23 · Minecraft 26.3 / Fabric.** Public [0.2.2](Public-Release-0.2.2) has its own release guide.
+**Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
+
+## What the hosted builder currently supports
+
+The [development wiki](https://dev.clockworkboss.com/wiki/) documents native
+**0.3.1-beta.17+build.5**. The builder at the same host is a different release.
+
+| Builder | Declared native versions |
+| --- | --- |
+| [Dev](https://dev.clockworkboss.com/) | 0.3.1-beta.8+build.2 only |
+| [Beta](https://beta.clockworkboss.com/) · 0.3.1-rc.3 | 0.3.1-beta.13+build.23 and build.24 |
+| [Stable](https://workshop.clockworkboss.com/) · 0.2.4 | 0.2.0, 0.2.1 and 0.2.2 |
+
+None currently admits beta.17 build.5. Use its matching native editor. A wiki
+update does not upgrade the builder, install a JAR or make unsupported writes
+safe. Don't bypass the compatibility gate or assume the newest hostname is
+the right editor for every build.
+
+## Reading docs and editing a server are separate
+
+Reading `/wiki/` needs no owner session. Connected editing requires an
+admitted full/server build, owner permissions and a fresh server-issued
+`/boss workshop open` link. A client-only companion does not host the HTTP API.
+Native build.24 and later are packaged with beta routing, but that default
+does not expand the beta site's declared version support.
+
+For an already supported older server, channel selection/reload and login
+remain separate from saving a boss. A channel reload can invalidate sessions;
+get a fresh link. Keep dev/beta/live relay identities separate. Do not copy
+keys or reuse a fragment on a different host. No live server settings are
+changed by publishing this wiki.
+
+## Keep each save scope clear
+
+In the native editor, child **Apply** updates its private parent draft.
+The parent shared-asset **Save** changes that library item. Saving a boss and
+reloading saved settings for a loaded encounter are separate again.
+
+In the existing supported web release, **Save draft** stores the private
+server draft; **Publish draft** explicitly publishes it. Shared-library
+Browse/drop transfers bytes for inspection. Inspection installs no independent
+copies and does not select/save/publish a boss. Reviewed **Import independent
+copies** is the separate library installation step. Older raw Music/Sound/Skin
+panels stage locally until **Upload**, while the legacy Move panel waits for
+**Inspect**. Those flows must not be treated as native beta.17 browser support.
+
+The earlier beta.13 web walkthrough below remains versioned reference. Current
+native [libraries](Libraries-and-Assets), [boss creation](Creating-a-Boss) and
+[preview limits](Previewing-Models-and-Effects) have their own guides.
+
+<details>
+<summary>Published beta.13 build.23 reference and earlier history</summary>
 
 ## Published beta authoring
 
@@ -470,5 +521,7 @@ Owner fixtures were synthetic. Subsequent rendered file-chooser checks passed
 for both shared-library and template-draft uploads after the file prompts were
 approved, including media preservation through Save/Publish. A real hosted owner
 session, native Minecraft editor/audio delivery and listening remain pending.
+
+</details>
 
 </details>
