@@ -2,17 +2,17 @@
 
 **Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
 
-Let's make the particles vary without losing control of the move. Choose
-one emitter, change one property, then scrub and test it before adding more.
-The main emitter, additional emitters and explosion particles keep separate
-settings. Visual emergence shapes expose the applicable controls too.
+Let's give the particles some variation. Start with one emitter and one
+property, then scrub and test it before adding more. Check which source you're
+editing: the main emitter, additional emitters and explosion particles each
+keep their own settings. Visual emergence shapes have the applicable controls too.
 
 ## Give a property a range
 
-Open the native move editor's particle settings. Beside a supported property,
-enable **Randomness**, then set **Min** and **Max**. Each particle chooses one
-value when it spawns; it does not pick a new value every frame. The identity
-and property keep the result deterministic through seeking and replay.
+Open the particle settings in the native move editor. Beside the property
+you want to vary, enable **Randomness**, then set **Min** and **Max**. Each
+particle picks its value when it spawns and keeps it. Its identity and the
+property make that choice repeatable when you seek or replay.
 
 | Property | Admitted range / unit |
 | --- | --- |
@@ -26,16 +26,17 @@ and property keep the result deterministic through seeking and replay.
 | Acceleration X/Y/Z | −64 to 64 blocks/s² per axis |
 | Opacity | 0–100% of authored opacity, where the selected particle/damage mode exposes it |
 
-Min must not exceed Max. Lifetime uses whole ticks; equal bounds give a fixed
-choice. Size/opacity ranges multiply their authored values rather than
-replacing the underlying size or opacity curve. Other randomized properties
-use their chosen range instead of the fixed value while enabled.
+Keep Min at or below Max. Lifetime takes whole ticks. Set both bounds to the
+same value if you want a fixed choice. Size/opacity ranges multiply the values
+you authored, so the underlying size or opacity curve still matters. The
+other randomized properties use the chosen range in place of their fixed
+value while Randomness is on.
 
-Turning Randomness off returns to the fixed setting and retains the saved
-range for re-enabling. Old speed/lifetime/size variation settings and their
-original draw sequence remain supported. Merely opening an older move does
-not require rewriting its variation data. A new range changes only the
-property you edit. Additional emitters and explosion settings are independent.
+Turn Randomness off to go back to the fixed setting. Your range stays saved
+for when you turn it on again. Older speed/lifetime/size variation settings
+and their original draw sequence still work; you don't have to rewrite them
+just because you opened an older move. Adding a range changes only that
+property. Additional emitters and explosion settings keep their own choices.
 
 For data authors, native move settings expose `particle_motion.randomness`
 and the matching emitter/explosion fields; compiled effect recipes use
@@ -48,17 +49,17 @@ In **Particles → Motion**, enable **Ground collision**. It is off by default,
 so existing moves keep free flight until you choose it. The matching option
 is available for additional emitters, explosion particles and emergence shapes.
 
-A particle stops at its first solid block contact, including wall sides and
-slabs' partial shapes. Its normal lifetime, opacity, size and spin continue.
-It does not bounce, slide or start falling again if the block is removed.
-Fluids and entities are not solid ground. Age-based fading continues;
-distance-based fading stops accumulating travel at contact.
+The particle stops when it first touches a solid block, including the side
+of a wall or the partial shape of a slab. Its lifetime, opacity, size and spin
+keep running. It won't bounce, slide or fall again if you remove the block.
+Fluids and entities don't count as solid ground. Age-based fading keeps going;
+distance-based fading stops adding travel once the particle makes contact.
 
-The preview uses its flat display floor. The encounter uses loaded block
-collision shapes and never loads chunks for this feature. Unknown chunks
-or a segment longer than 128 blocks stop at the last known point. A small
-surface offset helps the center stay clear; a wide billboard can still overlap
-the visible terrain.
+Try it on the preview's flat floor first, then check the actual terrain in
+your encounter. The encounter uses loaded block collision shapes; this
+feature won't load chunks. An unknown chunk or a segment longer than 128
+blocks stops the particle at the last known point. A small surface offset
+keeps the center clear, but a wide billboard can still overlap the terrain.
 
 ## Scrub, save and test
 
@@ -68,16 +69,17 @@ the visible terrain.
 2. Apply back to the move draft, then use the parent **Save**. Reopen it and
    check that the checkbox, fixed values and ranges survived.
 3. Test actual stone, slabs, walls and the intended movement path in your
-   disposable encounter. A flat preview is not terrain acceptance.
+   disposable encounter. The flat preview can't tell you how those blocks behave.
 
-Ground collision uses the same sampled center for visual particles and harmful
-contacts. Native-provider child visuals do not create extra damage volumes.
-Open-path loop/reversal boundaries are split for contact sweeps rather than
-treated as a straight hit across the wrap. Normal damage, defenses and contact
-rules remain server-owned; changing a preview is not a combat test.
+Ground collision samples the same center for the visible particle and harmful
+contacts. Native-provider child visuals don't add damage volumes. At open-path
+loop/reversal boundaries, contact sweeps split instead of drawing a straight
+hit across the wrap. The server still handles damage, defenses and contact
+rules, so test the fight as well as the preview.
 
 Each owner pass allows 4,096 trajectory steps and at most 1,024 retained
-particle entries. These are work bounds, not an FPS or multiplayer result.
+particle entries. Those limits bound the work; you'll still need to measure
+FPS and test multiplayer separately.
 Matching clients negotiate `particle_ground_collision_v1` and
 `particle_randomness_v1`; required features are not silently equivalent on an
 older client. Update the full server and its full/companion clients together.

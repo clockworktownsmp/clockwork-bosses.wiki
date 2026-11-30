@@ -2,23 +2,18 @@
 
 **Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
 
-## Current development is not yet admitted by the builder
+## Connect the exact development build
 
-The supplied native beta.17 build.5 is newer than both hosted declarations.
-Dev admits beta.8 build.2; beta Workshop rc.3 admits beta.13 builds 23/24.
-An unsupported-version message is expected for beta.17. This documentation
-publication does not change it. Use the native editor and keep the installed
-server's state intact; don't change identities or bypass the gate to force it.
-Older recovery/login steps below keep their original admitted-version scope.
+If Workshop won't connect, check which host you're using. Dev admits exact
+beta.17 build.5; beta rc.3 still admits beta.13 builds 23/24. The native JAR
+defaults to beta. To test on dev, set `testing_channel=development` (not `dev`),
+run `/boss workshop reload`, then `/boss workshop open` for a fresh dev-host
+link. Check the selected server, session and exact version. Keep the gate in place.
 
-The reference below retains earlier version-specific details. For this beta's
-current editor and transferable assets, start with [Libraries](Libraries-and-Assets),
-[the editor](In-Game-Editor) and [portable boss projects](Portable-Boss-Projects).
-Use the installed build's schema, action catalog and permission checks when
-authoring or integrating an addon. The action API remains experimental and
-requires exact-core compatibility. [Testing](Compatibility-and-Testing)
-records the current beta evidence and its limits.
-
+[The connection walkthrough](Workshop#connect-build5-to-development) keeps the
+settings and save scopes separate. Do not copy relay identities between hosts.
+The browser reads/uses the server default; setting/clearing it remains in-game.
+Older recovery/login steps below retain their original admitted-version scope.
 
 <details>
 <summary>Earlier version reference and checkpoint notes</summary>

@@ -4,10 +4,10 @@
 
 ## Current painted glow and optional model mods
 
-Painted-glow skins retain configured eye, eyebrow and pupil overlays. The
-face-only path does not restore unrelated native body emissive pixels over
+Painted-glow skins keep your configured eye, eyebrow and pupil overlays.
+The face-only path won't put unrelated native body emissive pixels back over
 your painted skin. Keep the regular/glow planes and authored `cwGl` data when
-saving; test the actual face and body in your resource-pack setup.
+you save, then check the face and body with your actual resource-pack setup.
 
 The optional EMF API 11 coexistence adapter keeps Clockwork bosses and their
 previews on Clockwork's rig/pose while ordinary entities retain EMF/CEM rules.
@@ -43,11 +43,11 @@ filename-based PNG controls refuse generated-name overwrites/deletions.
 
 ## Resume a draft after editing a library item
 
-Parked drafts keep your unsaved fields and their original conflict revision.
-When resumed, they receive the latest server library catalog. That makes a
-newly saved skin available without erasing the boss edit. A fresh catalog does
-not waive a stale-boss revision conflict; reopen and reconcile the saved boss
-if another editor changed it.
+When you return to a parked draft, your unsaved fields and original conflict
+revision are still there. The latest server library catalog makes a newly
+saved skin available without erasing that boss edit. If someone else changed
+the saved boss, you'll still need to reopen and reconcile it. A fresh catalog
+doesn't clear the stale-boss revision conflict.
 
 ## Imported models and the local web preview
 

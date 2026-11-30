@@ -2,10 +2,10 @@
 
 **Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
 
-Want a prop to appear halfway through a move, or a body part to fade away?
-Use the native animation workbench's object bars and Opacity channel. These
-are presentation controls: hiding a surface does not stop its transforms,
-attachments, trails or explicitly authored move damage.
+Let's make a prop appear halfway through a move, or fade a body part away.
+We'll use the native animation workbench's object bars and Opacity channel.
+These change what you see. A hidden surface still runs its transforms,
+attachments, trails and any explicitly authored move damage.
 
 ## Set an object's visible window
 
@@ -18,22 +18,26 @@ attachments, trails or explicitly authored move damage.
    the object for the clip. **Show hidden** is an editor-only recovery aid;
    it is not saved as a playback choice.
 
-Trimming a bar and moving a bar are different operations. Scrub before and
-after the edges, then check the result again with Show hidden turned off.
+Watch what happens to the keys when you trim a bar, then when you move it.
+Scrub on both sides of the edges to check the timing. Turn Show hidden off
+before checking the finished result.
 
 ## Fade with Opacity
 
-Expand the object row and choose **Opacity**. Place the playhead, then set
-**Opacity %**: 0 is invisible, 50 is half opacity and 100 is fully visible.
-The field creates or edits a key there. Wheel/arrows step one percentage point;
-Alt uses a tenth. Add another key and use the existing Curves editor for easing,
-including Bezier. Select, group, move, delete and undo these keys as you would
-transform keys. Moving the object bar moves its opacity keys too.
+Expand the object row and choose **Opacity**. Put the playhead where you want
+the key, then set **Opacity %**: 0 is invisible, 50 is half opacity and 100 is
+fully visible. That field creates a key there or changes the existing one.
+Use the wheel/arrows for one percentage point at a time, or Alt for a tenth.
 
-An opacity curve cannot reveal an object outside its visible window. Curves
-may overshoot, but sampled opacity is clamped to 0–1. Replace layers blend
-with their weight; Additive layers multiply an opacity factor whose neutral
-value is 1. Later active cues affect only the targets they explicitly control.
+Add another key, then use the Curves editor to choose the easing, including
+Bezier. You can select, group, move, delete and undo opacity keys just like
+transform keys. Moving the object bar takes its opacity keys with it too.
+
+Keep the visible window in mind while you fade. Opacity can't show an object
+outside that window. Curves can overshoot, but the sampled result stays within
+0–1. Replace layers blend using their weight. Additive layers multiply an
+opacity factor, with 1 as the neutral value. Later active cues only change
+the targets they explicitly control.
 
 ## Know which geometry the row owns
 
@@ -45,16 +49,17 @@ value is 1. Later active cues affect only the targets they explicitly control.
 | Imported mesh/group | Its mesh surfaces and descendant meshes. |
 | Joint inside one continuous skinned mesh | No separate surface ownership. Visibility is disabled unless it also owns a mesh group. |
 
-For independent hide/fade controls on imported surfaces, export separate mesh
-parts. The editor does not cut skin weights or retarget Warden bones to a GLB.
-Root, emergence, material/texture alpha and authored opacity multiply their
-presentation; a face's original mask test remains in place.
+If you want to hide or fade imported parts independently, export them as
+separate mesh parts. The editor won't cut skin weights or retarget Warden
+bones to a GLB for you. Root, emergence, material/texture alpha and authored
+opacity multiply together; the face's original mask test still applies.
 
 ## Save the animation, then use it
 
-**Apply animation** returns to the private parent asset draft. The parent
-**Save** writes the shared animation. Cancel leaves that parent unchanged;
-local recovery remains separate from a completed library save. Reopen and
+When you're happy with it, use **Apply animation** to return to the private
+parent asset draft. Then use the parent's **Save** to write the shared animation.
+Cancel leaves that parent unchanged. Local recovery still isn't a completed
+library save. Reopen and
 scrub the saved clip, then test it in the actual move and encounter.
 
 Existing clips remain format 1. Visibility windows use format 2; opacity
@@ -63,10 +68,10 @@ rather than percentages. The existing 512-key budget is shared: each visibility
 window costs two keys, and opacity keys count too. Native clips remain bounded
 to 48 KiB, library documents to 96 KiB, with at most eight prop slots.
 
-Use matching server and full/companion clients. Visibility and opacity have
-separate negotiated capabilities. Visibility-only peers lose opacity; older
-peers receive transform/prop playback without either new appearance feature.
-That fallback is not the same visual result.
+Keep the server and full/companion clients matched. Visibility and opacity
+negotiate separate capabilities. A visibility-only peer loses opacity; an
+older peer gets transform/prop playback with neither appearance feature.
+Check that fallback before relying on the fade to communicate a move.
 
 ## Check it in your client setup
 

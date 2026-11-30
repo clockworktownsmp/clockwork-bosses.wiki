@@ -4,10 +4,11 @@
 
 ## Current native workflow
 
-New bosses use [the creation wizard](Creating-a-Boss); existing bosses use
-the full template editor. The wizard has **Reset to default** per settings
-page and **Open template editor** after Create. Its attack-animation picker
-was removed; use the full editor for that setting.
+Making a new boss? Start in [the creation wizard](Creating-a-Boss). For an
+existing boss, open the full template editor. In the wizard, use **Reset to default**
+to start one settings page over, then **Open template editor** after Create
+to keep editing. The attack-animation picker has moved out of the wizard;
+use the full editor for that choice.
 
 The common library now has [vertical navigation and revised toolbars](Libraries-and-Assets#current-native-library-layout).
 Animation object bars can [hide/fade surfaces](Animation-Visibility-and-Opacity).
@@ -16,9 +17,10 @@ Secondary shapes now validate only their declared shape settings, retaining
 existing opaque data instead of injecting move-wide defaults. Move-wide sound,
 animation, boss movement and target cues stay on the main timeline.
 
-These are native beta.17 build.5 instructions. The current hosted builders
-do not admit this core; see [Workshop compatibility](Workshop). Older dated
-sections below retain the feature history and their original evidence scope.
+These are native beta.17 build.5 instructions. The verified dev website now
+admits this exact core; beta/stable hosts keep their separate declarations.
+See [Workshop](Workshop) for browser-draft scope and the exact development
+connection steps. Older dated sections retain their useful versioned reference.
 
 ## Staged beta: saved-model animations and boss projects
 
@@ -26,10 +28,10 @@ Start in **Templates** or **Presets**. Both use the shared library browser
 in this beta. **New** opens a detached draft so you can work on it before
 creating the saved entry. Once the move catalog is ready, choose **Save**. See [templates and presets](Templates-and-Presets#templates-and-presets-library-in-build7).
 
-Use **Attack animations…** to bind a saved clip to **Move start**, **Melee
-swing** or **Sonic charge** at the boss, phase or move level. **Apply** returns
-the choices to the parent draft. Save the boss to persist them. See
-[attack animation bindings](Saved-Models-and-Animations#attack-animation-bindings).
+Open **Attack animations…** to choose a saved clip for **Move start**, **Melee
+swing** or **Sonic charge** at the boss, phase or move level. Use **Apply** to
+return those choices to the parent draft, then save the boss to keep them.
+See [attack animation bindings](Saved-Models-and-Animations#attack-animation-bindings).
 
 In **Libraries → Animations**, choose **New → Animation for saved model…**,
 select a saved Warden setup or imported GLB and choose **Animate model**.
@@ -82,10 +84,10 @@ shape motion easier to inspect. The **Path** heading remains available after
 movement finishes. Scrubbing, camera changes and preview speed are authoring
 tools; use the actual encounter to verify accepted damage and timing.
 
-**Apply** returns an edit to its parent draft. **Save** persists the selected
-boss or library item. **Reload saved** reapplies saved settings to loaded
-bosses. Keep these steps in mind when editing a shared move or animation used
-by several templates.
+Use **Apply** to return an edit to its parent draft, **Save** to write the
+selected boss or library item, and **Reload saved** to apply saved settings
+to loaded bosses. Check what else uses a shared move or animation before
+saving a change that several templates will pick up.
 
 ## Shapes, particles and emitters
 
@@ -111,9 +113,9 @@ That holds the source still while you adjust its appearance and emission.
 Go back to the full preview afterward to check motion and timing together. Native types use their own supported provider options. Custom
 sprite sheets and deterministic textures have their own validation.
 
-The current bounds include 256 particles per source and a whole-move budget
-of 1,024 live damaging particles across overlapping shapes/sources. Count
-and preview density are not a performance certificate for your encounter.
+Keep the limits in mind as you add sources: 256 particles per source and
+1,024 live damaging particles across the whole move's overlapping shapes/sources.
+Measure your encounter too; staying within those counts doesn't tell you its performance.
 
 ## Build.23 library selection and navigation
 

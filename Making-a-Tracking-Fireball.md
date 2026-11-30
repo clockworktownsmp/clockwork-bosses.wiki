@@ -4,15 +4,17 @@
 
 ## Use the current native editor
 
-Use the supplied matching full/server and full-or-companion client. The
-current libraries are in the left rail. **Moves → New → Scripted Moves**
-opens the effect authoring route; apply the child move settings to its asset
-draft, then use parent Save. Reopen and test the saved encounter.
+Start with the supplied matching full/server and full-or-companion client.
+Find Moves in the left library rail, then open **Moves → New → Scripted Moves**
+to build the effect. Apply the child move settings back to its asset draft,
+then use the parent's Save. Reopen it and test the saved encounter.
 
-The worked recipe and JSON below keep their original build labels and exact
-bytes. New particle Randomness and Ground collision are opt-in; they are not
-silently added to that recipe. The old hosted matching-version sentence is
-historical: neither current hosted builder admits beta.17 build.5.
+The recipe and JSON below keep their original build labels and exact bytes.
+If you want the new particle Randomness or Ground collision controls, turn
+them on yourself; they haven't been added to this recipe. Keep the old hosted
+matching-version sentence with its historical build. For exact beta.17 build.5,
+use the verified dev builder and [the development connection steps](Workshop#connect-build5-to-development).
+Beta and stable still have their own older version declarations.
 
 Use **Moves → New → Scripted Moves** and the travelling elemental sphere
 pattern to build a reusable tracking effect. Saved moves can be customized per

@@ -21,17 +21,20 @@ Browse or drop one supported file into that armed import screen.
 | Voice / short effects | 1 MiB minus 1 KiB protocol allowance | 30 seconds |
 | Music | 8 MiB minus 1 KiB protocol allowance | 600 seconds / 10 minutes |
 
-Use complete mono/stereo **OGG Vorbis**, not Opus renamed to `.ogg`. Build.5
-does not raise these limits. It fixes category handling in both inspection
-and confirmation, so a music track is not incorrectly checked as a short
-voice clip. Full decoding and final publication validation remain in the
-server's shared audio store.
+Use a complete mono/stereo **OGG Vorbis** file. Renaming Opus to `.ogg` won't
+convert it. Build.5 keeps the limits above and fixes how inspection and
+confirmation use the category, so Music won't get checked as a short Voice
+clip. The server's shared audio store still does the full decoding and final
+publication validation.
 
-Changing the category discards the review; select and inspect the file again.
-If an upload's final state is uncertain, refresh/reopen the library before
-retrying. Update the **full/server JAR** as well as the client. A companion-only
-update cannot repair an old server's importer. Hosted web raw Upload and
-Import independent copies remain their older, separately admitted workflows.
+Changed your mind about the category? Select and inspect the file again;
+changing it clears the review. If you aren't sure an upload finished, refresh
+or reopen the library before retrying.
+
+Update the **full/server JAR** along with the client. The companion can't fix
+an old server's importer. The current dev web builder uses your chosen audio
+category too, but raw Upload and reviewed Import independent copies save in
+different ways. Both still have finite limits and final server decoding/publication checks.
 
 Start in **Sounds** when you want to hear a clip, voice list or music playlist.
 Preview, pause, replay or stop it there, then choose where it belongs on the
@@ -48,11 +51,11 @@ source before selecting a shared clip. The native filename choices come from
 the server's available OGG catalog. A currently selected missing/unavailable
 filename stays visible so you can correct it; it isn't silently replaced.
 
-Read the diagnostic if the catalog cannot be loaded or the clip is invalid.
-Close and reopen the editor when it asks you to refresh the library. A
-missing shared clip never falls back to a template-local file with the same
-name. Music and playlist choices keep their separate category and controls.
-The recorded sound-picker checks are headless contracts, not a listening test.
+If the catalog won't load or a clip is invalid, read the diagnostic. Close
+and reopen the editor when it asks you to refresh. A missing shared clip won't
+use a template-local file just because the names match. Music and playlists
+keep their own category and controls. The recorded sound-picker checks ran
+headlessly; you'll still need to listen to the result.
 
 <details>
 <summary>Earlier version reference and checkpoint notes</summary>

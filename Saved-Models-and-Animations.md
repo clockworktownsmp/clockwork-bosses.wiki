@@ -4,10 +4,11 @@
 
 ## Current animation appearance
 
-The native workbench now has per-object bars for visible windows and an
-Opacity channel for fading. [Animate visibility and opacity](Animation-Visibility-and-Opacity)
-covers trim versus move, percentage keys, imported mesh ownership and the
-unchanged key/byte budgets. Hiding geometry does not stop explicit move damage.
+Want a part to appear later or fade away? Use its visible-window bar and
+Opacity channel in the native workbench. [Animate visibility and opacity](Animation-Visibility-and-Opacity)
+walks through trimming and moving bars, percentage keys, which imported mesh
+owns a surface, and the unchanged key/byte budgets. Hiding the geometry won't
+stop explicit move damage.
 
 The high-world-age clock fix preserves fractional animation ticks for custom
 clips, props and anchors. The optional EMF API 11 adapter keeps Clockwork rigs
@@ -34,11 +35,11 @@ wait for its preview assets to load, then choose **Animate model**.
 | Regular Warden setup | A new Warden animation, with a snapshot of the setup's props in the preview. |
 | Imported GLB | A model-bound animation document using that GLB's rig. Open **Edit animation…** to edit its tracks. |
 
-A Warden setup keeps the Warden's bones and references its props; it isn't a
-GLB file. Choosing it here gives you a prop snapshot for the preview. It
-doesn't convert the model, replace its props or change the saved setup.
-Saving the animation won't equip a boss with that model either. Later in
-this guide, we'll give a clip its own equipment list where needed.
+The Warden setup keeps the Warden's bones and links to its props. Choosing
+it gives this preview a snapshot of those props; the model isn't converted
+to GLB, its props aren't replaced and the saved setup stays as it was.
+You'll still need to equip the boss with that model separately. Later in
+the guide, we'll give a clip its own equipment list where needed.
 
 ## Make a small Warden animation
 
@@ -81,10 +82,10 @@ settings still decide what happens in the fight.
 
 ## Imported models and matching rigs
 
-An imported GLB animation keeps its source model reference, rig signature and
-any selected base clip. Editable layers sit on top of the imported base keys.
-The staged runtime uses snapshots of the exact model, blob and rig, and ties
-animation playback to its owner so playback can be cleaned up with that owner.
+For an imported GLB, keep the source model reference, rig signature and any
+selected base clip together. Your editable layers go on top of the imported
+base keys. The staged runtime takes snapshots of the exact model, blob and
+rig. Playback belongs to its owner and can be cleaned up when that owner is.
 
 **Import…** offers **Animation tracks (.cwanim)** and **Matching rig (.cwrig)**.
 The rig check compares joint IDs, hierarchy, rest pose and bind matrices.
@@ -131,19 +132,22 @@ move levels. It is also available on active entries in a shared move sequence.
 | **Melee swing** | When the boss starts a native melee swing. |
 | **Sonic charge** | When the boss starts charging a native sonic attack. |
 
-The boss's choices are the baseline. Phase choices override the corresponding
-boss choices, and the active move or resolved sequence entry overrides the
-phase. **Inherit** takes the parent choice for that trigger. **None** explicitly
-uses native/default presentation. A standalone shared sequence can select a
-rig before assignment. The boss-owned picker filters clips to the selected
-model, and save and runtime compilation verify compatibility.
+Start with the boss's choices. A phase can override each one, and the active
+move or resolved sequence entry can override the phase. Choose **Inherit**
+to use the parent choice for that trigger, or **None** to use native/default
+presentation explicitly. A standalone shared sequence can choose a rig before
+assignment. The boss-owned picker filters clips to the selected model; save
+and runtime compilation check that they're compatible too.
 
-Set **Duration ticks** to 0 for the clip's length divided by playback speed,
-rounded up. Explicit durations are 1–12,000 ticks and **Speed** is 0.05–8×.
-Template compilation rejects automatic durations above 12,000 ticks.
-Animation settings change presentation. Native charge timing, reach, damage and attack counts
-continue to use their existing settings. Explicit damaging prop cues have
-their own collision, damage windows and readiness rules.
+Set **Duration ticks** to 0 to use the clip's length divided by playback speed,
+rounded up. For an explicit duration, use 1–12,000 ticks. **Speed** accepts
+0.05–8×. Automatic durations above 12,000 ticks are rejected during template
+compilation.
+
+Check the fight settings separately: these animation settings change how it
+looks. Native charge timing, reach, damage and attack counts keep their existing
+settings. Explicit damaging prop cues have their own collision, damage windows
+and readiness rules.
 
 **Apply** updates the parent draft. Save the boss or shared sequence to
 persist the choices. The server resolves shared clips when loading the
@@ -173,11 +177,11 @@ For transferring a whole boss and its linked dependencies, use
 
 ## Staged weapon hits and visual props
 
- Ordinary weapon attachments are visual equipment
-and use the existing native melee reach and timing. A primary Warden move can
+Start with the ordinary weapon attachment as visual equipment; it keeps the
+existing native melee reach and timing. For a primary Warden move, you can
 explicitly enable server-owned capsule collision on a prop cue. Each enabled
-cue has its own damage window and repeat-hit tracking. The server suppresses
-native melee during the damage interval.
+cue gets its own damage window and repeat-hit tracking. During that damage
+interval, the server suppresses native melee.
 
 The controlled paths cover low sweeps intended to be jumpable and thrown props
 that use a captured release frame. Controlled moves require a visible, upright
@@ -189,20 +193,21 @@ sockets. The scene controls the displayed pose during the attached controlled
 window. Ordinary animation resumes when the scene stops. The active cue's
 anchor metadata applies even when its fade weight is zero.
 
-Imported controlled contact requires provably continuous motion. STEP jumps,
-open loops, near-zero cubic quaternions, half-turn blends without proven
-bounds, and excessive motion or complexity can cause the move to be rejected.
-Jump clearance, release and preview seeking have focused fixture coverage. Test the authored move in your encounter.
+For controlled contact on an imported rig, the motion has to be provably
+continuous. STEP jumps, open loops, near-zero cubic quaternions, half-turn
+blends without proven bounds, and excessive motion or complexity can get the
+move rejected. Jump clearance, release and preview seeking have focused fixture
+coverage. Still test your authored move in the actual encounter.
 
 Damaging moves require matching full or companion clients for all living
 participants. The server pins exact model revisions and checks presentation
 readiness before allowing damage. The readiness payload
 `prop_prepare_v2` covers one boss body and up to eight weapons. The editor can
 scrub the prop preview.
-Geometry, pose, ownership and codec checks ran headlessly. Native gameplay,
-Broader networking, GPU and pack-specific acceptance remain scoped as described in [Testing](Compatibility-and-Testing). The
-cosmetic effect trails use sampled anchor history. Damage belongs to the
-explicit prop cue window.
+Geometry, pose, ownership and codec checks ran headlessly. For native gameplay,
+broader networking, GPU and pack-specific acceptance, keep the limits in
+[Testing](Compatibility-and-Testing) in mind. Cosmetic effect trails use sampled
+anchor history; the explicit prop cue window owns the damage.
 
 ## Animate props in a clip
 
@@ -240,11 +245,10 @@ clip IDs have different roles.
 
 ## Current native save route
 
-The older move/animation browser pages were removed during the navigation
-cleanup. Open the item through the common library, use **Edit animation…**
-for the workbench, then **Apply animation** to return to its asset draft.
-Use the parent **Save** to persist the shared item. Saving refreshes the
-library catalog; applying a child edit alone doesn't publish it.
+If you're looking for the old move/animation browser pages, open the common
+library instead. Choose the item, use **Edit animation…** to reach the workbench,
+then **Apply animation** to return to its asset draft. Use the parent's **Save**
+to write the shared item and refresh the catalog. Apply alone won't publish it.
 
 ## Local web metadata and combined preview
 

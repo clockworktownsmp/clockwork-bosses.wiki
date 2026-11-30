@@ -9,14 +9,14 @@ The [development wiki](https://dev.clockworkboss.com/wiki/) documents native
 
 | Builder | Declared native versions |
 | --- | --- |
-| [Dev](https://dev.clockworkboss.com/) | 0.3.1-beta.8+build.2 only |
+| [Dev](https://dev.clockworkboss.com/) · unnumbered development | Exact 0.3.1-beta.17+build.5 |
 | [Beta](https://beta.clockworkboss.com/) · 0.3.1-rc.3 | 0.3.1-beta.13+build.23 and build.24 |
 | [Stable](https://workshop.clockworkboss.com/) · 0.2.4 | 0.2.0, 0.2.1 and 0.2.2 |
 
-None currently admits beta.17 build.5. Use its matching native editor. A wiki
-update does not upgrade the builder, install a JAR or make unsupported writes
-safe. Don't bypass the compatibility gate or assume the newest hostname is
-the right editor for every build.
+Use dev for build.5; that website deployment has been verified separately.
+Beta and stable still support the versions listed above. Check the wiki label,
+website and installed JAR each time you connect. Don't bypass a version or
+owner check to get an incompatible server through.
 
 ## Reading docs and editing a server are separate
 
@@ -26,17 +26,17 @@ admitted full/server build, owner permissions and a fresh server-issued
 Native build.24 and later are packaged with beta routing, but that default
 does not expand the beta site's declared version support.
 
-For an already supported older server, channel selection/reload and login
-remain separate from saving a boss. A channel reload can invalidate sessions;
-get a fresh link. Keep dev/beta/live relay identities separate. Do not copy
-keys or reuse a fragment on a different host. No live server settings are
-changed by publishing this wiki.
+Get a fresh link after changing and reloading the channel; the reload can
+invalidate your session. Changing channels and logging in won't save a boss.
+Keep dev/beta/live relay identities separate, and don't copy keys or reuse a
+fragment on another host. Publishing this wiki doesn't change live server settings.
 
 ## Keep each save scope clear
 
-In the native editor, child **Apply** updates its private parent draft.
-The parent shared-asset **Save** changes that library item. Saving a boss and
-reloading saved settings for a loaded encounter are separate again.
+Here's the part to keep track of while editing. In the native editor, child
+**Apply** puts the change in its private parent draft. The parent's shared-asset
+**Save** writes that library item. Save the boss separately, then reload saved
+settings if you want an already loaded encounter to use them.
 
 In the existing supported web release, **Save draft** stores the private
 server draft; **Publish draft** explicitly publishes it. Shared-library
@@ -44,11 +44,49 @@ Browse/drop transfers bytes for inspection. Inspection installs no independent
 copies and does not select/save/publish a boss. Reviewed **Import independent
 copies** is the separate library installation step. Older raw Music/Sound/Skin
 panels stage locally until **Upload**, while the legacy Move panel waits for
-**Inspect**. Those flows must not be treated as native beta.17 browser support.
+**Inspect**. These remain separate from a boss draft Save or Publish.
 
 The earlier beta.13 web walkthrough below remains versioned reference. Current
 native [libraries](Libraries-and-Assets), [boss creation](Creating-a-Boss) and
 [preview limits](Previewing-Models-and-Effects) have their own guides.
+
+## Connect build.5 to development
+
+Start with the matching build.5 full/server JAR and full-or-companion client.
+If Workshop is already enabled on your test server, connect it like this:
+
+1. Open `config/clockwork-bosses/workshop.properties` and keep unrelated settings.
+2. Keep `enabled=true`, `template_access_enabled=true` and `use_build_channel=true`
+   for the intended connected-editing setup. Set **`testing_channel=development`**.
+   The accepted value is `development`, not `dev`.
+3. Run `/boss workshop reload` as owner or from the server console.
+4. In Minecraft, run `/boss workshop open` to obtain a fresh one-use owner link.
+   It should start under `https://dev.clockworkboss.com/s/`.
+5. Check the selected server and exact version before editing. Save draft,
+   Publish draft and reloading saved encounters remain separate steps.
+
+Build.5 still comes with beta as its default. This testing override selects
+dev for the connection. When you clear it, the configured build-channel/explicit
+URL behavior takes over again. Check those settings, reload and get a fresh
+link each time you switch. Update the full server when needed; the companion
+doesn't host or update its API.
+
+## Create a browser draft, then use the full editor
+
+The browser can use your server's selected default to start a detached draft.
+To change that selection, **set or clear the server default in Minecraft**.
+Work through the eight browser pages, try the preview and audition the sounds.
+Page Reset uses the starting values pinned for that draft.
+
+Cancel leaves the parent as it was. Choose **Open template editor** to carry
+the draft into the full editor. You haven't run native Create boss by doing
+that. Use **Save draft** and **Publish draft** as separate explicit actions.
+
+Open the full browser editor when you want to add, reorder or link phases
+and shared sequences. Do placement and guided creation validation in-game.
+Check JSON prop textures in Minecraft too. The ground-collision preview has a
+flat floor; it doesn't use your loaded world terrain. [Testing](Compatibility-and-Testing#verified-dev-website-evidence)
+records what the automated and isolated software-browser checks covered.
 
 <details>
 <summary>Published beta.13 build.23 reference and earlier history</summary>

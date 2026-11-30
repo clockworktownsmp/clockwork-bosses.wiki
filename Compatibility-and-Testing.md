@@ -34,10 +34,11 @@ tests; they do not establish current shader-pack or multiplayer acceptance.
 
 ## Hosted compatibility remains separate
 
-Dev builder metadata admits only **0.3.1-beta.8+build.2**. Beta Workshop
-**0.3.1-rc.3** admits **beta.13 builds 23/24**. Neither admits beta.17 build.5.
-The new dev wiki is independently captured under `/wiki`; builder bytes,
-compatibility, APIs/relay and stable/beta services are protected.
+The verified dev builder admits exact **0.3.1-beta.17+build.5**. Its
+`web_version` remains null: unnumbered development, not official beta promotion.
+Beta Workshop rc.3 still admits beta.13 builds 23/24, and stable is unchanged.
+The wiki is independently captured under `/wiki`; this status update does
+not replace builder bytes, APIs/relay or stable/beta services.
 
 ## Still needed
 
@@ -51,6 +52,31 @@ new mesh, opacity combination or driver.
 Use [the current checklist](Playtest-Checklist). The previous beta/web evidence
 below is retained with its exact older version rather than promoted to current
 native or authenticated-owner acceptance.
+
+## Verified dev website evidence
+
+The separately frozen dev site uses the current build.5 schema and retains
+native/core/JAR identity. Its recorded runs report:
+
+| Recorded website check | Result and boundary |
+| --- | --- |
+| Editor | 1,192 total: 1,138 passed, zero failed, 54 individually listed optional historical/native-fixture skips. |
+| Relay | 121 total: 120 passed, zero failed, one optional skip. |
+| Exact local Worker | 456 root/scoped asset responses checked against the frozen capture. |
+| Isolated software browser | Default Warden rendering, all eight creation pages, byte-preserving Cancel, page Reset, explicit finish into a named local draft and narrow-dialog layout. |
+| Synthetic GLB shader probe | Alpha 255 → 128 → 0 → 255 with no WebGL errors in isolated software Chromium. |
+
+Those checks do not establish authenticated real-owner editing, native
+gameplay, hardware GPU/shader packs, context loss, multiplayer or performance.
+The skipped exact-JAR/GLB/native/schema fixtures were not silently promoted
+to passes. The complete lists and retained setup failures stay with the release
+evidence; older results retain their tested versions.
+
+The browser can read/use the server default for a detached creation draft.
+Setting/clearing it, native placement and guided validation remain in-game.
+Use the full template editor for phase/sequence structure. Ground preview uses
+a flat floor; native destination-particle paths are approximate and JSON props
+still require Minecraft rendering. Software previews do not erase those limits.
 
 <details>
 <summary>Published beta.13 build.23 reference and earlier history</summary>

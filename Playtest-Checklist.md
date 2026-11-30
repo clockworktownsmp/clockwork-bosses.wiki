@@ -2,8 +2,9 @@
 
 **Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
 
-These are checks to perform for your encounter, not a list of fresh passes.
-Keep the server/client versions and installed addons in the record.
+Let's check the saved encounter before players use it. Work through the
+list and record your server/client versions and installed addons. An unchecked
+item here hasn't passed just because it's written down.
 
 ## Create and save
 
@@ -42,12 +43,15 @@ Keep the server/client versions and installed addons in the record.
 
 ## Acceptance remains versioned
 
-The recorded build.5 native import/wizard smoke and adapter/parity checks are
-focused results. They do not replace a full regression, actual multiplayer,
-GPU/shader/context-loss or measured performance pass. Multiplayer requiring
-other players remains deferred. Earlier compatibility results keep their
-original builds. Hosted builders still do not admit beta.17; don't synthesize
-owner acceptance from a documentation deployment.
+Use the recorded build.5 native import/wizard smoke and adapter/parity checks
+for the things they actually covered. Still run a full regression, actual
+multiplayer, GPU/shader/context-loss and measured performance checks. Multiplayer
+that needs other players remains deferred, and earlier compatibility results
+keep their original builds.
+
+The dev website now admits exact beta.17 build.5. Select `testing_channel=development`,
+reload Workshop and get a fresh link, then test the actual owner workflow.
+Publishing the docs or website doesn't tell us that workflow passed.
 
 <details>
 <summary>Published beta.13 build.23 reference and earlier history</summary>

@@ -9,10 +9,10 @@ the companion does not host it. Native audio import now sends its selected
 category through inspection and confirmation, with existing finite limits
 and final decoding/publication checks in the shared media store.
 
-API availability does not make a hosted editor compatible. Dev admits beta.8
-build.2 and beta admits beta.13 builds 23/24; neither admits native beta.17
-build.5. The route table below and older web evidence are contract/reference
-material, not an instruction to bypass compatibility or owner checks.
+API availability does not itself grant hosted admission. The separately
+verified dev website now admits exact native beta.17 build.5; beta still admits
+beta.13 builds 23/24. The contract table and older web evidence retain their
+version scope. Owner/session, revision and final server validation still apply.
 
 This is the full server's **build.23 contract**, consumed by published beta
 Workshop **0.3.1-rc.2**. It is separate from the stable 0.2.2 API. The client companion contains editor defaults

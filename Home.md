@@ -23,19 +23,21 @@ shows where things moved.
 
 ## Native version and hosted builder are separate
 
-Reading this [development wiki](https://dev.clockworkboss.com/wiki/) does not
-make the hosted builder compatible with the new core. Dev currently admits
-only **0.3.1-beta.8+build.2**. Beta Workshop **0.3.1-rc.3** admits
-**0.3.1-beta.13+build.23** and **build.24**. Neither declaration admits
-beta.17 build.5. Use the matching native editor for this development build;
-don't bypass an unsupported-version message. [Workshop](Workshop) explains
-the boundary and [Versions](Versions-and-Release-Status) lists the surfaces.
+The [dev builder](https://dev.clockworkboss.com/) now admits exact native
+**0.3.1-beta.17+build.5**. It remains an unnumbered development website
+(`web_version: null`), separate from official beta promotion. Beta Workshop
+**0.3.1-rc.3** still admits **beta.13 builds 23/24**; stable stays separate.
 
-Public [0.2.2](https://workshop.clockworkboss.com/wiki/) and the
-[published beta wiki](https://beta.clockworkboss.com/wiki/) remain separate.
-Existing presets keep their saved values. The ready-to-fight starter uses a
-16-block proximity trigger; the boss-bar/player-support arena is a separate
-setting, normally a 32-block Radius for a new template.
+Build.5 is packaged with beta routing. To test through dev, use
+`testing_channel=development`, reload Workshop and obtain a fresh owner link.
+[The connection steps](Workshop#connect-build5-to-development) explain the
+exact settings and save scopes. Reading this wiki alone doesn't connect a server.
+
+Want to start in the browser? It can use your server default for a detached
+draft. Set or clear that default in-game. Work through the eight pages, use
+Reset, preview the setup and listen to the sounds, then choose **Open template editor**
+to keep going in the full editor. Placement and guided validation stay in-game.
+See [Workshop](Workshop) and [the testing record](Compatibility-and-Testing).
 
 ## What's new since the earlier wiki
 

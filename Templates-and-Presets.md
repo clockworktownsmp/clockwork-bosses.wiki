@@ -4,16 +4,17 @@
 
 ## Current creation and defaults
 
-**Templates → New** now opens [the guided creation flow](Creating-a-Boss).
-Choose the ready-to-fight starter, a preset or the selected server default.
-Selecting one active template exposes **Set as default**; **Clear default**
-removes that selection without deleting the template. Existing boss copies
-are not rewritten. Open drafts pin their starting revision and can require
-reopening if the source changes before creation.
+Open **Templates → New** to start [the guided creation flow](Creating-a-Boss).
+Choose the ready-to-fight starter, a preset or your selected server default.
+To pick a default, select one active template and use **Set as default**.
+Use **Clear default** to remove that selection while keeping the template.
+Existing boss copies stay as they are. An open draft keeps its starting
+revision; reopen it if the source changes before creation and causes a conflict.
 
-The current browser uses a left navigation rail. Template Hide/Show changes
-browser organization, not spawning or the underlying files. Drafts are separate
-from saved templates; Refresh reloads the catalog, not your unfinished work.
+Find Templates in the browser's left rail. Use Hide/Show to organize what you
+see; it won't change spawning or the underlying files. Keep track of your
+drafts separately from saved templates. Refresh reloads the catalog, not your
+unfinished work.
 
 ## Templates and Presets library in build.7
 

@@ -18,8 +18,9 @@ running encounter.
 | **Export boss project…** | Collects the saved boss and its linked dependencies into a portable `.cwboss` snapshot. It does not convert or rewrite the source boss. |
 | **Confirm import** | Installs the reviewed package under a fresh boss name, copying dependencies and remapping the imported references. |
 
-Keep editing the live JSON under the boss folder. Use the `.cwboss` archive
-when you want to share or transfer it; don't replace the live JSON with the ZIP.
+Keep working on the live JSON in the boss folder. When you're ready to share
+or transfer the boss, use the `.cwboss` archive. Leave the live JSON in place;
+don't replace it with the ZIP.
 
 ## Convert a legacy boss deliberately
 
@@ -45,11 +46,11 @@ bytes. The project manifest records its backup identity. The old top-level
 `template.json` can also be retired as `template.json.legacy-backup`; that extra
 rename is optional cleanup, not the only backup.
 
-Once `project/` exists, the loader uses `project/boss.json`. If that project
-is invalid, you'll get an error. It won't quietly load the older legacy
-definition. Keep your backups and check the error before changing files;
-deleting project files to force a fallback can hide the problem. If you still
-have an older draft open, reopen it and review the revision before saving.
+Once `project/` exists, the loader reads `project/boss.json`. If that project
+is invalid, stop and read the error; it won't quietly load the old legacy
+definition. Keep your backups. Deleting project files to force a fallback can
+hide the problem. If you have an older draft open, reopen it and check the
+revision before saving.
 
 Ordinary **Save** keeps a legacy boss in legacy format and a converted boss in
 project format. Keeping the format doesn't mean every edited JSON byte stays
@@ -57,10 +58,10 @@ unchanged; the exact-byte promise here is for the conversion backup.
 
 ## Export the saved boss
 
-Save your edits, open **Boss project**, then choose **Export boss project…**.
-The native client writes a timestamped `.cwboss` file to `clockwork-exports/`
-inside that Minecraft instance's game folder. Wait for the exported-file message.
-If the boss changed elsewhere, reopen it before exporting again.
+Save your edits first. Open **Boss project** and choose **Export boss project…**,
+then wait for the exported-file message. You'll find the timestamped `.cwboss`
+in `clockwork-exports/` inside that Minecraft instance's game folder. If someone
+changed the boss elsewhere, reopen it before exporting again.
 
 The package snapshots linked moves, shared animations, model/prop assets and
 supported media dependencies discovered from the saved boss. Template-local
@@ -83,10 +84,10 @@ implementations, the Minecraft world and a live fight aren't included.
 5. Open the new boss and review its copied moves, model, animations, music and
    other settings before loading an encounter.
 
-Confirm the same file you inspected. The package hash has to match, so if
-you change the archive, inspect it again. Import won't replace an existing
-boss folder, even if its name matches the package. If the suggested `_copy`
-name is already taken, choose another one.
+Use the same file for inspection and confirmation. The package hash has to
+match, so inspect it again if you change the archive. Import creates a fresh
+boss folder; it won't replace one that's already there. If the suggested
+`_copy` name is taken too, give it another unused name.
 
 Import creates independent dependency IDs and rewrites the imported links,
 including supported boss-specific move overrides. Existing bosses and shared
@@ -120,7 +121,7 @@ expanded** and **512 archive entries**. The nested library package has separate
 limits of **8 MiB compressed** and **24 MiB expanded**. Each nested package must fit those bounds, including its manifest.
 
 Export, inspect and import share the same capacity limit for decoded projects.
-If you get **Busy**, give the current work time to finish before retrying.
+If you get **Busy**, let the current work finish before trying again.
 Workshop returns HTTP `429` with `Retry-After: 5`.
 
 - **Save your edits before converting or exporting:** save the boss first.
@@ -132,10 +133,11 @@ Workshop returns HTTP `429` with `Retry-After: 5`.
 
 ## Use the matching builder
 
-The native editor and [published beta builder](https://beta.clockworkboss.com/)
-use the connected server's project contract. Workshop **0.3.1-rc.2** supports
-exact native **0.3.1-beta.13+build.23**. Use [the connection steps](Workshop#connect-your-build23-server)
-and a fresh owner link after selecting beta. Export, inspection, fresh-name
+The native editor and [dev builder](https://dev.clockworkboss.com/) use the
+connected server's project contract. Dev now admits exact native
+**0.3.1-beta.17+build.5**; beta Workshop rc.3 retains build.23/build.24 support.
+Use [the development connection steps](Workshop#connect-build5-to-development)
+and a fresh owner link for the intended server. Export, inspection, fresh-name
 import and explicit conversion remain separate operations.
 
 Public [0.2.2](Public-Release-0.2.2) keeps its release-specific instructions.

@@ -4,25 +4,26 @@
 
 ## Current native authoring
 
-The revised library uses the left category rail and top action rows. The
-move workbench's **Apply** still changes its parent asset draft; parent
-**Save** writes the shared move. Per-boss customization remains separate
-from changing the shared base.
+Choose Moves from the library's left rail, then use the action rows above
+the browser. In the move workbench, **Apply** puts your changes in the parent
+asset draft. The parent's **Save** writes the shared move. Before saving,
+decide whether you want a shared change or just this boss's customization.
 
 Additional shapes now validate only their declared local settings, preserving
 opaque existing shape data. Animation/sound/boss-motion/target cues remain
 move-wide. Use [object appearance](Animation-Visibility-and-Opacity) and
 [particle controls](Particle-Randomness-and-Ground-Collision) for the newer
-native settings. The older web customization section below is not beta.17
-hosted-builder admission.
+native settings. The older web customization section keeps its checkpoint
+scope; current dev admission and browser limits are recorded in [Workshop](Workshop).
 
 ## Staged beta: shared animations and portable dependencies
 
-Warden animations can be authored through **Animations → New → Animation for
-saved model…** with a saved setup's props visible. Apply the animation draft,
-save the shared clip, then choose it from a move's animation chooser with
-**Use animation**. Shared clip edits affect linked moves on reload; duplicate
-for an independent copy. Model, clip, move and boss saves remain separate.
+To animate a Warden, open **Animations → New → Animation for saved model…**.
+You'll see the saved setup's props while you work. Apply the animation draft,
+save the shared clip, then pick it in the move's animation chooser with
+**Use animation**. Duplicate it first if you need an independent copy; changing
+a shared clip affects linked moves on reload. Save the model, clip, move and
+boss separately as needed.
 
 Use [saved models and animations](Saved-Models-and-Animations) for rig boundaries.
 A [portable boss project](Portable-Boss-Projects) snapshots the saved boss's
@@ -36,11 +37,11 @@ selected media, and independent import remaps it to the new copy.
 
 ## Attack animations on shared sequence entries
 
-Select an active entry in a shared sequence and open **Attack animations…**
-to set its Move start, Melee swing and Sonic charge choices. Saving edits to
-the shared sequence updates its shared choices after reload. Use **Customize
-for this boss** to keep an independent sparse override on the boss. The
-override follows the entry's stable ID when the sequence is reordered.
+Select an active shared-sequence entry and open **Attack animations…** to
+choose its Move start, Melee swing and Sonic charge clips. Save the shared
+sequence to update those shared choices after reload. Want the change only
+on this boss? Use **Customize for this boss** to keep a sparse override there.
+It follows the entry's stable ID even if you reorder the sequence.
 
 The runtime applies that patch to the shared entry before resolving its
 bindings against the boss and phase. A standalone shared sequence can choose
@@ -80,8 +81,8 @@ one alone.
    another sequence…** chooses the shared sequence reference.
 2. Choose **Customize for this boss**. Edit an entry's effective settings in
    the private customization draft.
-3. Use Inherit for a field that should follow its shared/base choice. Apply
-   a child settings edit back to the sequence draft when you're ready.
+3. Choose Inherit wherever you want to keep following the shared/base choice.
+   Apply each child settings edit back to the sequence draft when you're ready.
 4. Choose **Apply to boss draft**. This writes sparse settings patches under
    the sequence and entry's stable IDs, without flattening the sequence or
    saving a shared file. **Cancel** writes nothing.

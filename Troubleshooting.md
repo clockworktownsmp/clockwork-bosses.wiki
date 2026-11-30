@@ -15,8 +15,9 @@
   mesh does not give every joint its own surface. Use separate mesh groups.
 - **A particle seek is still preparing:** cold ground-collision seeks may take
   several bounded frames. The flat preview is not a loaded-world collision test.
-- **The hosted builder refuses beta.17:** its compatibility metadata still
-  admits older builds. Use the native editor; the wiki update does not lift it.
+- **The builder refuses build.5:** confirm the dev host and exact native
+  version. The JAR still defaults to beta; use `testing_channel=development`,
+  reload Workshop and obtain a fresh owner link. Don't bypass the gate.
 
 See [audio import](Sounds-and-Music#current-development-audio-import),
 [creation](Creating-a-Boss), [animation](Animation-Visibility-and-Opacity) and
@@ -30,11 +31,13 @@ finish loading. For a rig mismatch, check joint IDs, hierarchy, rest pose and
 bind matrices. Renaming the file won't make those match. See
 [saved models and animations](Saved-Models-and-Animations).
 
-Save before conversion/export. Reopen a stale boss revision, reinspect a changed
-package and choose an unused name for import. Do not borrow missing dependencies
-from a similarly named destination asset or delete project metadata to force a
-legacy fallback. See [portable boss projects](Portable-Boss-Projects).
-These draft instructions have source/isolated evidence, not final client acceptance.
+Save before converting or exporting. If the boss revision is stale, reopen
+it. If the package changed, inspect it again. Choose an unused name for import,
+and fix missing dependencies at the source; a similarly named destination
+asset isn't a substitute. Keep project metadata in place instead of deleting
+it to force a legacy fallback. See [portable boss projects](Portable-Boss-Projects).
+These draft instructions have source/isolated evidence; final client acceptance
+still needs its own check.
 
 ## Staged beta fixes for import recovery and effect editors
 
@@ -65,16 +68,17 @@ skin, an owned part, an unavailable/deleted asset or an invalid filename is
 not a usable Warden choice. Edit a managed skin through its asset workflow,
 not by overwriting its generated PNG alias.
 
-Resuming keeps your unsaved fields and original conflict revision but refreshes
-server catalog hints. If the boss changed elsewhere, a fresh catalog doesn't
-make the old boss draft safe to overwrite. Review the saved version first.
+Resume the draft to refresh the server catalog hints while keeping your
+unsaved fields and original conflict revision. If someone changed the boss
+elsewhere, review the saved version first. Refreshing the catalog won't make
+that old boss revision safe to overwrite.
 
 ## Local web previews or Apply fail
 
 Let the model/equipment media finish loading. If a refresh fails, the reviewed
-scene waits for a new source notification instead of retrying forever. A
-successful repair restores the retained tick and playback intent. A changed
-owner/model/revision still needs its own review; don't bypass it.
+scene waits for a new source notification. Once repaired, it returns to the
+retained tick and playback intent. Check a changed owner/model/revision
+separately; don't bypass that review to get the preview running.
 
 Invalid typed metadata blocks Apply. A sequence's changed shared revision,
 link or parent also rejects stale Apply; retry a transient lookup or reopen

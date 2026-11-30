@@ -4,34 +4,37 @@
 
 ## Current native library layout
 
-Choose the library in the **left vertical rail**. The browser is in the
-middle, with preview/details on the right. The top rows offer **New / Import… /
-Export** and **Organize / Duplicate / Trash**. Presets use **Create boss**;
-Templates/Presets use **Hide/Show** rather than deleting the boss files.
+Pick your library from the **left vertical rail**. Browse in the middle and
+check the preview/details on the right. Look above the browser for **New / Import… /
+Export** and **Organize / Duplicate / Trash**. In Presets, use **Create boss**.
+Templates/Presets use **Hide/Show** to organize the browser while keeping the boss files.
 
-Views and **Location** filter the catalog. **Search…**, **Drafts…** and
-**Refresh** share a row; narrow windows compact controls instead of restoring
-the old horizontal tab strip. Drafts offers the relevant library/template
-recovery choices. Parked template drafts are session-local. Refresh reloads
-the current catalog and keeps draft recovery distinct from a saved item.
+Use views and **Location** to filter the catalog. You'll find **Search…**,
+**Drafts…** and **Refresh** together on one row. In a narrow window, the controls
+compact; the old horizontal tabs don't come back. Look in Drafts for the
+library/template recovery choices. Parked template drafts last for the session.
+Refresh reloads the catalog; recovering a draft still isn't saving that item.
 
 **Templates → New** opens [boss creation](Creating-a-Boss). Selecting an active
 template offers Set as default/Clear default. For existing reusable assets,
 child Apply still returns to a private parent draft, then parent Save writes
 the shared item. A boss Save and Reload saved are separate operations.
 
-Native **Import…** arms Browse/drop. Selecting a file sends bytes for server
-inspection; explicit **Confirm import** publishes admitted assets. Inspection does not
-install the copies. In Sounds, choose Voice or Music before Browse/review.
-Both review and confirmation use that category. Changing it clears the review
-and asks you to select the file again. Browse lists folders plus `.ogg` files,
-including uppercase `.OGG`; the extension alone does not prove valid Vorbis.
+Open native **Import…** before using Browse or drop. Choosing a file sends
+its bytes to the server for inspection. Read the review, then use **Confirm import**
+to publish the admitted assets; inspection alone installs no copies.
+
+In Sounds, choose Voice or Music before Browse/review. Review and confirmation
+both use that choice. Change the category and you'll need to select the file
+again. Browse shows folders and `.ogg` files, including uppercase `.OGG`.
+The extension gets a file onto the list; the server still has to validate Vorbis.
 [The audio walkthrough](Sounds-and-Music#current-development-audio-import)
 gives the limits and full-server requirement.
 
 The retained twelve-row web intake matrix describes the earlier admitted web
 release. Its **Import independent copies** confirmation is a web label; current
-native import uses **Confirm import**. Neither grants the hosted builder beta.17 support.
+native import uses **Confirm import**. The verified dev builder now admits
+exact beta.17 build.5; beta and stable keep their separate version declarations.
 
 Let's start with where everything goes. The libraries share the same browser,
 so you can search, use folders and groups, keep favorites, find recent items,
@@ -91,11 +94,11 @@ and [portable boss projects](Portable-Boss-Projects) for a whole encounter.
 
 ## Use the asset editor, then save the right thing
 
-Native moves and Warden animations now return through the common asset editor.
-An animation workbench's **Apply animation** returns its changes to that
-asset draft; the parent **Save** writes the shared clip and refreshes the
-library catalog. Escape or Cancel should return to the current library
-workflow, rather than an obsolete move/animation browser.
+Open native moves and Warden animations through the common asset editor.
+Use **Apply animation** in the workbench to return to the asset draft, then
+the parent's **Save** to write the shared clip and refresh the catalog. Check
+Escape or Cancel too: you should return to the current library workflow,
+without getting sent into the old move/animation browser.
 
 In the published beta builder, the specialized editor exposes **Edit
 model metadata** for independent GLB models, GLB props and JSON props. Set
@@ -130,15 +133,16 @@ hosted anonymous checks do not establish an authenticated-owner browser round tr
 | Skins | `.png`, `.cwasset` | Inspect, then confirm independent copies. Managed alias filename writes remain reserved. |
 
 For shared-library imports, Browse/drop **sends the selected file bytes to the
-connected full server for inspection**. It validates the exact bytes and
-returns a review. Inspection creates no installed library copies and doesn't
-select, save or publish a boss.
+connected full server for inspection**. Let the server check those exact bytes,
+then read its review. At this point you haven't installed library copies or
+selected, saved or published a boss.
 
-Read the review, check the independent-copy confirmation and choose **Import
-independent copies** to install the admitted assets. Choosing one for a boss
-and saving/publishing the boss are still separate steps. Wrong type, size,
-file count, directories, unavailable owner/session and busy state are rejected.
-After an uncertain confirmed transfer, refresh the library before retrying.
+Read the review and check the independent-copy confirmation. When it's right,
+choose **Import independent copies** to install the admitted assets. Then choose
+an asset for your boss and save/publish that boss separately. The server rejects
+wrong type, size, file count, directories, unavailable owner/session and busy
+state. If you aren't sure a confirmed transfer finished, refresh the library
+before trying again.
 
 The older raw Music, Sound and Skin panels work differently: choosing or
 dropping a file stages it locally until **Upload**. The legacy Move panel

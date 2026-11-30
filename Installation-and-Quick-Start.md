@@ -4,8 +4,8 @@
 
 ## Install the supplied development build
 
-Use Minecraft **26.3**, Java **25**, Fabric Loader **0.19.5 or newer** and
-compatible Fabric API; the current baseline uses **0.161.0+26.3**.
+Start with Minecraft **26.3**, Java **25**, Fabric Loader **0.19.5 or newer**
+and a compatible Fabric API. The current baseline uses **0.161.0+26.3**.
 
 | Where | Install |
 | --- | --- |
@@ -13,10 +13,10 @@ compatible Fabric API; the current baseline uses **0.161.0+26.3**.
 | Client | The matching full JAR **or** `clockwork_bosses-client-0.3.1-beta.17+build.5.jar`. Choose one client distribution. |
 
 The companion declares Mod Menu **21.0.0+** and Text Placeholder API
-**3.2.0+26.3**. Use the supplied matching dependency setup. Optional addons
-need exact-core compatibility checks. Replace JARs with the game/server stopped,
-then restart. A companion-only update does not repair an older full server's
-audio importer or server validation.
+**3.2.0+26.3**. Use the supplied matching dependencies, and check optional
+addons against the exact core build. Stop the game/server before replacing
+JARs, then restart. Update the full server too; changing only the companion
+won't fix an older server's audio importer or validation.
 
 ## Make your first boss
 
@@ -24,8 +24,8 @@ audio importer or server validation.
 2. Choose **Ready-to-fight starter**, a boss preset, or **Server default**
    if one is configured. Give the boss an unused lowercase template ID,
    such as `gatekeeper`.
-3. Work through the [creation wizard](Creating-a-Boss). Set spawn/activation
-   and arena deliberately; check the phases, sounds and rewards.
+3. Work through the [creation wizard](Creating-a-Boss). Choose where the boss
+   spawns, what activates it and where the arena is. Check phases, sounds and rewards.
 4. On Review, resolve the listed issues, then choose **Create boss**.
 5. Choose **Open template editor** for more detail. Further changes need
    **Save**. Use **Reload saved** for an encounter that is already loaded.
@@ -38,13 +38,22 @@ The wizard's **Spawn test boss** action requires the relevant spawn permission.
 
 ## Use the native editor for this version
 
-The hosted dev builder still declares only beta.8 build.2, and hosted beta
-declares beta.13 builds 23/24. Neither admits beta.17 build.5. This new wiki
-does not update their schema, compatibility, authentication or relay. Use the
-matching native editor and [playtest checklist](Playtest-Checklist).
+You can also use the [matching dev builder](https://dev.clockworkboss.com/),
+which now admits exact beta.17 build.5. The website remains development with
+no numbered web release. Beta and stable hosts keep their older declarations.
 
-The full JAR hosts the server API. A client companion does not replace that
-server. Public [0.2.2](Public-Release-0.2.2) keeps its own instructions.
+Build.5 still defaults to beta routing. On an already enabled test server,
+set `testing_channel=development` while keeping `use_build_channel=true`, run
+`/boss workshop reload`, then obtain a fresh `/boss workshop open` link.
+[The full connection steps](Workshop#connect-build5-to-development) explain
+the owner/session and channel boundaries. Use the native wizard for placement,
+guided validation and setting/clearing the server default.
+
+The full JAR hosts the API, so keep it installed on the server. In the web
+creation flow, you're working on a detached draft before moving into the full
+editor. Save draft and Publish are separate steps. Use [the playtest checklist](Playtest-Checklist)
+before opening the fight to players. Public [0.2.2](Public-Release-0.2.2)
+keeps its own instructions.
 
 <details>
 <summary>Published beta.13 build.23 reference and earlier history</summary>

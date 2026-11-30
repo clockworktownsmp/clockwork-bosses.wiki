@@ -4,10 +4,11 @@
 
 ## Choose the right preview for this development build
 
-Use the matching native creation wizard, animation workbench and move editor
-for current beta.17 features. The hosted builders do not yet admit that core.
-This page's earlier web walkthrough describes the separately published beta.13
-release, not browser support for the new wizard, object opacity or particle ranges.
+Use the matching native editors or the verified dev website for exact beta.17
+build.5. Dev has the current schema, creation draft, visibility/opacity and
+particle controls. You can start a web draft from the server default, but set
+that default in-game. Placement and guided validation stay native too. The
+earlier web walkthrough below keeps its beta.13 checkpoint label.
 
 Native object visibility/opacity is [documented here](Animation-Visibility-and-Opacity).
 Native ground collision uses the display floor; actual loaded terrain and
@@ -42,18 +43,17 @@ retarget it to another rig. Use compatible authored clips for that model.
 
 ## Put the move together in one scene
 
-The reviewed effect and standalone authored-animation previews share a scene
-for the selected body, persistent equipment, authored attachments, detached
-throws and cosmetic effects. Play the whole move, then pause and scrub to
-inspect how its pieces line up. Standalone authored clips retain their
-native **1–12,000 tick** range.
+Now put the pieces together. The reviewed effect and standalone authored-animation
+previews can show the selected body, persistent equipment, authored attachments,
+detached throws and cosmetic effects in one scene. Play the move, then pause
+and scrub to see how they line up. Standalone authored clips keep their native
+**1–12,000 tick** range.
 
-Use **Frame preview** to fit the normal full-size body, current equipment and
-a bounded sample of cosmetic effects. The helper floor doesn't set the fit.
-Orbit and zoom remain yours to adjust. This is an estimate, not proof that
-every extreme pose or particle path fits the frame. Collapsed-arrival framing
-keeps normal body/attached-prop size, while detached flights keep their sampled
-frame.
+Use **Frame preview** to fit the normal full-size body, current equipment
+and a bounded sample of cosmetic effects. Then orbit and zoom to check the
+details. The helper floor doesn't set the fit, and extreme poses or particle
+paths can still go outside the frame. Collapsed-arrival framing keeps the
+normal body/attached-prop size; detached flights keep their sampled frame.
 
 A camera-only redraw doesn't advance the move clock, fetch media or resample
 the body/equipment. Prepared-media changes gate the complete scene before it
@@ -67,11 +67,12 @@ In the shared asset editor, **Edit model metadata** opens typed anchors/grips
 and a default anchor for independent GLB models, GLB props and JSON props.
 GLB bodies also expose facing and persistent equipment.
 
-Apply changes the private parent asset draft; Cancel leaves it alone. The
-separately confirmed **Save shared asset** writes the shared change. It keeps
-the model blob, header, rig identity, unknown members and untouched number
-values intact. Invalid typed fields block Apply instead of being silently
-changed. Recheck the parent identity/revision after another editor changes it.
+Apply when you're ready to put the metadata in the private parent asset
+draft, or Cancel to leave it as it was. Confirm **Save shared asset** separately
+to write the shared change. That keeps the model blob, header, rig identity,
+unknown members and untouched number values intact. Fix invalid typed fields
+before applying; the editor won't silently change them. If another editor has
+changed the parent, check its identity/revision again.
 
 ## Finish the check in Minecraft
 
@@ -79,10 +80,10 @@ Native AI, world lighting, Minecraft sound events, collision and accepted
 damage aren't run by this web scene. **Textured JSON prop preview requires
 Minecraft for this beta**; its metadata can still be edited locally.
 
-Check the model/materials and move in the exact game build, then test the
-intended shader setup and equipment. Actual browser Canvas2D/WebGL, context
+Take the model/materials and move into the exact game build. Test the equipment
+and shader setup you plan to use. Actual browser Canvas2D/WebGL, context
 loss/recovery, authenticated owner save/reopen, GPU, gameplay and performance
-acceptance remain separate. The documented multiplayer pass is still deferred.
+each need their own acceptance checks. The documented multiplayer pass is still deferred.
 
 See [models and animation](Saved-Models-and-Animations),
 [sequence customization](Moves-and-Sequences#customize-a-linked-sequence-in-the-local-web-candidate)
@@ -100,3 +101,15 @@ authenticated libraries, server-backed GLB resources or an owner save/reopen
 workflow. Minecraft gameplay, shader packs, context loss, multiplayer and
 performance remain separate. Don't extend one observed visual path to those
 unrun paths.
+
+## Current dev preview evidence
+
+The current frozen site was observed in isolated software Chromium: the
+Default Warden rendered, eight creation pages opened, Cancel preserved the
+downloaded parent JSON, Reset worked, and finish opened a named local draft.
+A separate synthetic GLB shader probe sampled alpha 255 → 128 → 0 → 255
+without WebGL errors. These are bounded software-render results, not a real
+owner's imported GLB, native gameplay, hardware GPU/shader-pack or performance
+acceptance. Ground preview is a flat floor; JSON props remain in-game-required.
+See [Testing](Compatibility-and-Testing#verified-dev-website-evidence).
+

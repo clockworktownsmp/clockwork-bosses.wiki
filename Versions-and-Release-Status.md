@@ -13,7 +13,7 @@ This wiki publication does not publish native JARs or create a download release.
 | --- | --- |
 | Current native development | Supplied beta.17 build.5: creation wizard, revised libraries, animation appearance, particle controls and category-aware audio imports. |
 | Development wiki | This documentation follows the current native development source. |
-| Hosted development builder | Its metadata admits only 0.3.1-beta.8+build.2. Updating the wiki does not expand that declaration. |
+| Hosted development builder | The verified dev capture admits exact 0.3.1-beta.17+build.5. `web_version` is null: development, not a numbered beta release. |
 | Published beta builder | Workshop 0.3.1-rc.3 admits beta.13 build.23 and build.24. It does not admit beta.17 build.5. |
 | Published beta wiki | [The separate beta wiki](https://beta.clockworkboss.com/wiki/) retains its reviewed beta.13 build.23 snapshot. |
 | Stable release | [0.2.2](https://workshop.clockworkboss.com/wiki/) and Workshop 0.2.4 remain separate. Stable Workshop declares 0.2.0/0.2.1/0.2.2 support. |
@@ -42,6 +42,21 @@ and [particle controls](Particle-Randomness-and-Ground-Collision) for the steps.
 The current release identity and source hashes are retained in this wiki's
 [source record](https://dev.clockworkboss.com/wiki/source.json). Older results
 below keep their original version scope; they are not current acceptance.
+
+## Matching the development website
+
+The deployed dev website uses the current build.5 schema. Native JARs and
+core source are unchanged by that website publication, and official beta
+promotion is still pending. The JAR's packaged beta default also remains.
+For dev testing use `testing_channel=development`, then
+`/boss workshop reload` and a fresh `/boss workshop open`.
+[Workshop](Workshop#connect-build5-to-development) gives the full steps.
+
+Browser default-template use and creation are detached-draft operations.
+Default setting/clearing and native placement/guided validation remain in-game.
+The website's automated and isolated software-browser results are recorded in
+[Testing](Compatibility-and-Testing#verified-dev-website-evidence); they do
+not establish authenticated owner, native gameplay or hardware GPU acceptance.
 
 <details>
 <summary>Published beta.13 build.23 reference and earlier history</summary>

@@ -2,13 +2,15 @@
 
 **Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
 
-The reference below retains earlier version-specific details. For this beta's
-current editor and transferable assets, start with [Libraries](Libraries-and-Assets),
-[the editor](In-Game-Editor) and [portable boss projects](Portable-Boss-Projects).
-Use the installed build's schema, action catalog and permission checks when
-authoring or integrating an addon. The action API remains experimental and
-requires exact-core compatibility. [Testing](Compatibility-and-Testing)
-records the current beta evidence and its limits.
+Want to try the lightning example? Keep its earlier version-specific details
+with the reference below. For this beta's current editor and transferable
+assets, start with [Libraries](Libraries-and-Assets), [the editor](In-Game-Editor)
+and [portable boss projects](Portable-Boss-Projects).
+
+When you build or integrate an addon, use the installed build's schema, action
+catalog and permission checks. The action API is still experimental and needs
+exact-core compatibility. Check [Testing](Compatibility-and-Testing) for the
+current beta evidence and its limits.
 
 
 <details>

@@ -2,9 +2,8 @@
 
 **Development 0.3.1-beta.17+build.5 · Minecraft 26.3 / Fabric.** The supplied build is not yet promoted to the official beta. Public [0.2.2](Public-Release-0.2.2) stays separate.
 
-Let's get one small encounter working before we make it complicated. The
-wizard creates a new boss; the full template editor is where you return for
-further customization.
+Let's get one small fight working, then build on it. Start a new boss in the
+wizard. Once it's created, use the full template editor to keep working on it.
 
 ## Choose a starting point
 
@@ -14,16 +13,16 @@ further customization.
 3. Enter a new Template ID: 1–64 lowercase letters, numbers, dots, underscores
    or hyphens. Use an ID that has no existing boss folder.
 
-The starter has 120 health, a default Warden skin, a 16-block proximity
-activation radius, melee damage 8 and sonic damage 6, with an opening Combat
-phase. Those are starting values, not a promise that every preset uses them.
-The encounter/player-support arena is separate from the wake-up trigger.
-Nothing is saved merely by opening or browsing the draft.
+The starter gives us 120 health, a default Warden skin, a 16-block proximity
+activation radius, melee damage 8 and sonic damage 6, and an opening Combat
+phase. Check those values again if you choose a preset; it can have different
+settings. Keep the encounter/player-support arena separate from the trigger
+that wakes the boss. Opening the draft and looking around won't save anything.
 
 ## Work through the eight pages
 
-Use **Next ›**, Back or the step list. Review is available before the final
-page, so you can check what remains without guessing.
+Use **Next ›**, Back or the step list to move around. You can open Review
+before the last page if you want to see what still needs doing.
 
 | Step | What to check |
 | --- | --- |
@@ -36,50 +35,54 @@ page, so you can check what remains without guessing.
 | Rewards | Check the loot source and configured items. |
 | Review | Read the summary and resolve each reported setup issue before creating the boss. |
 
-The server validates the final draft, references and setup before publication.
-Each phase needs damaging moves or enabled combat; an arrival animation alone
-isn't a fight. An invalid or unavailable media/library reference can block
-creation. The full editor's attack-animation picker is not part of the wizard.
+Before the boss is published, the server checks the finished draft, its
+references and its setup. Give each phase damaging moves or enable combat;
+an arrival animation by itself won't give the boss a fight. Missing or invalid
+media/library references can block creation too. For attack-animation choices,
+open the full editor after creation; that picker isn't in the wizard.
 
 ## Reset one page without losing the rest
 
-**Reset to default** restores the selected settings page from the starting
-template or preset pinned when this draft opened. It does not blindly replace
-the whole boss, and it leaves other pages' unfinished input alone. Review is
-a summary, so its reset action is disabled.
+Want to start one page over? **Reset to default** puts that settings page
+back to the template or preset values captured when you opened this draft.
+Your unfinished work on the other pages stays there. Review only summarizes
+the setup, so you can't reset it.
 
-Resetting Phases or a move list can restore that page's structure/order and
-related override data. Review the restored list before continuing. This is a
-draft operation. It doesn't rewrite the source preset or your server default.
+Check the list after resetting Phases or moves. Reset can bring back that
+page's structure, order and related overrides too. You're changing this draft;
+the source preset and server default stay as they were.
 
 ## Create, then keep editing
 
-Choose **Create boss** on Review and wait for the saved result. The completion
-page offers **Open template editor**; its title changes from Boss creation
-wizard to the normal editor. Make further changes there and **Save** them.
-**Reload saved** applies saved settings to encounters already loaded.
+On Review, choose **Create boss** and wait for the save to finish. Then choose
+**Open template editor** to keep going. The title changes from Boss creation
+wizard to the normal editor, so you can tell where you are. **Save** any further
+changes there. Use **Reload saved** to apply them to an encounter that's already loaded.
 
-The completion page may also offer **Spawn test boss**, subject to spawn
-permission. Test in a disposable encounter. Cancel before creation does not
-create the boss, while closing after a successful Create does not undo it.
+You may also see **Spawn test boss** if you have spawn permission. Use a
+disposable encounter for the first test. Cancel before creation and no boss
+is created. Once Create succeeds, closing the screen won't undo it.
 
 ## Choose the server default deliberately
 
-In Templates, select one active template and choose **Set as default** in its
-details area. The entry is marked Default. **Clear default** removes that
-selection; it does not delete the template. This needs template-creation
-permission and a current template revision.
+To choose your server's starting boss, select one active template in Templates
+and use **Set as default** in its details. You'll see it marked Default.
+**Clear default** removes the selection and keeps the template. You'll need
+template-creation permission and the current template revision for this.
 
-The server stores a reference to the active template. Future creation drafts
-read its latest saved settings; each open draft pins its source revision.
-If that source changes before creation, reopen the wizard instead of bypassing
-the conflict. A missing/invalid default ID or missing definition leaves no
-selected default; choose Ready-to-fight starter. Unreadable settings, an unsafe
-setting path or a corrupt selected template can still raise an error. Choose
-the starter explicitly or repair that source rather than assuming every error
-will fall back automatically.
-Copied bosses keep shared library links; changing a shared move later can
-affect all bosses using it. This is not an independent portable import.
+The default points to the active template. New drafts read its latest saved
+settings, then keep that source revision while you work. If someone changes
+the source before you create the boss, reopen the wizard to resolve the conflict.
+
+If the default ID is missing or invalid, or its definition is missing, there's
+no selected default; choose Ready-to-fight starter. Unreadable settings, an
+unsafe setting path or a corrupt selected template can still produce an error.
+Choose the starter yourself or repair that source. Don't count on every error
+falling back automatically.
+
+Copied bosses keep their shared library links. If you change a shared move
+later, every boss using it can pick up that change. Use an independent portable
+import when you need independent copies.
 
 See [Templates and presets](Templates-and-Presets), [Libraries](Libraries-and-Assets)
 and [the playtest checklist](Playtest-Checklist).
